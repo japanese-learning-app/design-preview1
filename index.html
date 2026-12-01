@@ -52,6 +52,11 @@
         linear-gradient(to bottom, transparent calc(50% - 0.5px), #E4E4E7 calc(50% - 0.5px), #E4E4E7 calc(50% + 0.5px), transparent calc(50% + 0.5px));
     }
     .hw-canvas-wrap::after { content: ""; position: absolute; inset: 8px; border: 1px dashed #E4E4E7; border-radius: 8px; pointer-events: none; }
+    .notif-dot {
+      position: absolute; top: -3px; right: -3px; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 9999px; background: #DC2626; color: #FFFFFF; font-size: 9px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; border: 1.5px solid #FFFFFF; line-height: 1;
+    }
     /* Preserved Textbook CSS */
     .tb-surface { background-color: #F4FAF8; color: #132A2E; }
     .tb-card { background: #FFFFFF; border: 1.5px solid #C4DFE6; border-radius: 14px; }
@@ -87,10 +92,10 @@
     <div id="hdr-guest">
       <div class="border-b border-[#E4E4E7]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-5">
-            <a href="#" onclick="openGuestLP(); return false;" class="flex items-center gap-2 text-[#18181B] no-underline shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-              <span data-i18n="appName" class="text-lg font-bold tracking-tight">日本語アプリ</span>
+          <div class="flex items-center gap-4 sm:gap-5">
+            <a href="#" onclick="openGuestLP(); return false;" class="flex items-center gap-1.5 sm:gap-2 text-[#18181B] no-underline shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span data-i18n="appName" class="text-sm sm:text-lg font-bold tracking-tight">日本語アプリ</span>
             </a>
             <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-[#3F3F46]">
               <button onclick="openGuestLP('lp-features')" data-i18n="navFeatures" class="px-3 py-2 rounded-full hover:bg-[#F4F4F5]">機能一覧</button>
@@ -99,15 +104,15 @@
               <button onclick="openTeachersPage()" data-i18n="navTeachers" class="px-3 py-2 rounded-full hover:bg-[#F4F4F5] font-semibold text-[#18181B]">導入をご検討の先生へ</button>
             </nav>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button onclick="toggleLang()" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] text-[11px] sm:text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
               <span data-i18n="langLabel">日本語</span>
             </button>
-            <button onclick="setMode('member')" data-i18n="btnLogin" class="px-2.5 py-2 text-xs sm:text-sm font-semibold text-[#3F3F46]">ログイン</button>
-            <button onclick="setMode('member')" class="px-4 py-2 rounded-full bg-[#18181B] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <button onclick="setMode('member')" data-i18n="btnLogin" class="px-2 py-1.5 text-xs sm:text-sm font-semibold text-[#3F3F46]">ログイン</button>
+            <button onclick="setMode('member')" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#18181B] text-white text-[11px] sm:text-sm font-bold flex items-center gap-1">
               <span data-i18n="btnTrial">フリートライアル</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="hidden sm:block"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
           </div>
         </div>
@@ -136,23 +141,24 @@
 
     <!-- LOGGED-IN HEADER -->
     <div id="hdr-user" class="hidden border-b border-[#E4E4E7]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
+      <!-- PC HEADER (md and up — unchanged layout + Chat icon for student/teacher) -->
+      <div class="hidden md:flex max-w-6xl mx-auto px-6 h-16 items-center justify-between gap-5">
         <a href="#" onclick="openHub('home'); return false;" class="flex items-center gap-2 text-[#18181B] no-underline shrink-0">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          <span data-i18n="appName" class="text-base sm:text-lg font-bold tracking-tight">日本語アプリ</span>
+          <span data-i18n="appName" class="text-lg font-bold tracking-tight">日本語アプリ</span>
         </a>
         <div class="flex-1 max-w-xl">
           <div class="flex items-center rounded-full border-2 border-[#27272A] pl-3.5 pr-2 py-1 gap-2">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input id="search-u" type="text" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
+            <input id="search-u" type="text" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
               <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full hidden sm:flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full hidden sm:flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
@@ -161,23 +167,73 @@
         <div class="flex items-center gap-2 shrink-0">
           <button onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] hover:bg-[#F4F4F5] text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-            <span data-i18n="langLabel" class="hidden sm:inline">日本語</span>
+            <span data-i18n="langLabel">日本語</span>
           </button>
-          <!-- FIXED CRISP "?" HELP BUTTON + GEAR SETTINGS BUTTON RIGHT NEXT TO IT! -->
-          <button onclick="openModal('modal-guide')" title="使い方ガイド" class="w-8 h-8 rounded-full border-2 border-[#3F3F46] hover:bg-[#18181B] hover:text-white text-[#18181B] flex items-center justify-center font-bold text-sm leading-none transition">
-            ?
+          <!-- Chat Shortcut (Shown ONLY for linked student & teacher!) -->
+          <button id="pc-chat-btn" onclick="openChatModal()" title="チャット" class="hidden relative w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span id="pc-chat-badge" class="notif-dot">1</span>
           </button>
+          <button onclick="openModal('modal-guide')" title="使い方ガイド" class="w-8 h-8 rounded-full border-2 border-[#3F3F46] hover:bg-[#18181B] hover:text-white text-[#18181B] flex items-center justify-center font-bold text-sm leading-none transition">?</button>
           <button onclick="openModal('modal-settings'); switchSetTab('notif')" title="設定" class="w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] flex items-center justify-center transition">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </button>
         </div>
       </div>
+
+      <!-- MOBILE HEADER (Pattern 1-B: Top-left 3-line drawer + Centered Brand + Top-right Chat + Full-width 3-icon Search Bar) -->
+      <div class="md:hidden px-3.5 pt-2 pb-2.5 space-y-2">
+        <div class="grid grid-cols-[36px_1fr_36px] items-center">
+          <button onclick="openMobDrawer()" aria-label="メニュー" class="relative w-9 h-9 rounded-xl hover:bg-[#F4F4F5] flex items-center justify-center text-[#18181B]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <span id="mob-drawer-badge" class="hidden notif-dot">1</span>
+          </button>
+          <a href="#" onclick="openHub('home'); return false;" class="flex items-center justify-center gap-1.5 text-[#18181B] no-underline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span id="mob-brand-title" class="text-sm font-bold tracking-tight">日本語アプリ</span>
+          </a>
+          <div class="flex justify-end">
+            <button id="mob-chat-btn" onclick="openChatModal()" aria-label="チャット" class="hidden relative w-9 h-9 rounded-xl hover:bg-[#F4F4F5] items-center justify-center text-[#18181B]">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span id="mob-chat-badge" class="notif-dot">1</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Full-width Search Bar with 3-icon toolbar (Pencil / Camera / Mic) -->
+        <div id="mob-search-row">
+          <div class="flex items-center rounded-full border-2 border-[#27272A] bg-white pl-3 pr-1.5 py-1 gap-1.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="search-m" type="text" placeholder="単語検索（日本語・読み方・英語）" class="w-full min-w-0 text-xs bg-transparent outline-none placeholder-[#71717A]" />
+            <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
+              <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </button>
+              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3 (Linked Student ONLY on mobile): Slim 1-tap Lessons quick strip -->
+        <div id="mob-student-bar" class="hidden pt-0.5">
+          <button onclick="openHub('lessons')" class="w-full py-1.5 px-3 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] text-[11px] font-bold flex items-center justify-center gap-1.5 text-[#18181B]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>
+            <span id="mob-student-bar-lbl">授業（宿題・復習・板書）</span>
+            <span class="px-1.5 rounded-full bg-[#DC2626] text-white text-[9px] font-extrabold">1</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- CATEGORY ICON RIBBON (With Home Tab First!) -->
+    <!-- CATEGORY ICON RIBBON (PC ONLY: md:block — Mobile uses fixed Bottom 5-Tab Bar!) -->
     <div id="ribbon-wrap" class="hidden ribbon-bar text-white">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6">
-        <div class="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-3.5">
+      <div class="hidden md:block max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-center overflow-x-auto no-scrollbar py-2 gap-3.5">
           <!-- 0. ホーム -->
           <button onclick="openHub('home')" id="rib-home" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[74px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -187,8 +243,9 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             <span data-i18n="tabBasics" class="text-xs font-semibold">基礎</span>
           </button>
+          <!-- 実践: Approved Pattern A Speaking Person Icon! -->
           <button onclick="openHub('practice')" id="rib-practice" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"></path><path d="M19.5 6a7 7 0 0 1 0 10"></path></svg>
             <span data-i18n="tabPractice" class="text-xs font-semibold">実践</span>
           </button>
           <button onclick="openHub('jlpt')" id="rib-jlpt" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
@@ -465,7 +522,7 @@
   </div>
 
   <!-- COMMON FOOTER (Customer Support, Terms, Privacy Policy, Tokushoho) -->
-  <footer class="bg-white border-t border-[#E4E4E7] mt-10">
+  <footer class="bg-white border-t border-[#E4E4E7] mt-10 pb-24 md:pb-0">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
       <span data-i18n="appName" class="font-bold text-[#18181B]">日本語アプリ</span>
       <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-medium">
@@ -581,6 +638,19 @@
   <!-- MODAL: 手書き漢字検索（案2・正方形マス目パッド＋熟語連続入力＋部首切替） -->
   <div id="modal-handwriting" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) closeModal('modal-handwriting')">
     <div id="hw-modal-card" class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border-2 border-[#18181B] overflow-hidden shadow-2xl"></div>
+  </div>
+
+  <!-- MOBILE FIXED BOTTOM TAB BAR (md:hidden — Pattern 1-B with Pattern A Practice icon, Teacher 4-tab on mobile!) -->
+  <nav id="mob-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E4E4E7] shadow-lg"></nav>
+
+  <!-- MOBILE LEFT SLIDE-IN DRAWER (Pattern 1-B 3-Line Menu: MyPage, Lessons, Language, Guide, Settings) -->
+  <div id="mob-drawer" class="hidden fixed inset-0 z-50 bg-black/45 flex" onclick="if(event.target===this) closeMobDrawer()">
+    <div id="mob-drawer-panel" class="w-[82%] max-w-[300px] h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto"></div>
+  </div>
+
+  <!-- MODAL: CHAT (Inbox for Teacher / Direct thread for Linked Student) -->
+  <div id="modal-chat" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) closeModal('modal-chat')">
+    <div id="chat-modal-card" class="bg-white w-full sm:max-w-md h-[82vh] sm:h-[560px] rounded-t-3xl sm:rounded-2xl border-2 border-[#18181B] overflow-hidden shadow-2xl flex flex-col"></div>
   </div>
 
   <script>
@@ -975,7 +1045,19 @@
       list[realIdx].action();
     }
 
+    let lastWasMobile = window.innerWidth < 768;
+    function isMobileView() { return window.innerWidth < 768; }
+
     window.addEventListener('resize', () => {
+      const nowMob = isMobileView();
+      if (nowMob !== lastWasMobile) {
+        lastWasMobile = nowMob;
+        if (currentMode !== 'guest') {
+          updateMobileHeaderChrome();
+          openHub(currentHub);
+        }
+        return;
+      }
       if (currentHub === 'home' && currentMode !== 'guest') positionHomeCarousel(false);
     });
     let home3Open = false;
@@ -1007,6 +1089,9 @@
       });
       document.getElementById('search-g').placeholder = t('searchPh');
       document.getElementById('search-u').placeholder = t('searchPh');
+      const sm = document.getElementById('search-m');
+      if (sm) sm.placeholder = lang === 'ja' ? '単語検索（日本語・読み方・英語）' : 'Search words (Japanese / English)';
+      updateMobileHeaderChrome();
       if (currentMode !== 'guest' && !document.getElementById('view-app-hub').classList.contains('hidden')) openHub(currentHub);
     }
 
@@ -1058,14 +1143,63 @@
       const rs = document.getElementById('rib-students_admin');
       rs.classList.toggle('hidden', !isTeacher); rs.classList.toggle('flex', isTeacher);
 
+      // PC & Mobile Chat button visibility (only for linked student & teacher!)
+      const pcChat = document.getElementById('pc-chat-btn');
+      if (pcChat) {
+        pcChat.classList.toggle('hidden', !hasLessons);
+        pcChat.classList.toggle('flex', hasLessons);
+        const pb = document.getElementById('pc-chat-badge');
+        if (pb) pb.textContent = isTeacher ? '4' : '1';
+      }
+
       ['guest','member','student','teacher'].forEach(k => {
         document.getElementById('m-' + k).className = k === mode
           ? "px-2.5 py-1 rounded text-[11px] font-bold bg-white text-[#18181B]"
           : "px-2.5 py-1 rounded text-[11px] font-bold text-[#A1A1AA] hover:text-white";
       });
 
+      updateMobileHeaderChrome();
       if (!isGuest) openHub('home');
       else stopHomeCarousel();
+    }
+
+    function updateMobileHeaderChrome() {
+      const isGuest = currentMode === 'guest';
+      const isStudent = currentMode === 'student';
+      const isTeacher = currentMode === 'teacher';
+      const hasChat = isStudent || isTeacher;
+      const isJa = lang === 'ja';
+
+      const btm = document.getElementById('mob-bottom-nav');
+      if (btm) btm.classList.toggle('hidden', isGuest);
+
+      const titleEl = document.getElementById('mob-brand-title');
+      if (titleEl) {
+        titleEl.textContent = isTeacher
+          ? (isJa ? '先生ダッシュボード' : 'Teacher Dashboard')
+          : t('appName');
+      }
+
+      const mobChat = document.getElementById('mob-chat-btn');
+      if (mobChat) {
+        mobChat.classList.toggle('hidden', !hasChat);
+        mobChat.classList.toggle('flex', hasChat);
+        const mb = document.getElementById('mob-chat-badge');
+        if (mb) mb.textContent = isTeacher ? '4' : '1';
+      }
+
+      const drwBadge = document.getElementById('mob-drawer-badge');
+      if (drwBadge) drwBadge.classList.toggle('hidden', !(isStudent && unreadNotif));
+
+      const sRow = document.getElementById('mob-search-row');
+      if (sRow) sRow.classList.toggle('hidden', isTeacher && currentHub === 'home');
+
+      const stBar = document.getElementById('mob-student-bar');
+      if (stBar) stBar.classList.toggle('hidden', !isStudent);
+      const stLbl = document.getElementById('mob-student-bar-lbl');
+      if (stLbl) stLbl.textContent = isJa ? '授業（宿題・復習・板書）' : 'Lessons (Homework & Boards)';
+
+      renderMobileBottomNav();
     }
 
     function iconBox(name) {
@@ -1080,7 +1214,13 @@
       document.querySelectorAll('.ribbon-item').forEach(b => b.classList.remove('is-active'));
       const el = document.getElementById('rib-' + hub);
       if (el) el.classList.add('is-active');
+      updateMobileHeaderChrome();
       const st = document.getElementById('hub-stage');
+
+      if (hub === 'home' && currentMode === 'teacher' && isMobileView()) {
+        renderMobileTeacherDashboard(st);
+        return;
+      }
 
       if (hub === 'home') {
         const isJa = lang === 'ja';
@@ -1544,7 +1684,7 @@
     let hwBuffer = '';
 
     function openHandwritingModal() {
-      const inp = document.getElementById(currentMode === 'guest' ? 'search-g' : 'search-u');
+      const inp = document.getElementById(currentMode === 'guest' ? 'search-g' : (isMobileView() ? 'search-m' : 'search-u'));
       hwBuffer = inp ? inp.value : '';
       hwTab = 'draw';
       openModal('modal-handwriting');
@@ -1634,10 +1774,306 @@
     function hwAppend(ch) { hwBuffer += ch; hwStrokes = []; renderHwModal(); }
     function applyHwSearch() {
       const q = (hwBuffer || '').trim();
-      const target = document.getElementById(currentMode === 'guest' ? 'search-g' : 'search-u');
+      const target = document.getElementById(currentMode === 'guest' ? 'search-g' : (isMobileView() ? 'search-m' : 'search-u'));
       if (target && q) target.value = q;
       closeModal('modal-handwriting');
       if (q) alert(lang === 'ja' ? `辞書検索：「${q}」の読み方・意味・熟語を表示` : `Dictionary search: "${q}"`);
+    }
+
+    // === MOBILE PATTERN 1-B BOTTOM NAV (with Pattern A Speaking Person Practice icon & Teacher 4-tab) ===
+    const MOB_ICONS = {
+      home: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>`,
+      dash: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>`,
+      basics: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      practice: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"></path><path d="M19.5 6a7 7 0 0 1 0 10"></path></svg>`,
+      jlpt: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 12l2 2 4-4"></path></svg>`,
+      media: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>`,
+      students: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      lessons: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>`
+    };
+
+    function renderMobileBottomNav() {
+      const nav = document.getElementById('mob-bottom-nav');
+      if (!nav || currentMode === 'guest') return;
+      const isJa = lang === 'ja';
+      const isTeacher = currentMode === 'teacher';
+
+      const items = isTeacher ? [
+        { id: 'home', label: isJa ? 'ダッシュボード' : 'Dashboard', icon: 'dash' },
+        { id: 'students_admin', label: isJa ? '生徒' : 'Students', icon: 'students', badge: '2' },
+        { id: 'lessons', label: isJa ? '授業・板書' : 'Lessons', icon: 'lessons' },
+        { id: 'basics', label: isJa ? '教材' : 'Materials', icon: 'basics' }
+      ] : [
+        { id: 'home', label: t('tabHome'), icon: 'home' },
+        { id: 'basics', label: t('tabBasics'), icon: 'basics' },
+        { id: 'practice', label: t('tabPractice'), icon: 'practice' },
+        { id: 'jlpt', label: t('tabJlpt'), icon: 'jlpt' },
+        { id: 'media', label: t('tabMedia'), icon: 'media' }
+      ];
+
+      nav.innerHTML = `
+        <div class="px-1 pt-2 pb-3 grid ${isTeacher ? 'grid-cols-4' : 'grid-cols-5'}">
+          ${items.map(it => `
+            <button onclick="openHub('${it.id}')" class="flex flex-col items-center gap-1 ${currentHub === it.id ? 'text-[#18181B] font-bold' : 'text-[#71717A] font-medium'}">
+              <span class="relative p-1 rounded-xl ${currentHub === it.id ? 'bg-[#F4F4F5]' : ''}">
+                ${MOB_ICONS[it.icon]}
+                ${it.badge ? `<span class="notif-dot">${it.badge}</span>` : ''}
+              </span>
+              <span class="text-[10px]">${it.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // === MOBILE LEFT 3-LINE DRAWER (Pattern 1-B) ===
+    function openMobDrawer() {
+      const panel = document.getElementById('mob-drawer-panel');
+      const isJa = lang === 'ja';
+      const isTeacher = currentMode === 'teacher';
+      const isStudent = currentMode === 'student';
+
+      panel.innerHTML = `
+        <div>
+          <div class="px-5 pt-6 pb-4 border-b border-[#E4E4E7] flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-full bg-[#18181B] text-white flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+              </span>
+              <div>
+                <p class="text-sm font-bold">${isTeacher ? (isJa ? '先生アカウント' : 'Teacher Account') : (isJa ? 'マイアカウント' : 'My Account')}</p>
+                <p class="text-[11px] text-[#71717A]">${isTeacher ? (isJa ? '担当生徒 16名' : '16 Students') : (isJa ? '連続学習 6日 ／ 240 pt' : '6-day streak / 240 pt')}</p>
+              </div>
+            </div>
+            <button onclick="closeMobDrawer()" class="text-sm font-bold text-[#71717A] px-2 py-1">×</button>
+          </div>
+
+          <div class="p-3 space-y-1 text-xs font-bold">
+            <button onclick="openHub('mypage'); closeMobDrawer()" class="w-full text-left px-3.5 py-3 rounded-xl flex items-center justify-between ${currentHub==='mypage' ? 'bg-[#18181B] text-white' : 'hover:bg-[#F4F4F5]'}">
+              <span>${t('tabMypage')}</span><span>›</span>
+            </button>
+
+            ${isStudent ? `
+              <button onclick="openHub('lessons'); closeMobDrawer()" class="w-full text-left px-3.5 py-3 rounded-xl flex items-center justify-between ${currentHub==='lessons' ? 'bg-[#18181B] text-white' : 'hover:bg-[#F4F4F5]'}">
+                <span>${isJa ? '授業（宿題・復習・板書）' : 'Lessons (Homework & Boards)'}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px]">1</span>
+              </button>
+            ` : ''}
+
+            ${isTeacher ? `
+              <button onclick="openHub('practice'); closeMobDrawer()" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#F4F4F5] flex items-center justify-between"><span>${t('tabPractice')}</span><span>›</span></button>
+              <button onclick="openHub('jlpt'); closeMobDrawer()" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#F4F4F5] flex items-center justify-between"><span>${t('tabJlpt')}</span><span>›</span></button>
+              <button onclick="openHub('media'); closeMobDrawer()" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#F4F4F5] flex items-center justify-between"><span>${t('tabMedia')}</span><span>›</span></button>
+              <button onclick="setMode('student'); closeMobDrawer()" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] flex items-center justify-between"><span>${isJa ? '生徒画面をプレビュー' : 'Preview Student View'}</span><span>→</span></button>
+            ` : ''}
+
+            <div class="my-2 border-t border-[#E4E4E7]"></div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-[#3F3F46]">${isJa ? '表示言語' : 'Language'}</span>
+              <div class="inline-flex rounded-lg border border-[#D4D4D8] p-0.5 bg-[#FAFAFA] text-[11px]">
+                <button onclick="lang='ja'; applyI18n(); openMobDrawer();" class="px-2.5 py-1 rounded-md ${lang==='ja' ? 'bg-[#18181B] text-white' : 'text-[#71717A]'}">日本語</button>
+                <button onclick="lang='en'; applyI18n(); openMobDrawer();" class="px-2.5 py-1 rounded-md ${lang==='en' ? 'bg-[#18181B] text-white' : 'text-[#71717A]'}">English</button>
+              </div>
+            </div>
+
+            <button onclick="closeMobDrawer(); openModal('modal-guide')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-[#F4F4F5] flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full border-2 border-[#3F3F46] flex items-center justify-center text-[11px] font-bold leading-none">?</span>
+              <span>${t('guideTitle')}</span>
+            </button>
+
+            <button onclick="closeMobDrawer(); openModal('modal-settings'); switchSetTab('notif')" class="w-full text-left px-3.5 py-3 rounded-xl hover:bg-[#F4F4F5] flex items-center gap-2.5">
+              <span>${t('setTitle')}（${isJa ? '通知・プラン・アカウント' : 'Notif / Plan / Account'}）</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="px-5 py-4 border-t border-[#E4E4E7] bg-[#FAFAFA] text-[11px] text-[#71717A] space-y-1">
+          <div class="flex flex-wrap gap-3">
+            <button onclick="alert('${t('ftSupport')}')" class="hover:text-[#18181B]">${t('ftSupport')}</button>
+            <button onclick="alert('${t('ftTerms')}')" class="hover:text-[#18181B]">${t('ftTerms')}</button>
+            <button onclick="alert('${t('ftPrivacy')}')" class="hover:text-[#18181B]">${t('ftPrivacy')}</button>
+          </div>
+          <p class="text-[10px]">© ${t('appName')}</p>
+        </div>
+      `;
+      document.getElementById('mob-drawer').classList.remove('hidden');
+    }
+    function closeMobDrawer() { document.getElementById('mob-drawer').classList.add('hidden'); }
+
+    // === TEACHER MOBILE DASHBOARD (= HOME ON MOBILE ONLY; PC KEEPS STANDARD HOME!) ===
+    const TEACHER_INBOX = [
+      { id: 'c1', name: 'Minji', tag: 'メッセージ', time: '5分前', unread: 2, text: '先生、明日のレッスン10分だけ遅れそうです！すみません', meta: '韓国語話者 / N4' },
+      { id: 'c2', name: 'Lucas', tag: '宿題提出', time: '28分前', unread: 1, text: 'Stage 4-1「〜てもいいですか」の宿題を提出しました', meta: '広東語話者 / N5' },
+      { id: 'c3', name: 'Alex', tag: '日記提出', time: '2時間前', unread: 1, text: '「週末のカフェ」の日記を送りました。添削お願いします！', meta: '英語話者 / N4' },
+      { id: 'c4', name: 'Mei', tag: '既読', time: '昨日', unread: 0, text: '前回の板書すごく分かりやすかったです。ありがとうございます！', meta: '台湾華語 / N3' }
+    ];
+    let chatThreads = {
+      c1: [{ from: 'them', text: '先生、明日のレッスン10分だけ遅れそうです！すみません', time: '15:36' }],
+      c2: [{ from: 'them', text: 'Stage 4-1「〜てもいいですか」の宿題を提出しました！確認お願いします。', time: '15:12' }],
+      c3: [{ from: 'them', text: '「週末のカフェ」の日記を送りました。自然な言い方を教えてください。', time: '13:40' }],
+      c4: [{ from: 'them', text: '前回の板書すごく分かりやすかったです。ありがとうございます！', time: '昨日' }],
+      student_self: [{ from: 'them', text: 'Stage 4-1の宿題とてもよく書けていました！次回も頑張りましょう。', time: '12分前' }]
+    };
+    let activeChatId = null;
+
+    function renderMobileTeacherDashboard(st) {
+      const isJa = lang === 'ja';
+      st.innerHTML = `
+        <div class="space-y-4">
+          <!-- 3 Quick Count Cards -->
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <button onclick="openChatModal()" class="bg-white rounded-2xl border border-[#D4D4D8] p-3.5">
+              <p class="text-xl font-extrabold">4</p>
+              <p class="text-[10px] font-bold text-[#52525B] mt-0.5">${isJa ? '未読・新着' : 'Unread'}</p>
+            </button>
+            <button onclick="openHub('lessons')" class="bg-white rounded-2xl border border-[#D4D4D8] p-3.5">
+              <p class="text-xl font-extrabold">2</p>
+              <p class="text-[10px] font-bold text-[#52525B] mt-0.5">${isJa ? '宿題・日記' : 'Submissions'}</p>
+            </button>
+            <button onclick="openHub('students_admin')" class="bg-white rounded-2xl border border-[#D4D4D8] p-3.5">
+              <p class="text-xl font-extrabold">16</p>
+              <p class="text-[10px] font-bold text-[#52525B] mt-0.5">${isJa ? '担当生徒' : 'Students'}</p>
+            </button>
+          </div>
+
+          <!-- Who Sent What Inbox (Crystal clear at a glance!) -->
+          <section class="bg-white rounded-2xl border border-[#D4D4D8] overflow-hidden">
+            <div class="px-4 py-3 border-b border-[#E4E4E7] flex items-center justify-between">
+              <span class="text-xs font-bold">${isJa ? 'だれから届いてる？（新着・未読）' : 'Incoming Messages & Submissions'}</span>
+              <button onclick="openChatModal()" class="text-[11px] font-bold text-[#71717A]">${isJa ? 'すべて見る →' : 'View all →'}</button>
+            </div>
+            <div class="divide-y divide-[#F4F4F5]">
+              ${TEACHER_INBOX.map(m => `
+                <button onclick="openChatModal('${m.id}')" class="w-full text-left px-4 py-3.5 hover:bg-[#FAFAFA] flex items-start gap-3 transition">
+                  <span class="relative w-9 h-9 rounded-full ${m.unread ? 'bg-[#18181B] text-white' : 'bg-[#F4F4F5] text-[#52525B]'} flex items-center justify-center text-xs font-extrabold shrink-0">
+                    ${m.name[0]}
+                    ${m.unread ? `<span class="notif-dot">${m.unread}</span>` : ''}
+                  </span>
+                  <div class="flex-1 min-w-0 space-y-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-xs font-bold truncate">${m.name}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${m.tag==='既読' ? 'bg-[#F4F4F5] text-[#71717A]' : 'bg-[#18181B] text-white'}">${m.tag}</span>
+                      </div>
+                      <span class="text-[10px] text-[#71717A] shrink-0">${m.time}</span>
+                    </div>
+                    <p class="text-[11px] text-[#3F3F46] truncate">${m.text}</p>
+                    <p class="text-[10px] text-[#71717A]">${m.meta}</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Quick Teacher Shortcuts -->
+          <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+            <button onclick="openModal('modal-invite')" class="bg-white rounded-2xl border border-[#D4D4D8] p-4 text-left space-y-1">
+              <p>${isJa ? '+ 生徒を招待' : '+ Invite Student'}</p>
+              <p class="text-[10px] font-normal text-[#71717A]">${isJa ? '招待コード・URL発行' : 'Generate invite link'}</p>
+            </button>
+            <button onclick="setMode('student')" class="bg-white rounded-2xl border border-[#D4D4D8] p-4 text-left space-y-1">
+              <p>${isJa ? '生徒画面を見る →' : 'Student Preview →'}</p>
+              <p class="text-[10px] font-normal text-[#71717A]">${isJa ? '学習ホームを確認' : 'Check student view'}</p>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // === CHAT MODAL (Teacher Inbox + Thread / Student Direct Teacher Thread) ===
+    function openChatModal(threadId) {
+      activeChatId = threadId || (currentMode === 'teacher' ? null : 'student_self');
+      openModal('modal-chat');
+      renderChatModal();
+    }
+
+    function renderChatModal() {
+      const card = document.getElementById('chat-modal-card');
+      if (!card) return;
+      const isJa = lang === 'ja';
+      const isTeacher = currentMode === 'teacher';
+
+      if (isTeacher && !activeChatId) {
+        card.innerHTML = `
+          <div class="px-5 py-3.5 border-b border-[#E4E4E7] flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold">${isJa ? '生徒とのチャット' : 'Student Messages'}</p>
+              <p class="text-[10px] text-[#71717A]">${isJa ? '外部連絡先・LINE自動ブロック保護中' : 'External contact auto-filter active'}</p>
+            </div>
+            <button onclick="closeModal('modal-chat')" class="text-xs font-bold text-[#71717A]">${isJa ? '閉じる ×' : 'Close ×'}</button>
+          </div>
+          <div class="flex-1 overflow-y-auto divide-y divide-[#F4F4F5]">
+            ${TEACHER_INBOX.map(m => `
+              <button onclick="activeChatId='${m.id}'; renderChatModal();" class="w-full text-left px-5 py-3.5 hover:bg-[#FAFAFA] flex items-center gap-3">
+                <span class="relative w-10 h-10 rounded-full ${m.unread ? 'bg-[#18181B] text-white' : 'bg-[#F4F4F5] text-[#52525B]'} flex items-center justify-center text-xs font-extrabold shrink-0">
+                  ${m.name[0]}
+                  ${m.unread ? `<span class="notif-dot">${m.unread}</span>` : ''}
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold">${m.name}</span>
+                    <span class="text-[10px] text-[#71717A]">${m.time}</span>
+                  </div>
+                  <p class="text-[11px] text-[#52525B] truncate mt-0.5">${m.text}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const info = TEACHER_INBOX.find(x => x.id === activeChatId);
+      const partnerName = isTeacher ? (info?.name || 'Student') : (isJa ? 'ハク先生' : 'Teacher');
+      const partnerMeta = isTeacher ? (info?.meta || '') : (isJa ? '担当講師' : 'Your Teacher');
+      const msgs = chatThreads[activeChatId] || [];
+
+      card.innerHTML = `
+        <div class="px-4 py-3 border-b border-[#E4E4E7] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            ${isTeacher ? `<button onclick="activeChatId=null; renderChatModal();" class="text-xs font-bold px-2 py-1 rounded-lg hover:bg-[#F4F4F5]">← ${isJa ? '一覧' : 'Back'}</button>` : ''}
+            <div>
+              <p class="text-sm font-bold">${partnerName}</p>
+              <p class="text-[10px] text-[#71717A]">${partnerMeta}</p>
+            </div>
+          </div>
+          <button onclick="closeModal('modal-chat')" class="text-xs font-bold text-[#71717A]">${isJa ? '閉じる ×' : 'Close ×'}</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#F5F6F7] text-xs">
+          ${msgs.map(m => `
+            <div class="flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl ${m.from === 'me' ? 'bg-[#18181B] text-white' : 'bg-white border border-[#D4D4D8] text-[#18181B]'}">
+                <p class="leading-relaxed">${m.text}</p>
+                <p class="text-[9px] opacity-60 mt-1 text-right">${m.time}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-3 bg-white border-t border-[#E4E4E7] space-y-1.5">
+          <p id="modal-chat-warn" class="hidden text-[10px] font-bold text-[#B91C1C]">${isJa ? '※外部連絡先（LINE・電話番号・URL等）は安全のため送信できません' : 'External contact info (LINE, phone, URL) cannot be sent.'}</p>
+          <div class="flex gap-2">
+            <input id="modal-chat-in" type="text" placeholder="${isJa ? 'メッセージを入力…' : 'Type a message...'}" class="flex-1 min-w-0 px-3.5 py-2 rounded-full border border-[#D4D4D8] text-xs outline-none" />
+            <button onclick="sendModalChat()" class="px-4 py-2 rounded-full bg-[#18181B] text-white text-xs font-bold shrink-0">${isJa ? '送信' : 'Send'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendModalChat() {
+      const inp = document.getElementById('modal-chat-in');
+      const warn = document.getElementById('modal-chat-warn');
+      const v = (inp?.value || '').trim();
+      if (!v) return;
+      if (/(LINE|http|www\.|@|090|080)/i.test(v)) {
+        if (warn) warn.classList.remove('hidden');
+        return;
+      }
+      if (!chatThreads[activeChatId]) chatThreads[activeChatId] = [];
+      chatThreads[activeChatId].push({ from: 'me', text: v, time: lang === 'ja' ? 'たった今' : 'Just now' });
+      renderChatModal();
     }
 
     setMode('member');
