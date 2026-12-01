@@ -292,15 +292,15 @@
   <!-- MAIN CONTENT WRAPPER -->
   <div class="flex-1">
 
-    <!-- VIEW A1: GUEST LP (Hero + Features + Mid-Trial + How to Use + Pricing) -->
-    <div id="view-guest-lp" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+    <!-- VIEW A1: GUEST LP (Hero + Visual Features + Mid-Trial + Detailed How-To & Highlights + Pricing) -->
+    <div id="view-guest-lp" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20">
 
       <!-- 1. Hero -->
-      <section class="bg-white rounded-3xl border border-[#E4E4E7] p-8 sm:p-12 text-center space-y-5">
+      <section class="bg-white rounded-3xl border border-[#E4E4E7] p-8 sm:p-14 text-center space-y-6">
         <p class="text-xs font-bold tracking-widest uppercase text-[#71717A]">ALL-IN-ONE JAPANESE LEARNING</p>
-        <h1 data-i18n="lpHero" class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">基礎から実践、JLPTまで。<br/>日本語学習に必要なすべてを、この1つに。</h1>
+        <h1 data-i18n="lpHero" class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug">基礎から実践、JLPTまで。<br/>日本語学習に必要なすべてを、この1つに。</h1>
         <p class="text-xs sm:text-sm text-[#52525B] max-w-2xl mx-auto leading-relaxed">
-          テキスト・フラッシュカード・AI会話特訓・シチュエーション別日本語・ビジネス敬語・ライティング・JLPT N1〜N5・ニュース・お題ボードまで。アプリを行き来せずに毎日続けられます。
+          テキスト・フラッシュカード・手書き漢字検索・AI会話特訓・シチュエーション別日本語・ビジネス敬語・ライティング・JLPT N1〜N5・毎日ニュースまで。アプリを行き来せずに、自分のペースで毎日続けられます。
         </p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button onclick="setMode('member')" data-i18n="lpCtaTrial" class="px-7 py-3.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-bold">14日間フリートライアルを始める →</button>
@@ -308,106 +308,360 @@
         </div>
       </section>
 
-      <!-- 2. 機能一覧 (#lp-features) -->
-      <section id="lp-features" class="space-y-6 scroll-mt-24">
-        <div class="text-center space-y-1">
+      <!-- 2. 機能一覧 (#lp-features — Spacious Editorial Cards with Minimal Vector Illustrations!) -->
+      <section id="lp-features" class="space-y-10 scroll-mt-24">
+        <div class="text-center space-y-2 max-w-xl mx-auto">
           <p class="text-xs font-bold tracking-widest text-[#71717A]">FEATURES</p>
-          <h2 class="text-2xl font-bold">機能一覧</h2>
-          <p class="text-xs text-[#52525B]">基礎から実践・試験・毎日コンテンツまで、すべて1つのアプリに揃っています</p>
+          <h2 class="text-2xl sm:text-3xl font-bold">機能一覧</h2>
+          <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">「基礎インプット」「実践アウトプット」「試験対策」「毎日の習慣化」まで、必要な学びを4つの柱にわかりやすく整理しました。</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <!-- 基礎 -->
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-base font-bold">1. 基礎</span>
-              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">4機能</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+
+          <!-- 1. 基礎 -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] overflow-hidden flex flex-col">
+            <!-- Vector Illustration Area -->
+            <div class="bg-[#FAFAFA] border-b border-[#E4E4E7] px-6 py-8 flex items-center justify-center">
+              <svg width="210" height="106" viewBox="0 0 210 106" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Open Textbook -->
+                <path d="M22 26 C40 22, 60 22, 74 30 L74 84 C60 76, 40 76, 22 80 Z" fill="#FFFFFF"/>
+                <path d="M126 26 C108 22, 88 22, 74 30 L74 84 C88 76, 108 76, 126 80 Z" fill="#FFFFFF"/>
+                <line x1="34" y1="42" x2="62" y2="42" stroke="#71717A"/>
+                <line x1="34" y1="53" x2="58" y2="53" stroke="#A1A1AA"/>
+                <line x1="34" y1="64" x2="62" y2="64" stroke="#A1A1AA"/>
+                <line x1="86" y1="42" x2="114" y2="42" stroke="#71717A"/>
+                <line x1="86" y1="53" x2="108" y2="53" stroke="#A1A1AA"/>
+                <!-- Audio Wave Badge -->
+                <rect x="86" y="61" width="28" height="12" rx="6" fill="#18181B" stroke="none"/>
+                <path d="M95 67 L98 67 M101 64.5 A3 3 0 0 1 101 69.5 M104 63 A5 5 0 0 1 104 71" stroke="#FFFFFF" stroke-width="1.4"/>
+                <!-- Floating Tracing Square Grid -->
+                <rect x="142" y="18" width="48" height="48" rx="10" fill="#FFFFFF" stroke="#18181B"/>
+                <line x1="166" y1="22" x2="166" y2="62" stroke="#E4E4E7" stroke-dasharray="3 3"/>
+                <line x1="146" y1="42" x2="186" y2="42" stroke="#E4E4E7" stroke-dasharray="3 3"/>
+                <text x="166" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#18181B" stroke="none">あ</text>
+                <!-- Floating Flashcard -->
+                <rect x="146" y="72" width="44" height="22" rx="6" fill="#F4F4F5" stroke="#A1A1AA"/>
+                <line x1="156" y1="83" x2="180" y2="83" stroke="#52525B"/>
+              </svg>
             </div>
-            <p class="text-[#52525B] leading-relaxed">全12ステージの体系テキスト、課連動フラッシュカード＆動詞活用、かな・漢字ライティング（印刷PDF対応）、助詞・活用の苦手克服。</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">テキスト（65教材）</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">フラッシュカード</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ライティング</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">苦手克服</span>
+            <div class="p-7 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold">1. 基礎を固める</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">4機能</span>
+                </div>
+                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">ゼロから段階的に学べる全12ステージのテキスト、課連動フラッシュカード、なぞり書き＆印刷シート対応のライティング、助詞・活用の苦手克服がすべて揃っています。</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">テキスト（65教材）</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">フラッシュカード</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ライティング</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">苦手克服</span>
+              </div>
             </div>
           </div>
 
-          <!-- 実践 -->
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-base font-bold">2. 実践</span>
-              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">4機能</span>
+          <!-- 2. 実践 -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] overflow-hidden flex flex-col">
+            <div class="bg-[#FAFAFA] border-b border-[#E4E4E7] px-6 py-8 flex items-center justify-center">
+              <svg width="210" height="106" viewBox="0 0 210 106" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Speaking Person Icon -->
+                <circle cx="48" cy="36" r="13" fill="#FFFFFF"/>
+                <path d="M26 84 C26 68, 70 68, 70 84" fill="#FFFFFF"/>
+                <path d="M68 38 A10 10 0 0 1 68 52" stroke="#52525B"/>
+                <path d="M75 31 A18 18 0 0 1 75 59" stroke="#A1A1AA"/>
+                <!-- 3 Stacked Speech Level Cards -->
+                <rect x="92" y="16" width="96" height="22" rx="8" fill="#18181B" stroke="none"/>
+                <text x="104" y="30" font-size="10" font-weight="700" fill="#FFFFFF" stroke="none">丁寧</text>
+                <line x1="132" y1="27" x2="176" y2="27" stroke="#A1A1AA" stroke-width="1.8"/>
+
+                <rect x="92" y="44" width="96" height="22" rx="8" fill="#FFFFFF" stroke="#18181B"/>
+                <text x="104" y="58" font-size="10" font-weight="700" fill="#18181B" stroke="none">ふつう</text>
+                <line x1="140" y1="55" x2="176" y2="55" stroke="#71717A" stroke-width="1.8"/>
+
+                <rect x="92" y="72" width="96" height="22" rx="8" fill="#F4F4F5" stroke="#D4D4D8"/>
+                <text x="104" y="86" font-size="9.5" font-weight="700" fill="#52525B" stroke="none">カジュアル</text>
+                <line x1="156" y1="83" x2="178" y2="83" stroke="#A1A1AA" stroke-width="1.8"/>
+              </svg>
             </div>
-            <p class="text-[#52525B] leading-relaxed">AIと会話特訓（母国語から丁寧・ふつう・カジュアルの3パターン返答つき）、シチュエーション別日本語14場面、ビジネス敬語351表現、AI日記添削。</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AIと会話特訓</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">シチュエーション別</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ビジネス敬語</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AI日記添削</span>
+            <div class="p-7 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold">2. 実践で使いこなす</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">4機能</span>
+                </div>
+                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">AIとのロールプレイ会話や3パターン言い換え比較、旅行・仕事など14のリアルな場面フレーズ、ビジネス敬語、AI日記添削までアウトプットを徹底強化。</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AIと会話特訓</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">シチュエーション別</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ビジネス敬語</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AI日記添削</span>
+              </div>
             </div>
           </div>
 
-          <!-- JLPT -->
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-base font-bold">3. JLPT 完全対策</span>
-              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">N1〜N5</span>
+          <!-- 3. JLPT -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] overflow-hidden flex flex-col">
+            <div class="bg-[#FAFAFA] border-b border-[#E4E4E7] px-6 py-8 flex items-center justify-center">
+              <svg width="210" height="106" viewBox="0 0 210 106" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Exam Sheet -->
+                <rect x="24" y="16" width="84" height="76" rx="10" fill="#FFFFFF"/>
+                <path d="M38 35 L43 40 L52 30" stroke="#18181B" stroke-width="2"/>
+                <line x1="60" y1="35" x2="94" y2="35" stroke="#71717A"/>
+                <path d="M38 55 L43 60 L52 50" stroke="#18181B" stroke-width="2"/>
+                <line x1="60" y1="55" x2="90" y2="55" stroke="#71717A"/>
+                <circle cx="44" cy="74" r="5" stroke="#A1A1AA"/>
+                <line x1="60" y1="74" x2="86" y2="74" stroke="#A1A1AA"/>
+                <!-- N5 to N1 Staircase Badges -->
+                <rect x="122" y="66" width="26" height="24" rx="6" fill="#F4F4F5" stroke="#D4D4D8"/>
+                <text x="135" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#52525B" stroke="none">N5</text>
+                <rect x="152" y="44" width="26" height="46" rx="6" fill="#E4E4E7" stroke="#A1A1AA"/>
+                <text x="165" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#18181B" stroke="none">N3</text>
+                <rect x="182" y="20" width="24" height="70" rx="6" fill="#18181B" stroke="none"/>
+                <text x="194" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" stroke="none">N1</text>
+              </svg>
             </div>
-            <p class="text-[#52525B] leading-relaxed">「勉強方法から選ぶ」「レベルから選ぶ」の2通りで、フラッシュカード・文法・穴埋め・読解・聴解・模擬試験まで完全対応。</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">覚える（単語・文法）</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">練習（穴埋め・読解・聴解）</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">模擬試験</span>
+            <div class="p-7 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold">3. JLPT 完全対策</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">N1〜N5 全35教材</span>
+                </div>
+                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">「勉強方法から選ぶ」「レベルから選ぶ」の2通りで迷わずアクセス。語彙・文法・穴埋め・読解・聴解から本番形式の模擬試験までこれ1つで完結します。</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">覚える（単語・文法）</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">練習（穴埋め・読解・聴解）</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">模擬試験</span>
+              </div>
             </div>
           </div>
 
-          <!-- メディア & マイページ -->
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-base font-bold">4. メディア ＆ マイページ</span>
-              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">毎日更新</span>
+          <!-- 4. メディア & マイページ -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] overflow-hidden flex flex-col">
+            <div class="bg-[#FAFAFA] border-b border-[#E4E4E7] px-6 py-8 flex items-center justify-center">
+              <svg width="210" height="106" viewBox="0 0 210 106" fill="none" stroke="#18181B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Phone with Lock-Screen Vocab Widget -->
+                <rect x="28" y="14" width="56" height="82" rx="12" fill="#FFFFFF"/>
+                <line x1="48" y1="22" x2="64" y2="22" stroke="#A1A1AA" stroke-width="2"/>
+                <rect x="35" y="34" width="42" height="28" rx="6" fill="#18181B" stroke="none"/>
+                <text x="56" y="47" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF" stroke="none">今日の単語</text>
+                <line x1="42" y1="54" x2="70" y2="54" stroke="#A1A1AA" stroke-width="1.5"/>
+                <rect x="35" y="68" width="42" height="14" rx="4" fill="#F4F4F5" stroke="none"/>
+                <!-- News & Forgetting Curve Card -->
+                <rect x="100" y="18" width="84" height="36" rx="8" fill="#FFFFFF"/>
+                <rect x="108" y="26" width="22" height="20" rx="4" fill="#F4F4F5" stroke="#D4D4D8"/>
+                <line x1="138" y1="31" x2="174" y2="31" stroke="#18181B"/>
+                <line x1="138" y1="40" x2="166" y2="40" stroke="#A1A1AA"/>
+                <!-- Forgetting Curve Retention Arc -->
+                <rect x="100" y="60" width="84" height="34" rx="8" fill="#FFFFFF"/>
+                <path d="M110 86 Q128 66 144 76 T176 66" stroke="#18181B" stroke-width="2" fill="none"/>
+                <circle cx="176" cy="66" r="3" fill="#18181B"/>
+              </svg>
             </div>
-            <p class="text-[#52525B] leading-relaxed">やさしい日本語ニュース・今日のお題ボード・ブログ・YouTubeに加え、マイリスト・忘却曲線復習・スマホ待受ウィジェットで継続をサポート。</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ニュース・お題ボード</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">忘却曲線復習</span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">待受ウィジェット</span>
+            <div class="p-7 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold">4. 毎日楽しく続ける</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">毎日更新</span>
+                </div>
+                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">やさしい日本語ニュース・1行お題ボード・動画・コラムに加え、マイリスト・忘却曲線復習・スマホ待受ウィジェットで「自然と開く」習慣を作ります。</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">毎日ニュース</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">今日のお題ボード</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">忘却曲線復習</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">待受ウィジェット</span>
+              </div>
             </div>
           </div>
+
         </div>
       </section>
 
       <!-- Mid-Page Free Trial CTA Band -->
-      <section class="rounded-2xl bg-[#27272A] text-white p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="space-y-1 text-center sm:text-left">
+      <section class="rounded-3xl bg-[#27272A] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="space-y-1.5 text-center sm:text-left">
           <p class="text-xs text-[#A1A1AA] font-semibold">まずは14日間、すべての機能を無料でお試し</p>
-          <p class="text-lg font-bold">自分のレベルに合ったステージから、今日すぐ始められます</p>
+          <p class="text-lg sm:text-xl font-bold">自分のレベルに合ったステージから、今日すぐ始められます</p>
         </div>
-        <button onclick="setMode('member')" class="px-6 py-3 rounded-full bg-white hover:bg-[#F4F4F5] text-[#18181B] text-sm font-bold shrink-0">フリートライアルへ進む →</button>
+        <button onclick="setMode('member')" class="px-7 py-3.5 rounded-full bg-white hover:bg-[#F4F4F5] text-[#18181B] text-sm font-bold shrink-0">フリートライアルへ進む →</button>
       </section>
 
-      <!-- 3. 使い方 (#lp-howto) -->
-      <section id="lp-howto" class="space-y-6 scroll-mt-24">
-        <div class="text-center space-y-1">
-          <p class="text-xs font-bold tracking-widest text-[#71717A]">HOW TO USE</p>
-          <h2 class="text-2xl font-bold">使い方（1日10分の学習サイクル）</h2>
+      <!-- 3. 使い方 ＆ こだわりポイント (#lp-howto — Detailed Feature Walkthroughs with Visual Mini-UIs!) -->
+      <section id="lp-howto" class="space-y-10 scroll-mt-24">
+        <div class="text-center space-y-2 max-w-xl mx-auto">
+          <p class="text-xs font-bold tracking-widest text-[#71717A]">HOW TO USE &amp; HIGHLIGHTS</p>
+          <h2 class="text-2xl sm:text-3xl font-bold">使い方 ＆ こだわりポイント</h2>
+          <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">「読めない漢字が調べられない」「教科書とリアルな会話が違う」——学習者がつまずく瞬間を1つずつ解決する工夫を詰め込みました。</p>
         </div>
+
+        <!-- 3-Step Compact Overview Strip -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2.5">
-            <span class="inline-block font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[11px]">STEP 1</span>
-            <h3 class="text-base font-bold">基礎でわかる</h3>
-            <p class="text-[#52525B] leading-relaxed">結論がすぐわかるテキストを読み、そのまま連動フラッシュカードで音声つき暗記。</p>
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-[#18181B] text-white font-bold flex items-center justify-center shrink-0">1</span>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold">基礎でわかる</h3>
+              <p class="text-[#52525B] leading-relaxed">体系テキストで理解し、そのまま連動フラッシュカードで音声つき暗記。</p>
+            </div>
           </div>
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2.5">
-            <span class="inline-block font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[11px]">STEP 2</span>
-            <h3 class="text-base font-bold">実践で使ってみる</h3>
-            <p class="text-[#52525B] leading-relaxed">学んだ文法を「シチュエーション別日本語」や「AI会話特訓」「AI日記添削」でアウトプット。</p>
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-[#18181B] text-white font-bold flex items-center justify-center shrink-0">2</span>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold">実践で使ってみる</h3>
+              <p class="text-[#52525B] leading-relaxed">シチュエーション別表現・AI会話・3パターン変換・日記添削でアウトプット。</p>
+            </div>
           </div>
-          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2.5">
-            <span class="inline-block font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[11px]">STEP 3</span>
-            <h3 class="text-base font-bold">忘れる前に復習</h3>
-            <p class="text-[#52525B] leading-relaxed">マイページの「マイリスト」と「忘却曲線・今日の復習」で、無理なく記憶に定着させます。</p>
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-[#18181B] text-white font-bold flex items-center justify-center shrink-0">3</span>
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold">忘れる前に復習</h3>
+              <p class="text-[#52525B] leading-relaxed">保存した単語を忘却曲線と待受ウィジェットで1日3分ずつ定着。</p>
+            </div>
           </div>
+        </div>
+
+        <!-- 5 Detailed Alternating Feature Spotlight Cards -->
+        <div class="space-y-6">
+
+          <!-- POINT 01: 手書き漢字検索 -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+            <div class="md:col-span-5 bg-[#FAFAFA] rounded-2xl border border-[#E4E4E7] p-5 space-y-3">
+              <div class="flex items-center justify-between rounded-full border-2 border-[#18181B] bg-white px-3 py-1.5 text-[11px]">
+                <span class="text-[#71717A]">駅・図書館…</span>
+                <span class="flex items-center gap-1.5 pl-2 border-l border-[#E4E4E7]">
+                  <span class="w-5 h-5 rounded-full bg-[#18181B] text-white flex items-center justify-center">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  </span>
+                </span>
+              </div>
+              <div class="flex items-center gap-3 justify-center">
+                <div class="w-24 h-24 rounded-xl bg-white border-2 border-[#D4D4D8] relative flex items-center justify-center">
+                  <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#E4E4E7]"></div>
+                  <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-[#E4E4E7]"></div>
+                  <span class="text-4xl font-bold relative">駅</span>
+                </div>
+                <div class="space-y-1.5 text-center">
+                  <span class="block text-[10px] font-bold text-[#71717A]">認識候補</span>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <span class="w-9 h-9 rounded-lg bg-[#18181B] text-white font-bold flex items-center justify-center text-sm">駅</span>
+                    <span class="w-9 h-9 rounded-lg bg-white border border-[#D4D4D8] font-bold flex items-center justify-center text-sm">駐</span>
+                    <span class="w-9 h-9 rounded-lg bg-white border border-[#D4D4D8] font-bold flex items-center justify-center text-sm">験</span>
+                    <span class="w-9 h-9 rounded-lg bg-white border border-[#D4D4D8] font-bold flex items-center justify-center text-sm">馬</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 01</span>
+              <h3 class="text-lg sm:text-xl font-bold leading-snug">読めない漢字は、画面に「手書き」ですぐ調べられる</h3>
+              <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                街の看板やテキストで「読み方がわからない漢字」に出会っても大丈夫。検索バー右端の鉛筆ボタンから、<strong>正方形のマス目に指やマウスでなぞるだけ</strong>で意味と読み方を一発検索できます。書き順が少し違っても候補が出て、<strong>「図」「書」「館」と1文字ずつ続けて熟語検索</strong>や、画数が多い漢字を<strong>部首から探す</strong>ことも可能です。
+              </p>
+              <button onclick="openHandwritingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#18181B] hover:bg-[#18181B] hover:text-white text-xs font-bold transition">手書き検索パッドを今すぐ試す →</button>
+            </div>
+          </div>
+
+          <!-- POINT 02: 3パターン表現変換 -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+            <div class="md:col-span-7 space-y-3 order-2 md:order-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 02</span>
+              <h3 class="text-lg sm:text-xl font-bold leading-snug">「これ、日本語で何と言う？」を3つの丁寧さで一気に聞き比べ</h3>
+              <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                教科書どおりの日本語だけでは、「友だちには硬すぎる」「先生や上司には少し失礼かも…」と迷ってしまうもの。ホーム画面から母国語で入力するだけで、<strong>「丁寧（ビジネス・先生）」「ふつう（日常）」「カジュアル（友だち）」の3パターン</strong>を瞬時に並べて表示。相手との距離感にぴったりの生きた表現が自然と身につきます。
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-[#FAFAFA] rounded-2xl border border-[#E4E4E7] p-5 space-y-2 text-xs order-1 md:order-2">
+              <div class="px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] text-[11px] text-[#52525B]">入力：I'll be 5 minutes late.</div>
+              <div class="p-2.5 rounded-xl bg-white border border-[#E4E4E7] space-y-0.5">
+                <span class="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#18181B] text-white">丁寧</span>
+                <p class="font-bold">5分ほど遅れてしまいます。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-[#E4E4E7] space-y-0.5">
+                <span class="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#52525B] text-white">ふつう</span>
+                <p class="font-bold">すみません、5分くらい遅れます。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-[#E4E4E7] space-y-0.5">
+                <span class="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#E4E4E7] text-[#18181B]">カジュアル</span>
+                <p class="font-bold">ごめん、5分くらい遅れる！</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- POINT 03: 自動連動マイリスト＆忘却曲線 -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+            <div class="md:col-span-5 bg-[#FAFAFA] rounded-2xl border border-[#E4E4E7] p-5 space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-[#D4D4D8] flex items-center justify-between">
+                <span class="font-bold">テキスト・ニュースで保存</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#18181B] text-white text-[10px] font-bold">保存済み</span>
+              </div>
+              <div class="text-center text-[#71717A] font-bold text-[11px]">↓ 自動で同期</div>
+              <div class="p-3 rounded-xl bg-white border border-[#D4D4D8] flex items-center justify-between">
+                <div>
+                  <p class="font-bold">忘却曲線・今日の復習</p>
+                  <p class="text-[10px] text-[#71717A]">忘れかけた10語を3分で出題</p>
+                </div>
+                <span class="font-bold text-[11px]">開始 →</span>
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 03</span>
+              <h3 class="text-lg sm:text-xl font-bold leading-snug">保存した単語はぜんぶ自動連動。忘れる直前に3分で復習</h3>
+              <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                テキスト・辞書・ニュース・JLPT問題で「覚えておきたい」と思った言葉をタップして保存するだけで、マイページ左上の<strong>マイリスト</strong>に一元集約。さらに<strong>忘却曲線アルゴリズム</strong>が「そろそろ忘れそう」なタイミングを自動計算して出題してくれるので、自分で単語帳を作り直す手間はゼロです。
+              </p>
+            </div>
+          </div>
+
+          <!-- POINT 04: なぞり書き＆印刷PDF -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+            <div class="md:col-span-7 space-y-3 order-2 md:order-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 04</span>
+              <h3 class="text-lg sm:text-xl font-bold leading-snug">画面で「なぞり書き」も、紙の「印刷練習シート」も両方できる</h3>
+              <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                ひらがな・カタカナ・漢字は、画面上で正しい書き順をアニメーションで確認しながら指やペンでなぞって練習できます。さらに「やっぱり紙と鉛筆でしっかり書きたい！」という方のために、<strong>そのまま印刷できる練習用PDFシート</strong>も完備。お子さまから大人の学び直しまで対応します。
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-[#FAFAFA] rounded-2xl border border-[#E4E4E7] p-5 flex items-center justify-center gap-4 order-1 md:order-2">
+              <div class="w-24 h-24 rounded-xl bg-white border-2 border-[#18181B] relative flex items-center justify-center">
+                <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#E4E4E7]"></div>
+                <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-[#E4E4E7]"></div>
+                <span class="text-4xl font-bold text-[#A1A1AA]">あ</span>
+                <span class="absolute top-1.5 left-2 text-[9px] font-bold px-1 rounded bg-[#18181B] text-white">1</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <span class="block px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-bold">書き順ガイド付き</span>
+                <span class="block px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8] font-bold">印刷用PDF対応</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- POINT 05: スマホ待受ウィジェット＆毎日ニュース -->
+          <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+            <div class="md:col-span-5 bg-[#FAFAFA] rounded-2xl border border-[#E4E4E7] p-5 flex items-center justify-center gap-4">
+              <div class="w-32 rounded-2xl border-2 border-[#18181B] bg-white p-3 space-y-2 text-center">
+                <p class="text-[10px] font-bold text-[#71717A]">9:41</p>
+                <div class="p-2.5 rounded-xl bg-[#18181B] text-white space-y-0.5">
+                  <p class="text-[9px] opacity-75">待受ウィジェット</p>
+                  <p class="text-xs font-bold">承知しました</p>
+                  <p class="text-[9px] opacity-80">Understood (Polite)</p>
+                </div>
+              </div>
+              <div class="space-y-2 text-[11px] max-w-[130px]">
+                <div class="p-2.5 rounded-xl bg-white border border-[#D4D4D8] font-bold">毎日ニュース<span class="block font-normal text-[10px] text-[#71717A] mt-0.5">1分音声つき</span></div>
+                <div class="p-2.5 rounded-xl bg-white border border-[#D4D4D8] font-bold">今日のお題ボード<span class="block font-normal text-[10px] text-[#71717A] mt-0.5">1行投稿で交流</span></div>
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 05</span>
+              <h3 class="text-lg sm:text-xl font-bold leading-snug">待受ウィジェット ＆ 毎日コンテンツで「無理なく続く」</h3>
+              <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                「勉強しよう」と気合を入れなくても大丈夫。<strong>スマホの待受ウィジェット</strong>を設定しておけば、スマホを開くたびにマイリストの単語が1つ目に飛び込んできます。さらに毎日更新のやさしい日本語ニュースと1行お題ボードで、移動時間の3分が楽しい習慣に変わります。
+              </p>
+            </div>
+          </div>
+
         </div>
       </section>
 
