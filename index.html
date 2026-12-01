@@ -1127,7 +1127,7 @@
         ],
         media: [
           ["news", "ニュースで学ぶ日本語", "日本の身近な話題をやさしい日本語で毎日更新。音読音声つきでリスニング力も自然と伸びます"],
-          ["board", "今日のお題ボード", "毎日届くテーマに日本語で1行投稿。世界中の学習者の回答をのぞきながら楽しく続けられます"],
+          ["board", "今週のお題＆アンケート", "週1回の選択式アンケート投票＆日本語1行投稿。毎週の結果発表を見ながら世界中の学習者と楽しく続けられます"],
           ["video", "YouTube 動画", "スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます"],
           ["blog", "ブログ・コラム", "教科書には載っていないニュアンスの違いや日本の暮らし・文化を、読みもの感覚で楽しく解説"]
         ],
@@ -1205,7 +1205,7 @@
         ],
         media: [
           ["news", "Learn with News", "Read daily stories from Japan in approachable Japanese, complete with shadowing audio."],
-          ["board", "Daily Topic Board", "Share one line in Japanese on today's prompt and get inspired by learners around the world."],
+          ["board", "Weekly Topic & Poll", "Vote in our weekly poll, share one line in Japanese, and check out the weekly results with learners worldwide."],
           ["video", "YouTube Videos", "Watch bite-sized 1-minute tips and shadowing videos to catch natural rhythm and intonation."],
           ["blog", "Blog", "Explore subtle nuances, real-world usage, and Japanese culture that textbooks rarely cover."]
         ],
@@ -1285,20 +1285,86 @@
       }
     }
 
+    // Weekly Poll State (Interactive 1-tap voting right on Home!)
+    let weeklyPollVoted = null;
+    const WEEKLY_POLL_OPTS = {
+      ja: [
+        { id: 'kyoto', label: '京都', votes: 54 },
+        { id: 'hokkaido', label: '北海道', votes: 39 },
+        { id: 'tokyo', label: '東京', votes: 23 },
+        { id: 'okinawa', label: '沖縄', votes: 12 }
+      ],
+      en: [
+        { id: 'kyoto', label: 'Kyoto', votes: 54 },
+        { id: 'hokkaido', label: 'Hokkaido', votes: 39 },
+        { id: 'tokyo', label: 'Tokyo', votes: 23 },
+        { id: 'okinawa', label: 'Okinawa', votes: 12 }
+      ]
+    };
+    function voteWeeklyPoll(optId) {
+      if (weeklyPollVoted) return;
+      weeklyPollVoted = optId;
+      ['ja', 'en'].forEach(l => {
+        const hit = WEEKLY_POLL_OPTS[l].find(o => o.id === optId);
+        if (hit) hit.votes += 1;
+      });
+      renderWeeklyPollBox();
+    }
+    function renderWeeklyPollBox() {
+      const box = document.getElementById('weekly-poll-area');
+      if (!box) return;
+      const isJa = lang === 'ja';
+      const opts = WEEKLY_POLL_OPTS[lang];
+      const total = opts.reduce((s, o) => s + o.votes, 0);
+      if (!weeklyPollVoted) {
+        box.innerHTML = `
+          <div class="grid grid-cols-2 gap-1.5">
+            ${opts.map(o => `
+              <button onclick="voteWeeklyPoll('${o.id}')" class="px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] hover:border-[#18181B] hover:bg-white text-left font-bold flex items-center justify-between transition">
+                <span>${o.label}</span>
+                <span class="text-[10px] text-[#71717A]">${isJa ? '投票' : 'Vote'}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="space-y-1.5">
+            ${opts.map(o => {
+              const pct = Math.round((o.votes / total) * 100);
+              const picked = o.id === weeklyPollVoted;
+              return `
+                <div class="space-y-0.5">
+                  <div class="flex justify-between text-[11px] ${picked ? 'font-extrabold text-[#18181B]' : 'font-semibold text-[#52525B]'}">
+                    <span>${o.label}${picked ? (isJa ? '（投票済）' : ' (Voted)') : ''}</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-[#F4F4F5] overflow-hidden">
+                    <div class="h-full rounded-full ${picked ? 'bg-[#18181B]' : 'bg-[#A1A1AA]'}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <p class="text-[10px] text-[#71717A] pt-0.5">${isJa ? `計 ${total}票 ・ 来週月曜に結果発表！` : `${total} votes total ・ Results announced Monday!`}</p>
+          </div>
+        `;
+      }
+    }
+
     // Center-mode Infinite Peek Carousel (Home — Clean Category Labels; NEW separated into footer strip!)
     const HOME_SLIDES = {
       ja: [
         { tag: "毎日ニュース", isNew: true, sub: "3レベル切替（N5〜N1）・理解クイズ＆音声つき", title: "コンビニの新しいセルフレジ、使い方が話題に", foot: "12/01 更新 ｜ 無料1記事・有料読み放題", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
         { tag: "ブログ・コラム", isNew: true, sub: "何が違う？ニュアンス徹底比較", title: "「了解しました」vs「承知しました」", foot: "12/01 更新 ｜ 関連ニュース・文法つき", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
         { tag: "YouTube 動画", isNew: true, sub: "ニュース聞き流し・1分シャドーイング動画", title: "「大丈夫です」のリアルな使い分け 4選", foot: "11/30 更新 ｜ 音声＋字幕つき", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
-        { tag: "人気のお題ボード（月間1位）", isNew: false, sub: "今月128人が日本語で1行投稿中", title: "お題：一番好きな日本の食べ物は？", foot: "みんなの回答を読んで「いいね」してみよう", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
+        { tag: "先週のアンケート結果発表", isNew: true, sub: "投票 128件 ｜ お題：一番好きな日本の食べ物は？", title: "1位 ラーメン 44% ／ 2位 寿司 31%", foot: "毎週月曜に結果発表＆新しいお題を公開！", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
         { tag: "おすすめ機能", isNew: false, sub: "スマホを開くたびに自動で1語インプット", title: "待受ウィジェットで単語を毎日1回チェック", foot: "設定は30秒 ｜ iPhone・Android対応", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
       ],
       en: [
         { tag: "Daily News", isNew: true, sub: "3 JLPT levels + comprehension quiz & audio", title: "New convenience store self-checkouts spark buzz", foot: "Updated 12/01 ｜ Free: 1/day, Pro: Unlimited", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
         { tag: "Blog & Columns", isNew: true, sub: "What's the difference? Nuance guide", title: "「了解しました」vs「承知しました」", foot: "Updated 12/01 ｜ With related articles", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
         { tag: "YouTube Videos", isNew: true, sub: "Listening news & 1-minute shadowing", title: "4 real-life ways to use 「大丈夫です」", foot: "Updated 11/30 ｜ Audio & subtitles", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
-        { tag: "Top Topic This Month", isNew: false, sub: "128 learners posting 1 line in Japanese", title: "Topic: What is your favorite Japanese food?", foot: "Read everyone's answers and join in", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
+        { tag: "Last Week's Poll Results", isNew: true, sub: "128 votes ｜ Favorite Japanese food?", title: "#1 Ramen 44% ／ #2 Sushi 31%", foot: "New poll & results every Monday!", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
         { tag: "Featured Tool", isNew: false, sub: "Review 1 word every time you unlock your phone", title: "Set up your Lock Screen Vocabulary Widget", foot: "30-second setup ｜ iPhone & Android", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
       ]
     };
@@ -1695,23 +1761,28 @@
               <div id="cc-dots" class="flex items-center justify-center gap-2.5 mt-4"></div>
             </section>
 
-            <!-- BLOCK 3 (PATTERN 2 BOTTOM): 今日のお題（1行投稿）＋ 今日の忘却曲線復習 -->
+            <!-- BLOCK 3: 今週のお題＆選択式アンケート（週1更新）＋ 前回の続きから -->
             <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-2.5">
+              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-sm">${isJa ? '今日のお題：行ってみたい場所は？' : "Today's Topic: Where do you want to visit?"}</span>
-                  <button onclick="openHub('media')" class="font-bold text-[#71717A] hover:text-[#18181B] shrink-0">${isJa ? '一覧 →' : 'View all →'}</button>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="px-2 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#3F3F46] shrink-0">${isJa ? '週1回' : 'Weekly'}</span>
+                    <span class="font-bold text-sm truncate">${isJa ? '今週のお題：行ってみたい場所は？' : "Weekly Poll: Where to visit?"}</span>
+                  </div>
+                  <button onclick="openHub('media')" class="font-bold text-[#71717A] hover:text-[#18181B] shrink-0">${isJa ? '結果・一覧 →' : 'Results →'}</button>
                 </div>
-                <div class="flex gap-2">
-                  <input id="home-board-input" type="text" placeholder="${t('homeBoardPh')}" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-[#D4D4D8] focus:border-[#18181B] outline-none" />
+                <!-- Interactive 4-Choice Poll (1-tap vote -> instant % bar results!) -->
+                <div id="weekly-poll-area"></div>
+                <div class="flex gap-2 pt-0.5">
+                  <input id="home-board-input" type="text" placeholder="${isJa ? '理由を日本語で1行書いてみよう（任意）…' : 'Add a 1-line reason in Japanese (optional)...'}" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-[#D4D4D8] focus:border-[#18181B] outline-none" />
                   <button onclick="addBoardPost()" class="px-3.5 py-1.5 rounded-lg bg-[#18181B] text-white font-bold shrink-0">${t('homeBoardPost')}</button>
                 </div>
                 <p id="board-ng-warn" class="hidden text-[11px] font-bold text-[#B91C1C]">${isJa ? '不適切な表現または外部連絡先・URLが含まれているため投稿できません。' : 'Cannot post: contains restricted words, contact info, or URLs.'}</p>
                 <p id="board-ok-msg" class="hidden text-[11px] font-semibold text-[#3F3F46]"></p>
               </div>
 
-              <!-- Exact approved "前回の続きから" card right next to Today's Topic! -->
-              <button onclick="openLesson()" class="text-left bg-white rounded-2xl border-2 border-[#18181B] p-5 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition">
+              <!-- Exact approved "前回の続きから" card right next to Weekly Topic & Poll! -->
+              <div role="button" tabindex="0" onclick="openLesson()" class="cursor-pointer text-left bg-white rounded-2xl border-2 border-[#18181B] p-5 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition">
                 <div class="space-y-1 min-w-0">
                   <span class="inline-block px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? '前回の続きから' : 'Continue Learning'}</span>
                   <p class="font-bold text-sm truncate">${isJa ? 'テキスト Stage 4-1（進捗 72%）' : 'Textbook Stage 4-1 (72%)'}</p>
@@ -1720,7 +1791,7 @@
                 <span class="w-9 h-9 rounded-full bg-[#18181B] text-white flex items-center justify-center shrink-0">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </span>
-              </button>
+              </div>
             </section>
 
             <!-- BLOCK 4 (ONLY FOR GENERAL SELF-STUDY USERS — Auto-hidden for linked students!) -->
@@ -1771,6 +1842,7 @@
           </div>
         `;
         initHomeCarousel();
+        renderWeeklyPollBox();
       } else if (hub === 'mypage') {
         st.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2343,7 +2415,7 @@
         ],
         media: [
           { badge: '毎日2〜3本・3レベル切替・理解クイズ付き', active: 'NEW 12/01更新', progress: 0, resumeTitle: '前回の記事：コンビニの新セルフレジ（N5〜N1切替＋3問）' },
-          { badge: '参加型1行掲示板', active: '', progress: 0, resumeTitle: '今日のお題：行ってみたい場所は？' },
+          { badge: '週1回更新・選択式アンケート＆1行投稿', active: '毎週月曜 結果発表', progress: 0, resumeTitle: '今週のお題：日本で一番行ってみたい場所は？（投票受付中）' },
           { badge: 'ニュース聞き流し・1分ショート', active: 'NEW 11/30更新', progress: 0, resumeTitle: '前回の動画：「大丈夫です」の使い分け' },
           { badge: 'ニュアンス比較・SEO/文化コラム', active: 'NEW 12/01更新', progress: 0, resumeTitle: '前回の記事：「了解」vs「承知」（関連ニュース付き）' }
         ]
@@ -2363,7 +2435,7 @@
         ],
         media: [
           { badge: '2–3 Daily / 3 Levels / Quizzes', active: 'NEW 12/01', progress: 0, resumeTitle: 'Latest News: Convenience Store Self-Checkouts' },
-          { badge: '1-Line Community Prompts', active: '', progress: 0, resumeTitle: "Today's Topic: Where to visit?" },
+          { badge: 'Weekly Poll + 1-Line Posts', active: 'Results Every Mon', progress: 0, resumeTitle: "Weekly Poll: Where in Japan do you want to visit?" },
           { badge: 'Listening News & 1-Min Shorts', active: 'NEW 11/30', progress: 0, resumeTitle: 'Latest Video: Ways to use 大丈夫です' },
           { badge: 'Nuance & Culture Columns', active: 'NEW 12/01', progress: 0, resumeTitle: 'Latest Article: 了解 vs 承知' }
         ]
