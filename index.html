@@ -447,7 +447,7 @@
                   <span class="text-lg font-bold">2. 実践で使いこなす</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">4機能</span>
                 </div>
-                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">AIとのロールプレイ会話や3パターン言い換え比較、旅行・仕事など14のリアルな場面フレーズ、ビジネス敬語、AI日記添削までアウトプットを徹底強化。</p>
+                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">AIとのロールプレイ会話や3パターン言い換え比較、定番フレーズ習得→AI実践の2ステップで学ぶシチュエーション別（初期20場面→順次100場面超え）、ビジネス敬語、AI日記添削までアウトプットを徹底強化。</p>
               </div>
               <div class="flex flex-wrap gap-2 pt-2">
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AIと会話特訓</span>
@@ -728,6 +728,7 @@
           <p class="text-xs font-bold tracking-widest text-[#71717A]">PRICING</p>
           <h2 class="text-2xl font-bold">料金プラン</h2>
           <p class="text-xs text-[#52525B]">すべての有料プランに14日間の無料体験がつきます（いつでも解約・一時休止OK）</p>
+          <p class="text-[11px] text-[#71717A]">※お住まいの国・地域に合わせて支払通貨・現地価格が自動で切り替わります（JPY / USD / EUR / TWD / HKD / KRW 等）</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div class="rounded-2xl border border-[#E4E4E7] p-6 flex flex-col justify-between gap-4">
@@ -845,6 +846,18 @@
         </form>
         <div id="teacher-form-done" class="hidden p-4 rounded-xl bg-[#F4F4F5] border border-[#D4D4D8] text-xs font-bold">送信が完了しました。メールへ最新版PDFのダウンロードURLを自動送信しました（同時に運営へ回答内容が自動通知されます）。</div>
       </div>
+
+      <!-- Teacher Affiliate PR Box (Pen Tablet Guide) -->
+      <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#71717A]">PR</span>
+            <p class="text-sm font-bold">iPad不要・3,000円台で始められるオンライン授業おすすめペンタブ</p>
+          </div>
+          <p class="text-[#52525B]">横並び板書が最も書きやすい推奨ペンタブ（XPPen Deco 640）とマウスモード設定ガイドを公開ページで紹介しています。</p>
+        </div>
+        <button onclick="alert('公開ガイドページ（おすすめペンタブ・Amazonリンク）が開きます')" class="px-4 py-2 rounded-full border border-[#18181B] hover:bg-[#18181B] hover:text-white font-bold shrink-0 transition">ガイドを見る →</button>
+      </div>
     </div>
 
     <!-- VIEW B: LOGGED-IN HUB -->
@@ -945,7 +958,7 @@
           </div>
 
           <button onclick="alert('支払い方法変更画面')" data-i18n="setPay" class="w-full text-left p-3 rounded-xl border border-[#D4D4D8] font-bold">お支払い方法の変更 →</button>
-          <button onclick="alert('解約前の3段階確認フローが開きます')" data-i18n="setCancel" class="w-full text-left p-3 rounded-xl border border-[#E4E4E7] text-[#71717A]">プランの解約手続き（確認ステップあり） ›</button>
+          <button onclick="openCancelFlow()" data-i18n="setCancel" class="w-full text-left p-3 rounded-xl border border-[#E4E4E7] text-[#71717A] hover:text-[#18181B]">プランの解約手続き（確認ステップあり） ›</button>
         </div>
         <div id="sp-account" class="hidden space-y-4">
           <div class="space-y-1"><label data-i18n="setEmail" class="font-bold block">メールアドレス変更</label><input type="email" value="alex@example.com" class="w-full px-3 py-2 rounded-lg border border-[#D4D4D8]" /></div>
@@ -1022,6 +1035,11 @@
 
   <!-- QUICK SAVE TOAST -->
   <div id="sel-toast" class="hidden fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-[95] bg-[#18181B] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-[#3F3F46]"></div>
+
+  <!-- MODAL: 3-STEP CANCELLATION CONFIRMATION FLOW (Churn Prevention) -->
+  <div id="modal-cancel" class="hidden fixed inset-0 z-[92] bg-black/50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-cancel')">
+    <div id="cancel-modal-card" class="bg-white w-full max-w-md rounded-2xl border-2 border-[#18181B] overflow-hidden shadow-2xl"></div>
+  </div>
 
   <!-- SCREENSHOT 4: WORD DICTIONARY & MY LIST MODAL (単語辞書 & マイリスト + 関連するJLPT単語) -->
   <div id="modal-dict" class="hidden fixed inset-0 z-[90] bg-black/45 flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) closeModal('modal-dict')">
@@ -1103,7 +1121,7 @@
         ],
         practice: [
           ["aiChat", "AIと会話特訓", "カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます"],
-          ["scene", "シチュエーション別日本語", "旅行・買い物・学校・仕事など14のリアルな場面で、そのまま使える生きたフレーズを身につけよう"],
+          ["scene", "シチュエーション別日本語", "旅行・飲食・買い物・暮らし・仕事まで100場面へ拡充中。①定番フレーズ習得 → ②AI店員ロールプレイの2ステップで定着"],
           ["brief", "ビジネス敬語", "職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます"],
           ["diary", "AI日記添削", "今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します"]
         ],
@@ -1181,7 +1199,7 @@
         ],
         practice: [
           ["aiChat", "AI Conversation", "Role-play everyday scenes with AI and compare Polite, Standard, and Casual phrasing anytime."],
-          ["scene", "Situational Japanese", "Pick up natural phrases you can use right away across 14 real-life scenes, from travel to work."],
+          ["scene", "Situational Japanese", "Expanding toward 100+ real-life scenes—master core phrases first, then role-play with AI in Polite or Casual Japanese."],
           ["brief", "Business Keigo", "Learn polite workplace Japanese with confidence—from 350+ core expressions to business emails."],
           ["diary", "AI Diary Correction", "Write freely about your day and receive gentle, natural phrasing feedback from AI."]
         ],
@@ -1267,21 +1285,21 @@
       }
     }
 
-    // Center-mode Infinite Peek Carousel (Home)
+    // Center-mode Infinite Peek Carousel (Home — Clean Category Labels; NEW separated into footer strip!)
     const HOME_SLIDES = {
       ja: [
-        { tag: "NEW ニュース", sub: "毎日やさしい日本語・1分音声つき", title: "コンビニの新しいセルフレジ、使い方が話題に", foot: "N5〜N4レベル ｜ 12/01 更新", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
-        { tag: "NEW ブログ", sub: "何が違う？ニュアンス徹底比較", title: "「了解しました」vs「承知しました」", foot: "目上の人に失礼にならない言い換えを解説", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
-        { tag: "NEW YouTube", sub: "1分ショート動画でリアルな発音を確認", title: "「大丈夫です」のリアルな使い分け 4選", foot: "コンビニの断り方から相手への気遣いまで", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
-        { tag: "人気のお題ボード（月間1位）", sub: "今月128人が日本語で1行投稿中", title: "お題：一番好きな日本の食べ物は？", foot: "みんなの回答を読んで「いいね」してみよう", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
-        { tag: "おすすめ機能", sub: "スマホを開くたびに自動で1語インプット", title: "待受ウィジェットで単語を毎日1回チェック", foot: "設定は30秒 ｜ iPhone・Android対応", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
+        { tag: "毎日ニュース", isNew: true, sub: "3レベル切替（N5〜N1）・理解クイズ＆音声つき", title: "コンビニの新しいセルフレジ、使い方が話題に", foot: "12/01 更新 ｜ 無料1記事・有料読み放題", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
+        { tag: "ブログ・コラム", isNew: true, sub: "何が違う？ニュアンス徹底比較", title: "「了解しました」vs「承知しました」", foot: "12/01 更新 ｜ 関連ニュース・文法つき", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
+        { tag: "YouTube 動画", isNew: true, sub: "ニュース聞き流し・1分シャドーイング動画", title: "「大丈夫です」のリアルな使い分け 4選", foot: "11/30 更新 ｜ 音声＋字幕つき", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
+        { tag: "人気のお題ボード（月間1位）", isNew: false, sub: "今月128人が日本語で1行投稿中", title: "お題：一番好きな日本の食べ物は？", foot: "みんなの回答を読んで「いいね」してみよう", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
+        { tag: "おすすめ機能", isNew: false, sub: "スマホを開くたびに自動で1語インプット", title: "待受ウィジェットで単語を毎日1回チェック", foot: "設定は30秒 ｜ iPhone・Android対応", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
       ],
       en: [
-        { tag: "NEW News", sub: "Daily easy Japanese with 1-min audio", title: "New convenience store self-checkouts spark buzz", foot: "JLPT N5–N4 ｜ Updated 12/01", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
-        { tag: "NEW Blog", sub: "What's the difference? Nuance guide", title: "「了解しました」vs「承知しました」", foot: "Polite alternatives that never sound rude to superiors", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
-        { tag: "NEW YouTube", sub: "1-minute video for real pronunciation", title: "4 real-life ways to use 「大丈夫です」", foot: "From politely declining bags to checking on friends", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
-        { tag: "Top Topic This Month", sub: "128 learners posting 1 line in Japanese", title: "Topic: What is your favorite Japanese food?", foot: "Read everyone's answers and join in", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
-        { tag: "Featured Tool", sub: "Review 1 word every time you unlock your phone", title: "Set up your Lock Screen Vocabulary Widget", foot: "30-second setup ｜ iPhone & Android", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
+        { tag: "Daily News", isNew: true, sub: "3 JLPT levels + comprehension quiz & audio", title: "New convenience store self-checkouts spark buzz", foot: "Updated 12/01 ｜ Free: 1/day, Pro: Unlimited", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
+        { tag: "Blog & Columns", isNew: true, sub: "What's the difference? Nuance guide", title: "「了解しました」vs「承知しました」", foot: "Updated 12/01 ｜ With related articles", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
+        { tag: "YouTube Videos", isNew: true, sub: "Listening news & 1-minute shadowing", title: "4 real-life ways to use 「大丈夫です」", foot: "Updated 11/30 ｜ Audio & subtitles", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
+        { tag: "Top Topic This Month", isNew: false, sub: "128 learners posting 1 line in Japanese", title: "Topic: What is your favorite Japanese food?", foot: "Read everyone's answers and join in", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
+        { tag: "Featured Tool", isNew: false, sub: "Review 1 word every time you unlock your phone", title: "Set up your Lock Screen Vocabulary Widget", foot: "30-second setup ｜ iPhone & Android", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
       ]
     };
 
@@ -1331,7 +1349,10 @@
               <p class="text-[11px] sm:text-xs opacity-80 mt-2.5 font-medium">${it.s.sub}</p>
               <h2 class="${isSp ? 'text-base' : 'text-2xl'} font-extrabold leading-snug mt-1.5 max-w-lg">${it.s.title}</h2>
             </div>
-            <div class="${it.s.footBg} px-4 py-2 text-center text-[11px] font-semibold tracking-wide">${it.s.foot}</div>
+            <div class="${it.s.footBg} px-4 py-2 flex items-center justify-center gap-2 text-[11px] font-semibold tracking-wide">
+              ${it.s.isNew ? `<span class="px-1.5 py-0.5 rounded bg-white text-[#18181B] text-[9px] font-extrabold tracking-wider leading-none">NEW</span>` : ''}
+              <span>${it.s.foot}</span>
+            </div>
           </div>
         </div>
       `).join('');
@@ -1716,6 +1737,37 @@
               </section>
             ` : ''}
 
+            <!-- BLOCK 5 (HOME BOTTOM — AFFILIATE / PR RECOMMENDED BOOKS & TOOLS) -->
+            <section class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-3 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#71717A]">PR</span>
+                  <h3 class="text-sm font-bold">${currentMode === 'teacher' ? (isJa ? '日本語教師おすすめ機材・定番教材' : 'Recommended Teaching Gear & Books') : (isJa ? 'おすすめ教材・日本旅行＆学習ツール' : 'Recommended Textbooks & Japan Tools')}</h3>
+                </div>
+                <button onclick="openHub('media')" class="text-[11px] font-bold text-[#71717A] hover:text-[#18181B] shrink-0">${isJa ? 'すべて見る →' : 'View all →'}</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${(currentMode === 'teacher' ? [
+                  [isJa ? 'おすすめペンタブ（3,000円台）' : 'Recommended Pen Tablet', isJa ? 'XPPen Deco 640・iPad不要で板書が快適' : 'XPPen Deco 640 for smooth whiteboard teaching'],
+                  [isJa ? '定番の日本語指導テキスト' : 'Classic Teaching Textbooks', isJa ? 'みんなの日本語・教え方ガイド（Amazon）' : 'Minna no Nihongo & teacher guides (Amazon)'],
+                  [isJa ? 'オンライン授業・音質グッズ' : 'Online Lesson Audio Gear', isJa ? 'クリアな音声を届けるおすすめマイク' : 'USB microphones & desk lighting picks']
+                ] : [
+                  [isJa ? 'JLPT・初級定番テキスト' : 'Top JLPT & Beginner Books', isJa ? 'GENKI・TRY!・新完全マスター（Amazon海外対応）' : 'GENKI, TRY!, Shin Kanzen Master (Amazon)'],
+                  [isJa ? '日本旅行 eSIM・交通ガイド' : 'Japan Travel eSIM & Transit', isJa ? '空港受取不要・スマホ1つで即日開通' : 'Instant setup eSIM & IC card guide for Japan'],
+                  [isJa ? '日本語学習おすすめグッズ' : 'Japanese Study Essentials', isJa ? '漢字ノート・電子辞書・シャドーイング用イヤホン' : 'Kanji notebooks & shadowing earphones']
+                ]).map(([title, sub]) => `
+                  <div role="button" tabindex="0" onclick="alert('公開おすすめ紹介ページ（アフィリエイトPR）が開きます：${title}')" class="cursor-pointer p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] flex flex-col justify-between gap-2 transition">
+                    <div>
+                      <p class="font-bold text-[#18181B]">${title}</p>
+                      <p class="text-[11px] text-[#52525B] mt-0.5 leading-snug">${sub}</p>
+                    </div>
+                    <span class="text-[11px] font-bold text-[#18181B]">${isJa ? '詳しく見る →' : 'Learn more →'}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <p class="text-[10px] text-[#71717A]">${isJa ? '※当枠はアフィリエイト広告（Amazonアソシエイト等）を含むおすすめ紹介です。' : '* Contains affiliate links (such as Amazon Associates) to curated study resources.'}</p>
+            </section>
+
           </div>
         `;
         initHomeCarousel();
@@ -1998,6 +2050,22 @@
           `;
         }
       }
+
+      // Subtle Affiliate PR Strip at bottom of JLPT screen (Official Workbooks & Reference Books)
+      const isJa = lang === 'ja';
+      const targetLv = jlptSelectedLevel || 'N1〜N5';
+      st.innerHTML += `
+        <div class="mt-6 bg-white rounded-2xl border border-[#E4E4E7] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#71717A]">PR</span>
+              <span class="font-bold text-[#18181B]">${isJa ? `JLPT ${targetLv} 合格におすすめの公式問題集・参考書` : `Recommended JLPT ${targetLv} Official Workbooks & Guides`}</span>
+            </div>
+            <p class="text-[11px] text-[#52525B]">${isJa ? '新完全マスター・TRY!・公式問題集など、海外からも注文できる厳選リストを紹介（Amazonアソシエイト）' : 'Curated books available worldwide via Amazon (TRY!, Shin Kanzen Master, Official Practice Workbooks)'}</p>
+          </div>
+          <button onclick="alert('JLPTおすすめ参考書ガイド（PR）が開きます')" class="px-4 py-2 rounded-full border border-[#D4D4D8] hover:border-[#18181B] font-bold shrink-0">${isJa ? 'おすすめを見る →' : 'View list →'}</button>
+        </div>
+      `;
     }
 
     // Teacher Student Management: Left = Saved Dates Calendar, Right = Clean Name + Stage/Unread Dot List (【T-2】)
@@ -2269,15 +2337,15 @@
         ],
         practice: [
           { badge: 'ロールプレイ＋3パターン比較', active: '人気機能', progress: 0, resumeTitle: 'ロールプレイ：カフェで注文する（途中）' },
-          { badge: '全14場面', active: '', progress: 0, resumeTitle: '場面 04：レストラン・会計のフレーズ' },
+          { badge: '初期20場面 → 最終100場面超え（2ステップ）', active: '定番＋AI実践', progress: 0, resumeTitle: '場面 04：レストラン・会計（Step 2：AI店員ロールプレイ）' },
           { badge: '351表現＋メール', active: '', progress: 0, resumeTitle: '依頼・お詫びの敬語表現（32 / 351）' },
           { badge: '毎日添削', active: '', progress: 0, resumeTitle: '前回の添削フィードバックを確認' }
         ],
         media: [
-          { badge: '毎日更新・音声つき', active: '本日更新あり', progress: 0, resumeTitle: '前回の記事：コンビニの新セルフレジ' },
+          { badge: '毎日2〜3本・3レベル切替・理解クイズ付き', active: 'NEW 12/01更新', progress: 0, resumeTitle: '前回の記事：コンビニの新セルフレジ（N5〜N1切替＋3問）' },
           { badge: '参加型1行掲示板', active: '', progress: 0, resumeTitle: '今日のお題：行ってみたい場所は？' },
-          { badge: '1分ショート解説', active: '', progress: 0, resumeTitle: '前回の動画：「大丈夫です」の使い分け' },
-          { badge: 'ニュアンス・文化', active: '', progress: 0, resumeTitle: '前回の記事：「了解」vs「承知」' }
+          { badge: 'ニュース聞き流し・1分ショート', active: 'NEW 11/30更新', progress: 0, resumeTitle: '前回の動画：「大丈夫です」の使い分け' },
+          { badge: 'ニュアンス比較・SEO/文化コラム', active: 'NEW 12/01更新', progress: 0, resumeTitle: '前回の記事：「了解」vs「承知」（関連ニュース付き）' }
         ]
       },
       en: {
@@ -2289,15 +2357,15 @@
         ],
         practice: [
           { badge: 'Role-play + 3 Politeness Styles', active: 'Most Popular', progress: 0, resumeTitle: 'Role-play: Ordering at a Cafe' },
-          { badge: '14 Real-life Scenes', active: '', progress: 0, resumeTitle: 'Scene 04: Restaurants & Paying' },
+          { badge: '20 to 100+ Scenes (2-Step Flow)', active: 'Phrases + AI', progress: 0, resumeTitle: 'Scene 04: Restaurants (Step 2: AI Role-play)' },
           { badge: '351 Expressions + Emails', active: '', progress: 0, resumeTitle: 'Polite Requests & Apologies (32 / 351)' },
           { badge: 'Daily AI Feedback', active: '', progress: 0, resumeTitle: 'View your latest diary feedback' }
         ],
         media: [
-          { badge: 'Updated Daily with Audio', active: 'Updated Today', progress: 0, resumeTitle: 'Latest News: Convenience Store Self-Checkouts' },
+          { badge: '2–3 Daily / 3 Levels / Quizzes', active: 'NEW 12/01', progress: 0, resumeTitle: 'Latest News: Convenience Store Self-Checkouts' },
           { badge: '1-Line Community Prompts', active: '', progress: 0, resumeTitle: "Today's Topic: Where to visit?" },
-          { badge: '1-Min Short Tips', active: '', progress: 0, resumeTitle: 'Latest Video: Ways to use 大丈夫です' },
-          { badge: 'Nuance & Culture', active: '', progress: 0, resumeTitle: 'Latest Article: 了解 vs 承知' }
+          { badge: 'Listening News & 1-Min Shorts', active: 'NEW 11/30', progress: 0, resumeTitle: 'Latest Video: Ways to use 大丈夫です' },
+          { badge: 'Nuance & Culture Columns', active: 'NEW 12/01', progress: 0, resumeTitle: 'Latest Article: 了解 vs 承知' }
         ]
       }
     };
@@ -2372,16 +2440,45 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               ${[1, 2, 3].map(n => `
-                <button onclick="${jumpAction}" class="text-left p-4 rounded-xl border ${n===2 ? 'border-2 border-[#18181B]' : 'border-[#E4E4E7] hover:border-[#18181B]'} bg-[#FAFAFA] flex items-center justify-between">
+                <div role="button" tabindex="0" onclick="${jumpAction}" class="cursor-pointer text-left p-4 rounded-xl border ${n===2 ? 'border-2 border-[#18181B]' : 'border-[#E4E4E7] hover:border-[#18181B]'} bg-[#FAFAFA] flex items-center justify-between">
                   <div>
                     <p class="font-bold text-sm">${title} ${n}</p>
                     <p class="text-[11px] text-[#71717A] mt-0.5">${n===1 ? (isJa ? '完了' : 'Completed') : n===2 ? (isJa ? '現在学習中' : 'In Progress') : (isJa ? 'いつでも学習可' : 'Available')}</p>
                   </div>
                   <span class="font-bold">›</span>
-                </button>
+                </div>
               `).join('')}
             </div>
           </div>
+
+          ${hub === 'practice' && idx === 1 ? `
+            <div class="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#71717A]">PR</span>
+                  <span class="font-bold text-[#18181B]">${isJa ? '日本旅行に便利な eSIM・交通IC・ポケットWi-Fiガイド' : 'Essential Japan Travel eSIM, IC Card & Pocket Wi-Fi Guide'}</span>
+                </div>
+                <p class="text-[11px] text-[#52525B]">${isJa ? '空港受取不要で到着後すぐ使えるおすすめeSIMとSuica/ICOCAの使い方を紹介しています。' : 'Instant-setup eSIM picks and transit IC card tips for smooth travel in Japan.'}</p>
+              </div>
+              <button onclick="alert('日本旅行おすすめツールガイド（PR）が開きます')" class="px-4 py-2 rounded-full border border-[#D4D4D8] hover:border-[#18181B] font-bold shrink-0">${isJa ? 'ガイドを見る →' : 'View guide →'}</button>
+            </div>
+          ` : ''}
+
+          ${hub === 'media' && (idx === 0 || idx === 3) ? `
+            <div class="bg-white rounded-2xl border border-[#E4E4E7] p-5 space-y-3 text-xs">
+              <p class="text-sm font-bold">${isJa ? '関連する話題のニュース・ブログ' : 'Related News & Blog Articles'}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div role="button" tabindex="0" onclick="alert('関連ニュース記事を開きます')" class="cursor-pointer p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] space-y-1">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? '関連ニュース' : 'Related News'}</span>
+                  <p class="font-bold">${isJa ? '日本のコンビニでよく聞かれるフレーズ特集（3レベル・問題付き）' : 'Common convenience store phrases in Japan (3 levels + quiz)'}</p>
+                </div>
+                <div role="button" tabindex="0" onclick="alert('関連ブログ記事を開きます')" class="cursor-pointer p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] space-y-1">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#E4E4E7] text-[#18181B] text-[10px] font-bold">${isJa ? '関連ブログ' : 'Related Blog'}</span>
+                  <p class="font-bold">${isJa ? '「袋いりますか？」に自然に答える『大丈夫です』の使い方' : 'How to naturally answer with 「大丈夫です」 at Japanese stores'}</p>
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -3148,6 +3245,97 @@
       chatThreads[activeChatId].push({ from: 'me', text: v, time: lang === 'ja' ? 'たった今' : 'Just now' });
       renderChatModal();
       if (currentHub === 'lessons') openHub('lessons');
+    }
+
+    // === 3-STEP CANCELLATION CONFIRMATION FLOW (Churn Prevention) ===
+    let cancelStep = 1;
+    let cancelReason = 'busy';
+    function openCancelFlow() {
+      cancelStep = 1;
+      closeModal('modal-settings');
+      openModal('modal-cancel');
+      renderCancelFlow();
+    }
+    function renderCancelFlow() {
+      const card = document.getElementById('cancel-modal-card');
+      if (!card) return;
+      const isJa = lang === 'ja';
+      if (cancelStep === 1) {
+        card.innerHTML = `
+          <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+            <span class="text-sm font-bold">${isJa ? '解約手続き（ステップ 1 / 3）' : 'Cancel Plan (Step 1 / 3)'}</span>
+            <button onclick="closeModal('modal-cancel')" class="text-xs font-bold text-[#71717A]">×</button>
+          </div>
+          <div class="p-5 space-y-4 text-xs">
+            <p class="font-bold text-sm">${isJa ? 'よろしければ、解約の理由を教えてください' : 'Could you share why you are considering canceling?'}</p>
+            <div class="space-y-2">
+              ${[
+                ['busy', isJa ? '最近忙しくて学習時間が取れない' : 'Too busy to study right now'],
+                ['price', isJa ? '料金を見直したい' : 'Looking to lower monthly costs'],
+                ['goal', isJa ? 'JLPT合格など目標を達成した' : 'Reached my learning goal'],
+                ['other', isJa ? 'その他の理由' : 'Other reason']
+              ].map(([k, lbl]) => `
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border ${cancelReason===k ? 'border-[#18181B] bg-[#FAFAFA]' : 'border-[#E4E4E7]'} cursor-pointer">
+                  <input type="radio" name="cr" ${cancelReason===k ? 'checked' : ''} onchange="cancelReason='${k}'; renderCancelFlow();" class="accent-[#18181B]" />
+                  <span class="font-semibold">${lbl}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="flex justify-between gap-2 pt-2">
+              <button onclick="closeModal('modal-cancel')" class="px-4 py-2.5 rounded-xl border border-[#D4D4D8] font-bold">${isJa ? 'やっぱり続ける' : 'Keep Plan'}</button>
+              <button onclick="cancelStep=2; renderCancelFlow();" class="px-5 py-2.5 rounded-xl bg-[#18181B] text-white font-bold">${isJa ? '次へ進む →' : 'Continue →'}</button>
+            </div>
+          </div>
+        `;
+      } else if (cancelStep === 2) {
+        const offerTitle = cancelReason === 'price'
+          ? (isJa ? '次回1ヶ月 50% OFF 特別オファー' : 'Special Offer: 50% OFF Next Month')
+          : (isJa ? '最大2ヶ月間「一時休止（無料）」できます' : 'Pause Your Plan Free for up to 2 Months');
+        const offerDesc = cancelReason === 'price'
+          ? (isJa ? '今の学習履歴・連続記録をそのまま残して、来月だけ半額で続けられます。' : 'Keep all your progress and streaks intact at 50% off next month.')
+          : (isJa ? 'お支払いをストップしたまま、マイリスト・連続記録・進捗データを安全に保持できます。' : 'Stop billing while keeping your My List, streaks, and progress safely saved.');
+        card.innerHTML = `
+          <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+            <span class="text-sm font-bold">${isJa ? '解約前にご確認ください（ステップ 2 / 3）' : 'Before You Go (Step 2 / 3)'}</span>
+            <button onclick="closeModal('modal-cancel')" class="text-xs font-bold text-[#71717A]">×</button>
+          </div>
+          <div class="p-5 space-y-4 text-xs">
+            <div class="p-4 rounded-2xl bg-[#FAFAFA] border-2 border-[#18181B] space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? 'おすすめのご提案' : 'Recommended Option'}</span>
+              <p class="text-sm font-extrabold">${offerTitle}</p>
+              <p class="text-[#52525B] leading-relaxed">${offerDesc}</p>
+              <button onclick="alert('特別プラン（一時休止 / 割引）を適用しました！'); closeModal('modal-cancel');" class="w-full py-2.5 rounded-xl bg-[#18181B] text-white font-bold mt-1">${isJa ? 'このプランに切り替える' : 'Apply This Option'}</button>
+            </div>
+            <div class="p-3.5 rounded-xl border border-[#E4E4E7] space-y-1 text-[#52525B]">
+              <p class="font-bold text-[#18181B]">${isJa ? '解約すると利用できなくなる機能：' : 'Features locked upon cancellation:'}</p>
+              <p>・${isJa ? '全テキスト・JLPT模擬試験・毎日ニュース読み放題' : 'Full textbooks, JLPT mock exams & unlimited daily news'}</p>
+              <p>・${isJa ? 'マイリストの音声復習・AI会話＆日記添削' : 'My List audio review, AI role-play & diary feedback'}</p>
+            </div>
+            <div class="flex justify-between gap-2">
+              <button onclick="cancelStep=1; renderCancelFlow();" class="px-3.5 py-2 rounded-xl border border-[#D4D4D8] font-bold">← ${isJa ? '戻る' : 'Back'}</button>
+              <button onclick="cancelStep=3; renderCancelFlow();" class="px-4 py-2 rounded-xl text-[#71717A] hover:text-[#18181B] font-bold underline">${isJa ? '解約手続きへ進む' : 'Proceed to Cancel'}</button>
+            </div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="px-5 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+            <span class="text-sm font-bold">${isJa ? '最終確認（ステップ 3 / 3）' : 'Final Confirmation (Step 3 / 3)'}</span>
+            <button onclick="closeModal('modal-cancel')" class="text-xs font-bold text-[#71717A]">×</button>
+          </div>
+          <div class="p-5 space-y-4 text-xs">
+            <p class="leading-relaxed text-[#3F3F46]">${isJa ? '次回更新日までは引き続きすべての機能をご利用いただけます。いつでも1クリックで再開可能です。' : 'You keep full access until the end of your billing period and can resume anytime in one click.'}</p>
+            <label class="flex items-start gap-2 p-3 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] cursor-pointer">
+              <input id="cancel-final-chk" type="checkbox" class="mt-0.5 accent-[#18181B]" />
+              <span class="font-bold">${isJa ? '内容を確認し、スタンダードプランを解約します' : 'I understand and want to cancel my Standard Plan'}</span>
+            </label>
+            <div class="flex justify-between gap-2">
+              <button onclick="closeModal('modal-cancel')" class="px-4 py-2.5 rounded-xl bg-[#18181B] text-white font-bold">${isJa ? 'やっぱり続ける' : 'Keep Plan'}</button>
+              <button onclick="if(!document.getElementById('cancel-final-chk').checked){alert('チェックを入れてください');return;} alert('解約手続きを完了しました（確認メールをお送りしました）'); closeModal('modal-cancel');" class="px-4 py-2.5 rounded-xl border border-[#D4D4D8] text-[#52525B] font-bold">${isJa ? '解約を確定する' : 'Confirm Cancellation'}</button>
+            </div>
+          </div>
+        `;
+      }
     }
 
     initSelectionToolbar();
