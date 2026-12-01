@@ -445,12 +445,13 @@
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-lg font-bold">2. 実践で使いこなす</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">4機能</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">5機能</span>
                 </div>
-                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">AIとのロールプレイ会話や3パターン言い換え比較、定番フレーズ習得→AI実践の2ステップで学ぶシチュエーション別（初期20場面→順次100場面超え）、ビジネス敬語、AI日記添削までアウトプットを徹底強化。</p>
+                <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">AIとのロールプレイ会話・母国語からパッと口に出す「瞬間スピーキング」・初期20場面→100場面超えのシチュエーション別・ビジネス敬語・AI日記添削までアウトプットを徹底強化。</p>
               </div>
               <div class="flex flex-wrap gap-2 pt-2">
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AIと会話特訓</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">瞬間スピーキング</span>
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">シチュエーション別</span>
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ビジネス敬語</span>
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AI日記添削</span>
@@ -489,7 +490,7 @@
               </div>
               <div class="flex flex-wrap gap-2 pt-2">
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">覚える（単語・文法）</span>
-                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">練習（穴埋め・読解・聴解）</span>
+                <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">練習（穴埋め・読解・聴解・瞬間スピーキング）</span>
                 <span class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">模擬試験</span>
               </div>
             </div>
@@ -1071,7 +1072,8 @@
       bell: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
       ear: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>`,
       exam: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
-      blank: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="10" x2="17" y2="10"></line><line x1="7" y1="14" x2="11" y2="14"></line><rect x="13" y="12.5" width="4" height="3" rx="0.5"></rect></svg>`
+      blank: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="10" x2="17" y2="10"></line><line x1="7" y1="14" x2="11" y2="14"></line><rect x="13" y="12.5" width="4" height="3" rx="0.5"></rect></svg>`,
+      zap: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
     };
 
     const I18N = {
@@ -1121,6 +1123,7 @@
         ],
         practice: [
           ["aiChat", "AIと会話特訓", "カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます"],
+          ["zap", "瞬間スピーキング", "母国語を見てパッと日本語を口に出す瞬間作文ドリル。基礎フラッシュカード・JLPT例文の答えをモザイク解除＆音声で確認"],
           ["scene", "シチュエーション別日本語", "旅行・飲食・買い物・暮らし・仕事まで100場面へ拡充中。①定番フレーズ習得 → ②AI店員ロールプレイの2ステップで定着"],
           ["brief", "ビジネス敬語", "職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます"],
           ["diary", "AI日記添削", "今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します"]
@@ -1140,8 +1143,8 @@
         jlptByMethod: "勉強方法から選ぶ", jlptByLevel: "レベルから選ぶ", jlptBack: "← JLPTへ戻る",
         jlptGroups: [
           { title: "覚える", items: [[0, "cards", "フラッシュカード"], [1, "book", "文法"]] },
-          { title: "練習する", items: [[2, "blank", "穴埋め問題（語彙）"], [3, "hw", "穴埋め問題（文法）"], [4, "blog", "読解"], [5, "ear", "聴解"]] },
-          { title: "実力を試す", items: [[6, "exam", "模擬試験"]] }
+          { title: "練習する", items: [[2, "blank", "穴埋め問題（語彙）"], [3, "hw", "穴埋め問題（文法）"], [4, "blog", "読解"], [5, "ear", "聴解"], [6, "zap", "瞬間スピーキング"]] },
+          { title: "実力を試す", items: [[7, "exam", "模擬試験"]] }
         ],
         jlptMethods: [
           ["cards", "フラッシュカード"],
@@ -1150,6 +1153,7 @@
           ["hw", "穴埋め問題（文法）"],
           ["blog", "読解"],
           ["ear", "聴解"],
+          ["zap", "瞬間スピーキング"],
           ["exam", "模擬試験"]
         ]
       },
@@ -1199,6 +1203,7 @@
         ],
         practice: [
           ["aiChat", "AI Conversation", "Role-play everyday scenes with AI and compare Polite, Standard, and Casual phrasing anytime."],
+          ["zap", "Instant Speaking", "See a prompt in your language, say it in Japanese, then tap the mosaic mask to check the answer and native audio."],
           ["scene", "Situational Japanese", "Expanding toward 100+ real-life scenes—master core phrases first, then role-play with AI in Polite or Casual Japanese."],
           ["brief", "Business Keigo", "Learn polite workplace Japanese with confidence—from 350+ core expressions to business emails."],
           ["diary", "AI Diary Correction", "Write freely about your day and receive gentle, natural phrasing feedback from AI."]
@@ -1218,8 +1223,8 @@
         jlptByMethod: "By Study Method", jlptByLevel: "By Level", jlptBack: "← Back to JLPT",
         jlptGroups: [
           { title: "Learn", items: [[0, "cards", "Flashcards"], [1, "book", "Grammar"]] },
-          { title: "Practice", items: [[2, "blank", "Fill-in-the-Blank (Vocab)"], [3, "hw", "Fill-in-the-Blank (Grammar)"], [4, "blog", "Reading"], [5, "ear", "Listening"]] },
-          { title: "Mock Exam", items: [[6, "exam", "Mock Exam"]] }
+          { title: "Practice", items: [[2, "blank", "Fill-in-the-Blank (Vocab)"], [3, "hw", "Fill-in-the-Blank (Grammar)"], [4, "blog", "Reading"], [5, "ear", "Listening"], [6, "zap", "Instant Speaking"]] },
+          { title: "Mock Exam", items: [[7, "exam", "Mock Exam"]] }
         ],
         jlptMethods: [
           ["cards", "Flashcards"],
@@ -1228,6 +1233,7 @@
           ["hw", "Fill-in-the-Blank (Grammar)"],
           ["blog", "Reading"],
           ["ear", "Listening"],
+          ["zap", "Instant Speaking"],
           ["exam", "Mock Exam"]
         ]
       }
@@ -2093,7 +2099,7 @@
               <div class="flex items-center gap-3">${iconBox(ic)}<h2 class="text-base font-bold">${label}</h2></div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 ${levels.map(lv => `
-                  <button onclick="alert('JLPT ${lv} — ${label}')" class="hub-tile bg-white border-2 border-[#27272A] rounded-xl p-6 text-left flex justify-between items-center">
+                  <button onclick="${jlptSelectedMethod === 6 ? `openInstantSpeaking('jlpt', '${lv}')` : `alert('JLPT ${lv} — ${label}')`}" class="hub-tile bg-white border-2 border-[#27272A] rounded-xl p-6 text-left flex justify-between items-center">
                     <span class="text-xl font-bold">${lv}</span><span>›</span>
                   </button>
                 `).join('')}
@@ -2117,7 +2123,7 @@
           st.innerHTML = switcher + `
             <div class="space-y-4">
               <h2 class="text-base font-bold">JLPT ${jlptSelectedLevel}</h2>
-              ${renderGroupedMethods((idx, label) => `alert('JLPT ${jlptSelectedLevel} — ${label}')`)}
+              ${renderGroupedMethods((idx, label) => idx === 6 ? `openInstantSpeaking('jlpt', '${jlptSelectedLevel}')` : `alert('JLPT ${jlptSelectedLevel} — ${label}')`)}
             </div>
           `;
         }
@@ -2409,6 +2415,7 @@
         ],
         practice: [
           { badge: 'ロールプレイ＋3パターン比較', active: '人気機能', progress: 0, resumeTitle: 'ロールプレイ：カフェで注文する（途中）' },
+          { badge: '既存カード＆JLPT例文で瞬間作文', active: 'モザイク解除＆音声', progress: 0, resumeTitle: '瞬間スピーキング：基礎 Stage 2（12 / 30文）' },
           { badge: '初期20場面 → 最終100場面超え（2ステップ）', active: '定番＋AI実践', progress: 0, resumeTitle: '場面 04：レストラン・会計（Step 2：AI店員ロールプレイ）' },
           { badge: '351表現＋メール', active: '', progress: 0, resumeTitle: '依頼・お詫びの敬語表現（32 / 351）' },
           { badge: '毎日添削', active: '', progress: 0, resumeTitle: '前回の添削フィードバックを確認' }
@@ -2429,6 +2436,7 @@
         ],
         practice: [
           { badge: 'Role-play + 3 Politeness Styles', active: 'Most Popular', progress: 0, resumeTitle: 'Role-play: Ordering at a Cafe' },
+          { badge: 'Flashcard & JLPT Sentences', active: 'Mosaic Tap + Audio', progress: 0, resumeTitle: 'Instant Speaking: Basics Stage 2 (12 / 30)' },
           { badge: '20 to 100+ Scenes (2-Step Flow)', active: 'Phrases + AI', progress: 0, resumeTitle: 'Scene 04: Restaurants (Step 2: AI Role-play)' },
           { badge: '351 Expressions + Emails', active: '', progress: 0, resumeTitle: 'Polite Requests & Apologies (32 / 351)' },
           { badge: 'Daily AI Feedback', active: '', progress: 0, resumeTitle: 'View your latest diary feedback' }
@@ -2481,6 +2489,10 @@
     }
 
     function openSubCategoryWithResume(hub, idx) {
+      if (hub === 'practice' && idx === 1) {
+        openInstantSpeaking('basics');
+        return;
+      }
       const st = document.getElementById('hub-stage');
       const isJa = lang === 'ja';
       const [ic, title] = t(hub)[idx];
@@ -2523,7 +2535,7 @@
             </div>
           </div>
 
-          ${hub === 'practice' && idx === 1 ? `
+          ${hub === 'practice' && idx === 2 ? `
             <div class="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div class="space-y-0.5">
                 <div class="flex items-center gap-2">
@@ -2551,6 +2563,144 @@
               </div>
             </div>
           ` : ''}
+        </div>
+      `;
+    }
+
+    // === INTERACTIVE INSTANT SPEAKING (瞬間スピーキング: Mosaic Tap-to-Reveal + ヒントを見る Peek) ===
+    const INSTANT_DECKS = {
+      basics: [
+        { tag: '基礎カード Stage 2', prompt: 'I want to go to Tokyo.', hint: '文法「〜たい」 ／ とう〇〇 へ い〇〇〇 です', ja: '<ruby>東京<rt>とうきょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。', alt: 'カジュアル：東京行きたい！' },
+        { tag: '基礎カード Stage 4', prompt: 'Please wait a moment.', hint: '文法「て形＋ください」 ／ ちょっと ま〇〇 ください', ja: 'ちょっと<ruby>待<rt>ま</rt></ruby>ってください。', alt: 'カジュアル：ちょっと待って！' },
+        { tag: '基礎カード Stage 5', prompt: 'May I take a photo here?', hint: '文法「〜てもいいですか」 ／ ここで しゃしんを と〇〇〇 いいですか', ja: 'ここで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか。', alt: 'カジュアル：ここで写真撮ってもいい？' }
+      ],
+      jlpt: [
+        { tag: 'JLPT N4 例文', prompt: 'Even though it rained, I went for a walk.', hint: '文法「〜のに」 ／ あめが ふった 〇〇、さんぽに いきました', ja: '<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったのに、<ruby>散歩<rt>さんぽ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。', alt: 'ポイント：予想外の結果に「のに」を使う' },
+        { tag: 'JLPT N3 例文', prompt: 'I decided to study Japanese every morning.', hint: '文法「〜ことにした」 ／ まいあさ にほんごを べんきょうする 〇〇〇〇〇', ja: '<ruby>毎朝<rt>まいあさ</rt></ruby>、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>することにしました。', alt: 'ポイント：自分の決意は「〜ことにした」' },
+        { tag: 'JLPT N2 例文', prompt: 'After worrying for a long time, I chose this job.', hint: '文法「〜あげく」 ／ ながい あいだ なやんだ 〇〇〇、この しごとを えらんだ', ja: '<ruby>長<rt>なが</rt></ruby>い<ruby>間<rt>あいだ</rt></ruby><ruby>悩<rt>なや</rt></ruby>んだあげく、この<ruby>仕事<rt>しごと</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んだ。', alt: 'ポイント：苦労の末の結果に「あげく」' }
+      ],
+      scene: [
+        { tag: 'シチュエーション：カフェ', prompt: 'One iced coffee to go, please.', hint: 'もちかえり（テイクアウト） ／ アイスコーヒー を ひとつ、〇〇〇〇〇 で', ja: 'アイスコーヒーを1つ、<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>りでお願いします。', alt: '別解：テイクアウトでお願いします。' },
+        { tag: 'シチュエーション：コンビニ', prompt: 'No bag needed, thank you.', hint: '断り表現「大丈夫です」 ／ ふくろ は 〇〇〇〇〇 です', ja: '<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。', alt: '別解：袋はいりません。' }
+      ]
+    };
+    let isSrc = 'basics';
+    let isIdx = 0;
+    let isRevealed = false;
+    let isHintOpen = false;
+    let isAutoFlow = false;
+    let isLevelBadge = '';
+
+    function openInstantSpeaking(source, levelTag) {
+      isSrc = source || 'basics';
+      isLevelBadge = levelTag || '';
+      isIdx = 0;
+      isRevealed = false;
+      isHintOpen = false;
+      renderInstantSpeaking();
+    }
+
+    function nextInstantCard(toSmartReview) {
+      const isJa = lang === 'ja';
+      if (toSmartReview) {
+        showQuickToast(isJa ? '「スマート復習」に追加しました！' : 'Added to Smart Review!');
+      }
+      const list = INSTANT_DECKS[isSrc] || INSTANT_DECKS.basics;
+      isIdx = (isIdx + 1) % list.length;
+      isRevealed = false;
+      isHintOpen = false;
+      renderInstantSpeaking();
+    }
+
+    function renderInstantSpeaking() {
+      const st = document.getElementById('hub-stage');
+      if (!st) return;
+      const isJa = lang === 'ja';
+      const list = INSTANT_DECKS[isSrc] || INSTANT_DECKS.basics;
+      const item = list[isIdx] || list[0];
+      const backHub = (currentHub === 'jlpt') ? 'jlpt' : 'practice';
+      const backLbl = backHub === 'jlpt'
+        ? (isJa ? '← JLPTへ戻る' : '← Back to JLPT')
+        : (isJa ? '← 実践へ戻る' : '← Back to Practice');
+
+      st.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <button onclick="openHub('${backHub}')" class="text-xs font-bold text-[#52525B] hover:text-[#18181B]">${backLbl}</button>
+            <div class="flex items-center gap-2 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-white border border-[#D4D4D8] text-[#3F3F46]">${isJa ? 'タイマー：5秒' : 'Timer: 5s'}</span>
+              <button onclick="isAutoFlow=!isAutoFlow; renderInstantSpeaking();" class="px-2.5 py-1 rounded-full border transition ${isAutoFlow ? 'bg-[#18181B] text-white border-[#18181B]' : 'bg-white border-[#D4D4D8] text-[#3F3F46]'}">${isJa ? (isAutoFlow ? '自動流し：ON' : '自動流し：OFF') : (isAutoFlow ? 'Hands-Free: ON' : 'Hands-Free: OFF')}</button>
+            </div>
+          </div>
+
+          <!-- Source Switcher (Reuse Existing Basics Flashcards / JLPT Sentences / Situational!) -->
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-2 grid grid-cols-3 gap-1.5 text-xs font-bold">
+            <button onclick="openInstantSpeaking('basics')" class="py-2 px-2 rounded-xl transition ${isSrc==='basics' ? 'bg-[#18181B] text-white' : 'text-[#52525B] hover:bg-[#F4F4F5]'}">${isJa ? '基礎カード例文' : 'Basics Cards'}</button>
+            <button onclick="openInstantSpeaking('jlpt', '${isLevelBadge || 'N4'}')" class="py-2 px-2 rounded-xl transition ${isSrc==='jlpt' ? 'bg-[#18181B] text-white' : 'text-[#52525B] hover:bg-[#F4F4F5]'}">${isJa ? 'JLPT レベル別' : 'JLPT Levels'}</button>
+            <button onclick="openInstantSpeaking('scene')" class="py-2 px-2 rounded-xl transition ${isSrc==='scene' ? 'bg-[#18181B] text-white' : 'text-[#52525B] hover:bg-[#F4F4F5]'}">${isJa ? 'シチュエーション別' : 'Situational'}</button>
+          </div>
+
+          <!-- Main Instant Speaking Card -->
+          <div class="bg-white rounded-3xl border-2 border-[#18181B] p-6 sm:p-8 space-y-6 shadow-sm">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-[#F4F4F5] font-bold text-[#18181B]">${isLevelBadge && isSrc==='jlpt' ? 'JLPT ' + isLevelBadge + ' ・ ' : ''}${item.tag}</span>
+              <span class="font-bold text-[#71717A]">${isIdx + 1} / ${list.length}</span>
+            </div>
+
+            <!-- Prompt in Learner's Native Language -->
+            <div class="space-y-2 text-center py-2">
+              <p class="text-[11px] font-bold text-[#71717A] tracking-wide">${isJa ? '声に出して日本語で言ってみよう！' : 'Say this out loud in Japanese!'}</p>
+              <p class="text-xl sm:text-2xl font-extrabold text-[#18181B] leading-snug">${item.prompt}</p>
+            </div>
+
+            <!-- Frosted Mosaic Answer Box (Tap to Reveal + Audio!) -->
+            <div role="button" tabindex="0" onclick="if(!isRevealed){ isRevealed=true; renderInstantSpeaking(); }" class="cursor-pointer rounded-2xl border-2 ${isRevealed ? 'border-[#18181B] bg-[#FAFAFA]' : 'border-dashed border-[#A1A1AA] bg-[#F4F4F5] hover:border-[#18181B]'} p-6 text-center space-y-3 transition relative overflow-hidden">
+              ${!isRevealed ? `
+                <div style="filter: blur(7px); user-select: none; pointer-events: none;" class="text-xl sm:text-2xl font-extrabold text-[#18181B] py-1">${item.ja}</div>
+                <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#18181B] text-white text-xs font-bold shadow-sm">
+                  <span>${isJa ? 'モザイクをタップして答え＆音声を見る' : 'Tap mosaic to reveal answer & audio'}</span>
+                </div>
+              ` : `
+                <p class="text-xl sm:text-2xl font-extrabold text-[#18181B] leading-relaxed">${item.ja}</p>
+                <p class="text-xs font-semibold text-[#52525B]">${item.alt}</p>
+                <div class="pt-1 flex justify-center">
+                  <button onclick="event.stopPropagation(); alert('公式ネイティブ音声を再生します')" class="px-4 py-1.5 rounded-full border border-[#D4D4D8] bg-white hover:border-[#18181B] text-xs font-bold inline-flex items-center gap-1.5">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <span>${isJa ? 'もう一度聞く' : 'Play Audio'}</span>
+                  </button>
+                </div>
+              `}
+            </div>
+
+            <!-- Hint Peek Area (Exact requested button label: ヒントを見る!) -->
+            ${!isRevealed ? `
+              <div class="space-y-2.5 text-center">
+                ${isHintOpen ? `
+                  <div class="px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] text-xs font-bold text-[#3F3F46]">
+                    ${item.hint}
+                  </div>
+                ` : ''}
+                <div class="flex items-center justify-center gap-2.5 text-xs font-bold">
+                  <button onclick="isHintOpen=!isHintOpen; renderInstantSpeaking();" class="px-4 py-2 rounded-full border border-[#D4D4D8] bg-white hover:border-[#18181B] transition">
+                    ${isHintOpen ? (isJa ? 'ヒントを閉じる' : 'Hide Hint') : (isJa ? 'ヒントを見る' : 'Show Hint')}
+                  </button>
+                  <button onclick="alert('マイク音声チェック（将来拡張）')" class="px-4 py-2 rounded-full border border-[#D4D4D8] bg-white hover:border-[#18181B] inline-flex items-center gap-1.5 transition">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+                    <span>${isJa ? '声で答える' : 'Speak'}</span>
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 gap-3 text-xs font-bold pt-1">
+                <button onclick="nextInstantCard(true)" class="py-3 px-4 rounded-2xl border-2 border-[#D4D4D8] bg-white hover:border-[#18181B] text-[#3F3F46] transition">
+                  ${isJa ? 'つまった…（スマート復習へ）' : 'Got stuck (Smart Review)'}
+                </button>
+                <button onclick="nextInstantCard(false)" class="py-3 px-4 rounded-2xl bg-[#18181B] hover:bg-[#27272A] text-white transition">
+                  ${isJa ? '言えた！（次へ →）' : 'Said it! (Next →)'}
+                </button>
+              </div>
+            `}
+          </div>
         </div>
       `;
     }
