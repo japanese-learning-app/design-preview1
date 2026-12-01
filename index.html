@@ -132,22 +132,24 @@
       </div>
       <div class="bg-white border-b border-[#E4E4E7]">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5">
-          <div class="flex items-center rounded-full border-2 border-[#27272A] pl-4 pr-2 py-1 gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input id="search-g" type="text" onkeydown="if(event.key==='Enter') openDictModal(this.value)" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
+          <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-g').value); return false;" class="flex items-center rounded-full border-2 border-[#27272A] pl-3.5 pr-2 py-1 gap-2">
+            <button type="submit" aria-label="検索" class="p-0.5 text-[#27272A] hover:opacity-70 shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <input id="search-g" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
-              <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
-            <button onclick="openDictModal(document.getElementById('search-g').value)" data-i18n="btnSearch" class="px-3.5 py-1 rounded-full bg-[#F4F4F5] hover:bg-[#E4E4E7] text-xs font-bold shrink-0">検索</button>
-          </div>
+            <button type="submit" data-i18n="btnSearch" class="px-3 py-1 rounded-full bg-[#18181B] text-white hover:bg-[#27272A] text-xs font-bold shrink-0">検索</button>
+          </form>
         </div>
       </div>
     </div>
@@ -161,21 +163,24 @@
           <span data-i18n="appName" class="text-lg font-bold tracking-tight">日本語アプリ</span>
         </a>
         <div class="flex-1 max-w-xl">
-          <div class="flex items-center rounded-full border-2 border-[#27272A] pl-3.5 pr-2 py-1 gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input id="search-u" type="text" onkeydown="if(event.key==='Enter') openDictModal(this.value)" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
+          <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-u').value); return false;" class="flex items-center rounded-full border-2 border-[#27272A] pl-3.5 pr-1.5 py-1 gap-2">
+            <button type="submit" aria-label="検索" class="p-0.5 text-[#27272A] hover:opacity-70 shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <input id="search-u" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
-              <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
-          </div>
+            <button type="submit" data-i18n="btnSearch" class="px-3 py-1 rounded-full bg-[#18181B] text-white hover:bg-[#27272A] text-xs font-bold shrink-0">検索</button>
+          </form>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] hover:bg-[#F4F4F5] text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
@@ -219,23 +224,26 @@
           </div>
         </div>
 
-        <!-- Row 2: Full-width Search Bar with 3-icon toolbar (Pencil / Camera / Mic) -->
+        <!-- Row 2: Full-width Search Bar with 3-icon toolbar (Pencil / Camera / Mic) + Search trigger -->
         <div id="mob-search-row">
-          <div class="flex items-center rounded-full border-2 border-[#27272A] bg-white pl-3 pr-1.5 py-1 gap-1.5">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input id="search-m" type="text" onkeydown="if(event.key==='Enter') openDictModal(this.value)" placeholder="単語検索（日本語・読み方・英語）" class="w-full min-w-0 text-xs bg-transparent outline-none placeholder-[#71717A]" />
-            <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
-              <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5]">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-m').value); return false;" class="flex items-center rounded-full border-2 border-[#27272A] bg-white pl-3 pr-1.5 py-1 gap-1.5">
+            <button type="submit" aria-label="検索" class="p-0.5 text-[#27272A] shrink-0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+            <input id="search-m" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語）" class="w-full min-w-0 text-xs bg-transparent outline-none placeholder-[#71717A]" />
+            <div class="flex items-center gap-0.5 pl-1 border-l border-[#E4E4E7] shrink-0">
+              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5]">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
-          </div>
+            <button type="submit" data-i18n="btnSearch" class="px-2.5 py-1 rounded-full bg-[#18181B] text-white text-[11px] font-bold shrink-0">検索</button>
+          </form>
         </div>
 
         <!-- Row 3 (Linked Student ONLY on mobile): Slim 1-tap Lessons quick strip with notification badge 1 -->
@@ -999,7 +1007,7 @@
   </div>
 
   <!-- SCREENSHOT 3: FLOATING TEXT SELECTION TOOLBAR ([選択文字] [辞書で調べる] [マイリスト保存]) -->
-  <div id="sel-floating-bar" class="hidden fixed z-50 bg-[#18181B] text-white rounded-2xl px-2.5 py-1.5 shadow-2xl border border-[#3F3F46] items-center gap-2 text-xs select-none" style="box-shadow: 0 10px 28px rgba(0,0,0,0.38);">
+  <div id="sel-floating-bar" class="hidden fixed z-[80] bg-[#18181B] text-white rounded-2xl px-2.5 py-1.5 shadow-2xl border border-[#3F3F46] items-center gap-2 text-xs select-none" style="box-shadow: 0 10px 28px rgba(0,0,0,0.38);">
     <span id="sel-word-preview" class="font-extrabold max-w-[110px] truncate px-2 py-0.5 rounded-lg bg-[#27272A] text-white"></span>
     <button id="sel-btn-dict" type="button" class="px-2.5 py-1.5 rounded-xl bg-white text-[#18181B] hover:bg-[#E4E4E7] font-bold inline-flex items-center gap-1 transition cursor-pointer">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -1009,14 +1017,14 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
       <span id="sel-lbl-save">マイリスト保存</span>
     </button>
-    <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#18181B] border-r border-b border-[#3F3F46] rotate-45 pointer-events-none"></span>
+    <span id="sel-arrow" class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#18181B] border-r border-b border-[#3F3F46] rotate-45 pointer-events-none"></span>
   </div>
 
   <!-- QUICK SAVE TOAST -->
-  <div id="sel-toast" class="hidden fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-[#18181B] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-[#3F3F46]"></div>
+  <div id="sel-toast" class="hidden fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-[95] bg-[#18181B] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-[#3F3F46]"></div>
 
   <!-- SCREENSHOT 4: WORD DICTIONARY & MY LIST MODAL (単語辞書 & マイリスト + 関連するJLPT単語) -->
-  <div id="modal-dict" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) closeModal('modal-dict')">
+  <div id="modal-dict" class="hidden fixed inset-0 z-[90] bg-black/45 flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) closeModal('modal-dict')">
     <div id="dict-modal-card" class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border-2 border-[#18181B] overflow-hidden shadow-2xl flex flex-col max-h-[86vh]"></div>
   </div>
 
@@ -1715,22 +1723,22 @@
         st.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- 1. TOP-LEFT: マイリスト -->
-            <button onclick="alert('${t('myList')}')" class="text-left bg-white rounded-2xl border-2 border-[#18181B] p-6 flex items-start gap-4">
+            <div role="button" tabindex="0" onclick="alert('${t('myList')}')" class="cursor-pointer text-left bg-white rounded-2xl border-2 border-[#18181B] p-6 flex items-start gap-4">
               ${iconBox('bookmark')}
               <div class="flex-1 space-y-1.5">
                 <div class="flex justify-between items-center"><span class="text-base font-bold">${t('myList')}</span><span class="text-xs font-bold text-[#52525B]">24</span></div>
                 <p class="text-xs text-[#52525B]">${t('myListDesc')}</p>
               </div>
-            </button>
+            </div>
 
             <!-- 2. TOP-RIGHT: 忘却曲線・今日の復習 -->
-            <button onclick="alert('${t('smartRev')}')" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 flex items-start gap-4">
+            <div role="button" tabindex="0" onclick="alert('${t('smartRev')}')" class="cursor-pointer text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 flex items-start gap-4">
               ${iconBox('refresh')}
               <div class="flex-1 space-y-1.5">
                 <div class="flex justify-between items-center"><span class="text-base font-bold">${t('smartRev')}</span><span class="text-xs font-bold text-[#52525B]">10</span></div>
                 <p class="text-xs text-[#52525B]">${t('smartRevDesc')}</p>
               </div>
-            </button>
+            </div>
 
             <!-- 3. Progress, Streak & Clickable 240 pt -> Plan & Points History -->
             <div class="sm:col-span-2 bg-white rounded-2xl border border-[#D4D4D8] p-6 space-y-6">
@@ -1894,10 +1902,10 @@
             ` : ''}
             ${chatPreviewBox}
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${t('lessons').map(([ic, title, desc]) => `
-              <button onclick="alert('${title}')" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 space-y-3 transition">
+              <div role="button" tabindex="0" onclick="alert('${title}')" class="cursor-pointer text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 space-y-3 transition">
                 ${iconBox(ic)}
                 <div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1">${desc}</p></div>
-              </button>`).join('')}</div>
+              </div>`).join('')}</div>
           </div>
         `;
       } else if (hub === 'students_admin') {
@@ -1940,10 +1948,10 @@
             <p class="text-xs font-bold text-[#71717A] tracking-wide pl-1">${grp.title}</p>
             <div class="grid grid-cols-1 ${gIdx === 2 ? '' : 'sm:grid-cols-2'} gap-3">
               ${grp.items.map(([idx, ic, label]) => `
-                <button onclick="${onClickFn(idx, label)}" class="text-left bg-white rounded-2xl ${gIdx === 2 ? 'border-2 border-[#27272A]' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-5 flex items-center justify-between gap-3 transition">
+                <div role="button" tabindex="0" onclick="${onClickFn(idx, label)}" class="cursor-pointer text-left bg-white rounded-2xl ${gIdx === 2 ? 'border-2 border-[#27272A]' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-5 flex items-center justify-between gap-3 transition">
                   <div class="flex items-center gap-3.5">${iconBox(ic)}<span class="text-sm sm:text-base font-bold">${label}</span></div>
                   <span class="font-bold text-[#71717A]">›</span>
-                </button>
+                </div>
               `).join('')}
             </div>
           </div>
@@ -2305,7 +2313,7 @@
             const isPrimary = i === 0;
             const iconSvg = (hub === 'practice' && i === 0) ? MOB_ICONS.practice : ICONS[ic];
             return `
-              <button onclick="openSubCategoryWithResume('${hub}', ${i})" class="text-left bg-white rounded-2xl ${isPrimary ? 'border-2 border-[#18181B] shadow-sm' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-6 flex flex-col justify-between gap-4 transition group">
+              <div role="button" tabindex="0" onclick="openSubCategoryWithResume('${hub}', ${i})" class="cursor-pointer text-left bg-white rounded-2xl ${isPrimary ? 'border-2 border-[#18181B] shadow-sm' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-6 flex flex-col justify-between gap-4 transition group">
                 <div class="space-y-3 w-full">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-3.5">
@@ -2325,7 +2333,7 @@
                     ${m.progress ? `<div class="flex-1 max-w-[120px] h-1.5 rounded-full bg-[#E4E4E7]"><div class="h-full rounded-full bg-[#18181B]" style="width:${m.progress}%"></div></div>` : ''}
                   </div>
                 ` : ''}
-              </button>
+              </div>
             `;
           }).join('')}
         </div>
@@ -2456,6 +2464,61 @@
           { w: '食べ物', r: 'たべもの', lv: 'N5', en: 'food' },
           { w: '食事', r: 'しょくじ', lv: 'N4', en: 'meal, dining' },
           { w: '飲む', r: 'のむ', lv: 'N5', en: 'to drink' }
+        ]
+      },
+      'テキスト': {
+        word: 'テキスト', read: 'てきすと', lv: 'N3', en: 'textbook, text',
+        ja: '授業や独学で使う教科書・教材。または文章データのこと。',
+        exJa: '<ruby>毎日<rt>まいにち</rt></ruby>テキストを1ページずつ<ruby>進<rt>すす</rt></ruby>めます。',
+        exEn: 'I work through one page of the textbook every day.',
+        relJlpt: [
+          { w: '教科書', r: 'きょうかしょ', lv: 'N4', en: 'textbook' },
+          { w: '教材', r: 'きょうざい', lv: 'N2', en: 'teaching materials' },
+          { w: '基礎', r: 'きそ', lv: 'N3', en: 'foundation, basics' }
+        ]
+      },
+      '基礎': {
+        word: '基礎', read: 'きそ', lv: 'N3', en: 'foundation, basis, fundamentals',
+        ja: '物事の土台となる大切な基本部分。',
+        exJa: '<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>基礎<rt>きそ</rt></ruby>をしっかり<ruby>身<rt>み</rt></ruby>につけましょう。',
+        exEn: "Let's build a solid foundation in Japanese.",
+        relJlpt: [
+          { w: '基本', r: 'きほん', lv: 'N3', en: 'basics, fundamentals' },
+          { w: '初級', r: 'しょきゅう', lv: 'N3', en: 'beginner level' },
+          { w: '実践', r: 'じっせん', lv: 'N2', en: 'practice, putting into practice' }
+        ]
+      },
+      '実践': {
+        word: '実践', read: 'じっせん', lv: 'N2', en: 'practice, putting into practice',
+        ja: '知識として覚えたことを、実際の会話や場面で自分で使ってみること。',
+        exJa: '<ruby>覚<rt>おぼ</rt></ruby>えたフレーズを<ruby>会話<rt>かいわ</rt></ruby>で<ruby>実践<rt>じっせん</rt></ruby>してみましょう。',
+        exEn: "Let's put the phrases you learned into practice in conversation.",
+        relJlpt: [
+          { w: '実用', r: 'じつよう', lv: 'N2', en: 'practical use' },
+          { w: '練習', r: 'れんしゅう', lv: 'N5', en: 'practice, drill' },
+          { w: '会話', r: 'かいわ', lv: 'N4', en: 'conversation' }
+        ]
+      },
+      '宿題': {
+        word: '宿題', read: 'しゅくだい', lv: 'N5', en: 'homework, assignment',
+        ja: '先生から出されて、自宅や次の授業までに取り組む課題。',
+        exJa: '<ruby>今日<rt>きょう</rt></ruby>の<ruby>宿題<rt>しゅくだい</rt></ruby>をアプリから<ruby>提出<rt>ていしゅつ</rt></ruby>しました。',
+        exEn: "I submitted today's homework through the app.",
+        relJlpt: [
+          { w: '復習', r: 'ふくしゅう', lv: 'N4', en: 'review (of learned material)' },
+          { w: '予習', r: 'よしゅう', lv: 'N4', en: 'preparation for a lesson' },
+          { w: '提出', r: 'ていしゅつ', lv: 'N3', en: 'submission, turning in' }
+        ]
+      },
+      '文法': {
+        word: '文法', read: 'ぶんぽう', lv: 'N4', en: 'grammar',
+        ja: '言葉を正しく組み立てて文を作るためのルール。',
+        exJa: '<ruby>例文<rt>れいぶん</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>文法<rt>ぶんぽう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えると<ruby>忘<rt>わす</rt></ruby>れにくいです。',
+        exEn: 'Learning grammar together with example sentences makes it much easier to remember.',
+        relJlpt: [
+          { w: '読解', r: 'どっかい', lv: 'N2', en: 'reading comprehension' },
+          { w: '聴解', r: 'ちょうかい', lv: 'N2', en: 'listening comprehension' },
+          { w: '語彙', r: 'ごい', lv: 'N1', en: 'vocabulary' }
         ]
       }
     };
@@ -2620,15 +2683,19 @@
     let currentSelWord = '';
     let currentSelReading = '';
     let lastTextSelectTs = 0;
+    let interactingWithSelBar = false;
+    let selChangeDebounce = null;
 
     function initSelectionToolbar() {
       const bar = document.getElementById('sel-floating-bar');
+      const arrow = document.getElementById('sel-arrow');
       const prev = document.getElementById('sel-word-preview');
       const btnDict = document.getElementById('sel-btn-dict');
       const btnSave = document.getElementById('sel-btn-save');
       if (!bar) return;
 
       function hideBar() {
+        if (interactingWithSelBar) return;
         bar.classList.add('hidden');
         bar.classList.remove('flex');
       }
@@ -2641,7 +2708,6 @@
         let node = range.commonAncestorContainer;
         if (node && node.nodeType === 3) node = node.parentElement;
         if (!node || (node.closest && node.closest('input, textarea, select, #sel-floating-bar, #modal-dict'))) {
-          hideBar();
           return;
         }
 
@@ -2659,10 +2725,14 @@
         } catch (e) {
           cleaned = sel.toString().trim();
         }
-        cleaned = cleaned.replace(/^[、。！？!?「」『』（）()[\]\s…・:：]+|[、。！？!?「」『』（）()[\]\s…・:：]+$/g, '');
+        cleaned = cleaned.replace(/^[、。！？!?「」『』（）()[\]\s…・:：→←／]+|[、。！？!?「」『』（）()[\]\s…・:：→←／]+$/g, '');
         if (!cleaned || cleaned.length > 28) { hideBar(); return; }
 
-        const rect = range.getBoundingClientRect();
+        let rect = range.getBoundingClientRect();
+        if (!rect || (rect.width === 0 && rect.height === 0)) {
+          const rects = range.getClientRects ? range.getClientRects() : [];
+          rect = (rects && rects.length > 0) ? rects[0] : (node.getBoundingClientRect ? node.getBoundingClientRect() : null);
+        }
         if (!rect || (rect.width === 0 && rect.height === 0)) { hideBar(); return; }
 
         currentSelWord = cleaned;
@@ -2679,26 +2749,53 @@
         bar.classList.remove('hidden');
         bar.classList.add('flex');
 
+        // On mobile / touch (or near top header), place BELOW the word so iOS native [コピー] menu above never overlaps!
+        const isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth < 768;
+        const showBelow = isCoarse || rect.top < 110;
         const barW = Math.min(340, bar.offsetWidth || 290);
-        const top = Math.max(8, rect.top - 50);
+        const top = showBelow
+          ? Math.min(window.innerHeight - 64, rect.bottom + 12)
+          : Math.max(8, rect.top - 52);
         const left = Math.min(window.innerWidth - barW - 8, Math.max(8, rect.left + rect.width / 2 - barW / 2));
         bar.style.top = top + 'px';
         bar.style.left = left + 'px';
+
+        if (arrow) {
+          arrow.className = showBelow
+            ? 'absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#18181B] border-l border-t border-[#3F3F46] rotate-45 pointer-events-none'
+            : 'absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#18181B] border-r border-b border-[#3F3F46] rotate-45 pointer-events-none';
+        }
       }
 
-      document.addEventListener('mouseup', () => setTimeout(checkSelection, 50));
-      document.addEventListener('touchend', () => setTimeout(checkSelection, 120));
+      // Keep bar alive while pressing buttons inside it (prevents selectionchange from hiding bar before click fires!)
+      const lockBar = (e) => {
+        interactingWithSelBar = true;
+        if (e.type === 'mousedown') e.preventDefault();
+        e.stopPropagation();
+        setTimeout(() => { interactingWithSelBar = false; }, 450);
+      };
+      bar.addEventListener('mousedown', lockBar);
+      bar.addEventListener('touchstart', lockBar, { passive: true });
+      bar.addEventListener('pointerdown', lockBar);
+
+      document.addEventListener('mouseup', () => setTimeout(checkSelection, 40));
+      document.addEventListener('touchend', () => setTimeout(checkSelection, 140));
       document.addEventListener('selectionchange', () => {
-        const sel = window.getSelection ? window.getSelection() : null;
-        if (!sel || sel.isCollapsed) hideBar();
+        clearTimeout(selChangeDebounce);
+        selChangeDebounce = setTimeout(() => {
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (!sel || sel.isCollapsed) hideBar();
+          else checkSelection();
+        }, 120);
       });
 
-      // Prevent parent button/card click right when user finishes drag-selecting text
+      // Prevent parent card onclick navigation right when user selects text inside a card/title
       document.addEventListener('click', (e) => {
-        if (e.target.closest && e.target.closest('#sel-floating-bar, #modal-dict, input, textarea, select')) return;
-        if (Date.now() - lastTextSelectTs < 350) {
-          const sel = window.getSelection ? window.getSelection() : null;
-          if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+        if (e.target.closest && e.target.closest('#sel-floating-bar, #modal-dict, input, textarea, select, form')) return;
+        const sel = window.getSelection ? window.getSelection() : null;
+        const hasActiveSel = sel && !sel.isCollapsed && sel.toString().trim().length > 0;
+        if (hasActiveSel || Date.now() - lastTextSelectTs < 450) {
+          if (hasActiveSel) {
             e.stopPropagation();
             e.preventDefault();
           }
@@ -2720,20 +2817,36 @@
         } catch (err) {}
       });
 
-      btnDict.addEventListener('click', (e) => {
+      let lastBarActionTs = 0;
+      function runLookup(e) {
+        if (Date.now() - lastBarActionTs < 350) return;
+        lastBarActionTs = Date.now();
+        e.preventDefault();
         e.stopPropagation();
+        interactingWithSelBar = false;
         const w = currentSelWord;
         const r = currentSelReading;
         hideBar();
+        try { window.getSelection()?.removeAllRanges(); } catch (_) {}
         if (w) openDictModal(w, r);
-      });
+      }
 
-      btnSave.addEventListener('click', (e) => {
+      function runSave(e) {
+        if (Date.now() - lastBarActionTs < 350) return;
+        lastBarActionTs = Date.now();
+        e.preventDefault();
         e.stopPropagation();
+        interactingWithSelBar = false;
         const w = currentSelWord;
         hideBar();
+        try { window.getSelection()?.removeAllRanges(); } catch (_) {}
         if (w) toggleDictSave(w, false);
-      });
+      }
+
+      btnDict.addEventListener('touchend', runLookup);
+      btnDict.addEventListener('click', runLookup);
+      btnSave.addEventListener('touchend', runSave);
+      btnSave.addEventListener('click', runSave);
     }
 
     // === MOBILE PATTERN 1-B BOTTOM NAV (with Pattern A Speaking Person Practice icon & Teacher 4-tab) ===
