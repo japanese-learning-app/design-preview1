@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>日本語アプリ — 構成ワイヤーフレーム v7（通知バッジ・全アイコン・招待コード・フッター完備）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background-color: #F5F6F7;
+      color: #18181B;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .ribbon-bar { background-color: #27272A; }
+    .ribbon-item { transition: background-color 0.15s ease; }
+    .ribbon-item:hover { background-color: rgba(255,255,255,0.10); }
+    .ribbon-item.is-active { background-color: rgba(255,255,255,0.20); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hub-tile { transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .hub-tile:hover { transform: translateY(-2px); background-color: #18181B; color: #FFFFFF; border-color: #18181B; }
+    .hub-tile:hover .hub-sub { color: #D4D4D8; }
+    /* Center-mode Infinite Peek Carousel */
+    .cc-viewport { position: relative; overflow: hidden; width: 100%; user-select: none; }
+    .cc-track { display: flex; align-items: stretch; will-change: transform; }
+    .cc-track.is-animating { transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cc-slide { flex-shrink: 0; box-sizing: border-box; cursor: pointer; }
+    .cc-card { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; position: relative; transition: opacity 0.35s ease; }
+    .cc-slide.is-side .cc-card { opacity: 0.72; }
+    .cc-slide.is-active .cc-card { opacity: 1; }
+    .cc-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+      width: 40px; height: 40px; border-radius: 9999px;
+      background: rgba(39, 39, 42, 0.88); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .cc-arrow:hover { background: #18181B; transform: translateY(-50%) scale(1.06); }
+    /* Square Kanji Handwriting Pad */
+    .hw-canvas-wrap {
+      position: relative; background-color: #FFFFFF; touch-action: none;
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), #E4E4E7 calc(50% - 0.5px), #E4E4E7 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), #E4E4E7 calc(50% - 0.5px), #E4E4E7 calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .hw-canvas-wrap::after { content: ""; position: absolute; inset: 8px; border: 1px dashed #E4E4E7; border-radius: 8px; pointer-events: none; }
+    /* Preserved Textbook CSS */
+    .tb-surface { background-color: #F4FAF8; color: #132A2E; }
+    .tb-card { background: #FFFFFF; border: 1.5px solid #C4DFE6; border-radius: 14px; }
+    .tb-navy { color: #005864; }
+    .tb-teal { color: #00947A; }
+    .tb-sub { color: #3B595F; }
+    .tb-marker { background: linear-gradient(transparent 62%, #FEF9C3 62%); }
+    ruby rt { font-size: 0.62em; color: #007396; font-weight: 500; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- REVIEW SWITCHER -->
+  <div class="bg-[#18181B] text-[#D4D4D8] text-xs border-b border-[#3F3F46]">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <span class="font-bold text-white">構成確認 v7（全アイコン・通知バッジ1・くっきり?・招待コード・フッター）</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex bg-[#27272A] p-0.5 rounded-md border border-[#3F3F46]">
+          <button onclick="setMode('guest')" id="m-guest" class="px-2.5 py-1 rounded text-[11px] font-bold bg-white text-[#18181B]">1. ログイン前</button>
+          <button onclick="setMode('member')" id="m-member" class="px-2.5 py-1 rounded text-[11px] font-bold text-[#A1A1AA] hover:text-white">2. 一般（6タブ）</button>
+          <button onclick="setMode('student')" id="m-student" class="px-2.5 py-1 rounded text-[11px] font-bold text-[#A1A1AA] hover:text-white">3. 共有生徒（7タブ）</button>
+          <button onclick="setMode('teacher')" id="m-teacher" class="px-2.5 py-1 rounded text-[11px] font-bold text-[#A1A1AA] hover:text-white">4. 先生（8タブ）</button>
+        </div>
+        <button onclick="toggleLang()" class="px-2.5 py-1 rounded-md bg-[#3F3F46] hover:bg-[#52525B] text-white text-[11px] font-bold">言語：日本語 ⇄ English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm">
+
+    <!-- GUEST HEADER -->
+    <div id="hdr-guest">
+      <div class="border-b border-[#E4E4E7]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-5">
+            <a href="#" onclick="openGuestLP(); return false;" class="flex items-center gap-2 text-[#18181B] no-underline shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span data-i18n="appName" class="text-lg font-bold tracking-tight">日本語アプリ</span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-[#3F3F46]">
+              <button onclick="openGuestLP('lp-features')" data-i18n="navFeatures" class="px-3 py-2 rounded-full hover:bg-[#F4F4F5]">機能一覧</button>
+              <button onclick="openGuestLP('lp-howto')" data-i18n="navHowto" class="px-3 py-2 rounded-full hover:bg-[#F4F4F5]">使い方</button>
+              <button onclick="openGuestLP('lp-pricing')" data-i18n="navPricing" class="px-3 py-2 rounded-full hover:bg-[#F4F4F5]">料金</button>
+              <button onclick="openTeachersPage()" data-i18n="navTeachers" class="px-3 py-2 rounded-full hover:bg-[#F4F4F5] font-semibold text-[#18181B]">導入をご検討の先生へ</button>
+            </nav>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+              <span data-i18n="langLabel">日本語</span>
+            </button>
+            <button onclick="setMode('member')" data-i18n="btnLogin" class="px-2.5 py-2 text-xs sm:text-sm font-semibold text-[#3F3F46]">ログイン</button>
+            <button onclick="setMode('member')" class="px-4 py-2 rounded-full bg-[#18181B] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span data-i18n="btnTrial">フリートライアル</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white border-b border-[#E4E4E7]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5">
+          <div class="flex items-center rounded-full border-2 border-[#27272A] pl-4 pr-2 py-1 gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="search-g" type="text" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
+            <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
+              <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </button>
+              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              </button>
+            </div>
+            <button data-i18n="btnSearch" class="px-3.5 py-1 rounded-full bg-[#F4F4F5] hover:bg-[#E4E4E7] text-xs font-bold shrink-0">検索</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGGED-IN HEADER -->
+    <div id="hdr-user" class="hidden border-b border-[#E4E4E7]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
+        <a href="#" onclick="openHub('home'); return false;" class="flex items-center gap-2 text-[#18181B] no-underline shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span data-i18n="appName" class="text-base sm:text-lg font-bold tracking-tight">日本語アプリ</span>
+        </a>
+        <div class="flex-1 max-w-xl">
+          <div class="flex items-center rounded-full border-2 border-[#27272A] pl-3.5 pr-2 py-1 gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#27272A" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="search-u" type="text" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
+            <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
+              <button onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full hidden sm:flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </button>
+              <button onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full hidden sm:flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] hover:bg-[#F4F4F5] text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+            <span data-i18n="langLabel" class="hidden sm:inline">日本語</span>
+          </button>
+          <!-- FIXED CRISP "?" HELP BUTTON + GEAR SETTINGS BUTTON RIGHT NEXT TO IT! -->
+          <button onclick="openModal('modal-guide')" title="使い方ガイド" class="w-8 h-8 rounded-full border-2 border-[#3F3F46] hover:bg-[#18181B] hover:text-white text-[#18181B] flex items-center justify-center font-bold text-sm leading-none transition">
+            ?
+          </button>
+          <button onclick="openModal('modal-settings'); switchSetTab('notif')" title="設定" class="w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] flex items-center justify-center transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY ICON RIBBON (With Home Tab First!) -->
+    <div id="ribbon-wrap" class="hidden ribbon-bar text-white">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6">
+        <div class="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-3.5">
+          <!-- 0. ホーム -->
+          <button onclick="openHub('home')" id="rib-home" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[74px] gap-1.5">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span data-i18n="tabHome" class="text-xs font-semibold">ホーム</span>
+          </button>
+          <button onclick="openHub('basics')" id="rib-basics" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[74px] gap-1.5">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span data-i18n="tabBasics" class="text-xs font-semibold">基礎</span>
+          </button>
+          <button onclick="openHub('practice')" id="rib-practice" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span data-i18n="tabPractice" class="text-xs font-semibold">実践</span>
+          </button>
+          <button onclick="openHub('jlpt')" id="rib-jlpt" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 12l2 2 4-4"></path></svg>
+            <span data-i18n="tabJlpt" class="text-xs font-semibold">JLPT</span>
+          </button>
+          <button onclick="openHub('media')" id="rib-media" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><line x1="10" y1="8" x2="18" y2="8"></line><line x1="10" y1="13" x2="18" y2="13"></line></svg>
+            <span data-i18n="tabMedia" class="text-xs font-semibold">メディア</span>
+          </button>
+
+          <!-- 5. 授業 (With Phone-Style Badge "1" when homework arrives!) -->
+          <button onclick="openHub('lessons')" id="rib-lessons" class="hidden ribbon-item shrink-0 flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+            <span class="relative inline-flex">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span id="badge-lesson-dot" class="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#EF4444] text-white text-[10px] font-bold flex items-center justify-center leading-none ring-2 ring-[#27272A]">1</span>
+            </span>
+            <span data-i18n="tabLessons" class="text-xs font-semibold">授業</span>
+          </button>
+
+          <span class="h-8 w-px bg-white/20 shrink-0 hidden sm:block"></span>
+
+          <!-- 6. 生徒管理 (Teachers ONLY) -->
+          <button onclick="openHub('students_admin')" id="rib-students_admin" class="hidden ribbon-item shrink-0 flex-col items-center px-4 py-2 rounded-lg min-w-[84px] gap-1.5">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span data-i18n="tabStudents" class="text-xs font-semibold">生徒管理</span>
+          </button>
+
+          <!-- マイページ (With Phone-Style Notification Badge "1"!) -->
+          <button onclick="openHub('mypage')" id="rib-mypage" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[86px] gap-1.5">
+            <span class="relative inline-flex">
+              <span class="w-6 h-6 rounded-full bg-white/90 text-[#18181B] flex items-center justify-center">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+              </span>
+              <span id="badge-mypage-dot" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#EF4444] text-white text-[10px] font-bold flex items-center justify-center leading-none ring-2 ring-[#27272A]">1</span>
+            </span>
+            <span data-i18n="tabMypage" class="text-xs font-semibold">マイページ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <div class="flex-1">
+
+    <!-- VIEW A1: GUEST LP (Hero + Features + Mid-Trial + How to Use + Pricing) -->
+    <div id="view-guest-lp" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+
+      <!-- 1. Hero -->
+      <section class="bg-white rounded-3xl border border-[#E4E4E7] p-8 sm:p-12 text-center space-y-5">
+        <p class="text-xs font-bold tracking-widest uppercase text-[#71717A]">ALL-IN-ONE JAPANESE LEARNING</p>
+        <h1 data-i18n="lpHero" class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">基礎から実践、JLPTまで。<br/>日本語学習に必要なすべてを、この1つに。</h1>
+        <p class="text-xs sm:text-sm text-[#52525B] max-w-2xl mx-auto leading-relaxed">
+          テキスト・フラッシュカード・AI会話特訓・シチュエーション別日本語・ビジネス敬語・ライティング・JLPT N1〜N5・ニュース・お題ボードまで。アプリを行き来せずに毎日続けられます。
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="setMode('member')" data-i18n="lpCtaTrial" class="px-7 py-3.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-bold">14日間フリートライアルを始める →</button>
+          <button onclick="openTeachersPage()" data-i18n="lpCtaTeacher" class="px-6 py-3.5 rounded-full bg-white border border-[#D4D4D8] hover:bg-[#F4F4F5] text-sm font-bold">導入をご検討の先生へ →</button>
+        </div>
+      </section>
+
+      <!-- 2. 機能一覧 (#lp-features) -->
+      <section id="lp-features" class="space-y-6 scroll-mt-24">
+        <div class="text-center space-y-1">
+          <p class="text-xs font-bold tracking-widest text-[#71717A]">FEATURES</p>
+          <h2 class="text-2xl font-bold">機能一覧</h2>
+          <p class="text-xs text-[#52525B]">基礎から実践・試験・毎日コンテンツまで、すべて1つのアプリに揃っています</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- 基礎 -->
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">1. 基礎</span>
+              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">4機能</span>
+            </div>
+            <p class="text-[#52525B] leading-relaxed">全12ステージの体系テキスト、課連動フラッシュカード＆動詞活用、かな・漢字ライティング（印刷PDF対応）、助詞・活用の苦手克服。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">テキスト（65教材）</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">フラッシュカード</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ライティング</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">苦手克服</span>
+            </div>
+          </div>
+
+          <!-- 実践 -->
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">2. 実践</span>
+              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">4機能</span>
+            </div>
+            <p class="text-[#52525B] leading-relaxed">AIと会話特訓（母国語から丁寧・ふつう・カジュアルの3パターン返答つき）、シチュエーション別日本語14場面、ビジネス敬語351表現、AI日記添削。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AIと会話特訓</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">シチュエーション別</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ビジネス敬語</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">AI日記添削</span>
+            </div>
+          </div>
+
+          <!-- JLPT -->
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">3. JLPT 完全対策</span>
+              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">N1〜N5</span>
+            </div>
+            <p class="text-[#52525B] leading-relaxed">「勉強方法から選ぶ」「レベルから選ぶ」の2通りで、フラッシュカード・文法・穴埋め・読解・聴解・模擬試験まで完全対応。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">覚える（単語・文法）</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">練習（穴埋め・読解・聴解）</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">模擬試験</span>
+            </div>
+          </div>
+
+          <!-- メディア & マイページ -->
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">4. メディア ＆ マイページ</span>
+              <span class="px-2.5 py-0.5 rounded bg-[#F4F4F5] font-semibold text-[#52525B]">毎日更新</span>
+            </div>
+            <p class="text-[#52525B] leading-relaxed">やさしい日本語ニュース・今日のお題ボード・ブログ・YouTubeに加え、マイリスト・忘却曲線復習・スマホ待受ウィジェットで継続をサポート。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">ニュース・お題ボード</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">忘却曲線復習</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] font-semibold">待受ウィジェット</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mid-Page Free Trial CTA Band -->
+      <section class="rounded-2xl bg-[#27272A] text-white p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <p class="text-xs text-[#A1A1AA] font-semibold">まずは14日間、すべての機能を無料でお試し</p>
+          <p class="text-lg font-bold">自分のレベルに合ったステージから、今日すぐ始められます</p>
+        </div>
+        <button onclick="setMode('member')" class="px-6 py-3 rounded-full bg-white hover:bg-[#F4F4F5] text-[#18181B] text-sm font-bold shrink-0">フリートライアルへ進む →</button>
+      </section>
+
+      <!-- 3. 使い方 (#lp-howto) -->
+      <section id="lp-howto" class="space-y-6 scroll-mt-24">
+        <div class="text-center space-y-1">
+          <p class="text-xs font-bold tracking-widest text-[#71717A]">HOW TO USE</p>
+          <h2 class="text-2xl font-bold">使い方（1日10分の学習サイクル）</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2.5">
+            <span class="inline-block font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[11px]">STEP 1</span>
+            <h3 class="text-base font-bold">基礎でわかる</h3>
+            <p class="text-[#52525B] leading-relaxed">結論がすぐわかるテキストを読み、そのまま連動フラッシュカードで音声つき暗記。</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2.5">
+            <span class="inline-block font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[11px]">STEP 2</span>
+            <h3 class="text-base font-bold">実践で使ってみる</h3>
+            <p class="text-[#52525B] leading-relaxed">学んだ文法を「シチュエーション別日本語」や「AI会話特訓」「AI日記添削」でアウトプット。</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2.5">
+            <span class="inline-block font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[11px]">STEP 3</span>
+            <h3 class="text-base font-bold">忘れる前に復習</h3>
+            <p class="text-[#52525B] leading-relaxed">マイページの「マイリスト」と「忘却曲線・今日の復習」で、無理なく記憶に定着させます。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 料金 (#lp-pricing) -->
+      <section id="lp-pricing" class="bg-white rounded-3xl border border-[#E4E4E7] p-7 sm:p-9 space-y-6 scroll-mt-24">
+        <div class="text-center space-y-1">
+          <p class="text-xs font-bold tracking-widest text-[#71717A]">PRICING</p>
+          <h2 class="text-2xl font-bold">料金プラン</h2>
+          <p class="text-xs text-[#52525B]">すべての有料プランに14日間の無料体験がつきます（いつでも解約・一時休止OK）</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="rounded-2xl border border-[#E4E4E7] p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <p class="font-bold text-[#71717A]">無料プラン</p>
+              <p class="text-2xl font-bold">¥0 <span class="text-xs font-normal text-[#71717A]">/ 月</span></p>
+              <p class="text-[#52525B] leading-relaxed">単語検索・Pre-Stageテキスト・一部シチュエーション＆ニュースのお試し利用。</p>
+            </div>
+            <button onclick="setMode('member')" class="w-full py-2.5 rounded-full border border-[#D4D4D8] hover:border-[#18181B] font-bold">無料で始める</button>
+          </div>
+
+          <div class="rounded-2xl border-2 border-[#18181B] p-6 flex flex-col justify-between gap-4 bg-[#FAFAFA]">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <p class="font-bold">スタンダードプラン</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#18181B] text-white">14日間無料</span>
+              </div>
+              <p class="text-2xl font-bold">¥800 <span class="text-xs font-normal text-[#71717A]">/ 月〜（年額割あり）</span></p>
+              <p class="text-[#52525B] leading-relaxed">基礎・実践・JLPT全35教材・メディア・マイページ・広告ゼロですべて使い放題。</p>
+            </div>
+            <button onclick="setMode('member')" class="w-full py-2.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white font-bold">フリートライアルを始める →</button>
+          </div>
+
+          <div class="rounded-2xl border border-[#E4E4E7] p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <p class="font-bold text-[#71717A]">導入をご検討の先生へ</p>
+              <p class="text-xl font-bold pt-1">講師向けプラン</p>
+              <p class="text-[#52525B] leading-relaxed">生徒管理・宿題配信・リアルタイム板書アルバムつき。詳しい機能と料金表をPDFでお送りします。</p>
+            </div>
+            <button onclick="openTeachersPage()" class="w-full py-2.5 rounded-full border border-[#D4D4D8] hover:border-[#18181B] font-bold">PDF資料ダウンロード →</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIEW A2: 導入をご検討の先生へ -->
+    <div id="view-teachers" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-7">
+      <button onclick="openGuestLP()" data-i18n="backHome" class="text-xs font-bold text-[#52525B] hover:text-[#18181B]">← トップページへ戻る</button>
+      <div class="bg-white rounded-3xl border border-[#E4E4E7] p-7 sm:p-9 space-y-3">
+        <h1 data-i18n="navTeachers" class="text-2xl sm:text-3xl font-bold">導入をご検討の先生へ</h1>
+        <p data-i18n="teacherDesc" class="text-sm text-[#52525B] leading-relaxed">詳しい機能一覧と講師向け料金表をまとめたPDF資料をご用意しています。フォームをご入力いただくと、ダウンロードURLをメールですぐにお届けします。</p>
+      </div>
+      <div class="bg-white rounded-3xl border-2 border-[#18181B] p-7 sm:p-9 space-y-6">
+        <h2 data-i18n="teacherFormTitle" class="text-lg font-bold border-b border-[#E4E4E7] pb-3.5">PDF資料ダウンロード・お問い合わせ</h2>
+        <form onsubmit="submitTeacherForm(event)" class="space-y-4 text-xs sm:text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5"><label data-i18n="fName" class="font-bold block">お名前（必須）</label><input required type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D4D4D8] outline-none" /></div>
+            <div class="space-y-1.5"><label data-i18n="fEmail" class="font-bold block">メールアドレス（必須）</label><input required type="email" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D4D4D8] outline-none" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5"><label data-i18n="fSource" class="font-bold block">どこでこのアプリを知りましたか？</label><select class="w-full px-3.5 py-2.5 rounded-lg border border-[#D4D4D8] bg-white"><option>Instagram / Threads</option><option>YouTube</option><option>Google</option><option>紹介</option><option>ブログ</option><option>その他</option></select></div>
+            <div class="space-y-1.5">
+              <label data-i18n="fExp" class="font-bold block">日本語教師のご経験</label>
+              <select id="sel-exp" onchange="togglePlatformField()" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D4D4D8] bg-white">
+                <option value="none">これから始める予定</option><option value="exp">1年未満</option><option value="exp">1〜3年</option><option value="exp">3〜5年</option><option value="exp">5年以上</option>
+              </select>
+            </div>
+          </div>
+          <div id="platform-field" class="hidden p-4 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] space-y-2">
+            <label data-i18n="fPlatform" class="font-bold block text-xs sm:text-sm">どのプラットフォームで教えていますか？</label>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8]"><input type="checkbox" class="accent-[#18181B]" /> Preply</label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8]"><input type="checkbox" class="accent-[#18181B]" /> AmazingTalker</label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8]"><input type="checkbox" class="accent-[#18181B]" /> italki</label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8]"><input type="checkbox" class="accent-[#18181B]" /> Cafetalk</label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D4D4D8]"><input type="checkbox" class="accent-[#18181B]" /> 個人・日本語学校</label>
+            </div>
+          </div>
+          <div class="space-y-1.5"><label data-i18n="fMaterial" class="font-bold block">普段お使いの主な教材</label><input type="text" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D4D4D8] outline-none" /></div>
+          <div class="space-y-1.5"><label data-i18n="fQuestion" class="font-bold block">ご質問（任意）</label><textarea rows="3" class="w-full px-3.5 py-2.5 rounded-lg border border-[#D4D4D8] outline-none"></textarea></div>
+          <div class="flex justify-end"><button type="submit" data-i18n="fSubmit" class="px-6 py-3 rounded-full bg-[#18181B] text-white text-sm font-bold">資料ダウンロードURLをメールで受け取る →</button></div>
+        </form>
+        <div id="teacher-form-done" class="hidden p-4 rounded-xl bg-[#F4F4F5] border border-[#D4D4D8] text-xs font-bold">送信が完了しました。メールへ最新版PDFのダウンロードURLを自動送信しました（同時に運営へ回答内容が自動通知されます）。</div>
+      </div>
+    </div>
+
+    <!-- VIEW B: LOGGED-IN HUB -->
+    <div id="view-app-hub" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-7">
+      <div id="hub-stage"></div>
+    </div>
+
+    <!-- VIEW C: SAMPLE LESSON -->
+    <div id="view-lesson" class="hidden tb-surface py-8">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
+        <button onclick="openHub('basics')" data-i18n="backBasics" class="text-xs font-bold tb-navy hover:underline">← 基礎へ戻る</button>
+        <div class="tb-card p-6 space-y-2">
+          <p class="text-xs font-bold tb-teal">Stage 4 - Lesson 1</p>
+          <h1 class="text-2xl font-bold tb-navy">ちょっと<ruby>待<rt>ま</rt></ruby>ってください</h1>
+        </div>
+        <div class="tb-card p-6 space-y-4">
+          <div class="p-4 rounded-xl bg-[#F4FAF8] border border-[#C4DFE6]">
+            <p class="text-base font-bold">ここに<span class="tb-marker"><ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください</span>。</p>
+            <p class="text-xs tb-sub mt-1">Please write your name here.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#F4FAF8] border border-[#C4DFE6] space-y-1">
+            <p class="text-xs font-bold tb-navy">動詞の「て形」に「ください」をつけると、丁寧なお願いになります。</p>
+            <p class="text-xs tb-sub">Attach ください to the te-form of a verb to make a polite request.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMON FOOTER (Customer Support, Terms, Privacy Policy, Tokushoho) -->
+  <footer class="bg-white border-t border-[#E4E4E7] mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+      <span data-i18n="appName" class="font-bold text-[#18181B]">日本語アプリ</span>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-medium">
+        <button onclick="alert('カスタマーサポート・お問い合わせフォームが開きます')" data-i18n="ftSupport" class="hover:text-[#18181B]">カスタマーサポート</button>
+        <button onclick="alert('利用規約ページが開きます')" data-i18n="ftTerms" class="hover:text-[#18181B]">利用規約</button>
+        <button onclick="alert('個人情報保護方針（プライバシーポリシー）が開きます')" data-i18n="ftPrivacy" class="hover:text-[#18181B]">個人情報保護方針</button>
+        <button onclick="alert('特定商取引法に基づく表記が開きます')" data-i18n="ftLegal" class="hover:text-[#18181B]">特定商取引法に基づく表記</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: 使い方ガイド (?) — Includes Quick Support Link -->
+  <div id="modal-guide" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-guide')">
+    <div class="bg-white rounded-2xl border border-[#D4D4D8] max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
+        <h3 data-i18n="guideTitle" class="text-base font-bold">使い方ガイド</h3>
+        <button onclick="closeModal('modal-guide')" data-i18n="close" class="text-xs font-bold text-[#71717A]">閉じる</button>
+      </div>
+      <p data-i18n="guideBody" class="text-xs text-[#3F3F46] leading-relaxed">上のバーからカテゴリを選び、単語検索でいつでも辞書を引けます。保存した単語はマイページ左上のマイリストに集まります。</p>
+      <div class="pt-3 border-t border-[#E4E4E7] flex flex-wrap gap-3 text-xs font-bold">
+        <button onclick="alert('カスタマーサポートが開きます')" data-i18n="ftSupport" class="underline">カスタマーサポート</button>
+        <button onclick="alert('利用規約が開きます')" data-i18n="ftTerms" class="text-[#71717A] hover:text-[#18181B]">利用規約</button>
+        <button onclick="alert('個人情報保護方針が開きます')" data-i18n="ftPrivacy" class="text-[#71717A] hover:text-[#18181B]">個人情報保護方針</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 歯車設定（通知 / 契約プラン / アカウント［＋先生とつながる招待コード］＋ サポート・規約） -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-settings')">
+    <div class="bg-white rounded-2xl border border-[#D4D4D8] max-w-xl w-full overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
+        <h3 data-i18n="setTitle" class="text-base font-bold">設定</h3>
+        <button onclick="closeModal('modal-settings')" data-i18n="close" class="text-xs font-bold text-[#71717A]">閉じる</button>
+      </div>
+      <div class="px-6 pt-4 border-b border-[#E4E4E7] flex gap-3 text-xs font-bold">
+        <button onclick="switchSetTab('notif')" id="st-notif" data-i18n="setNotif" class="pb-2.5 px-2 border-b-2 border-[#18181B] text-[#18181B]">通知設定</button>
+        <button onclick="switchSetTab('plan')" id="st-plan" data-i18n="setPlan" class="pb-2.5 px-2 border-b-2 border-transparent text-[#71717A]">契約プラン</button>
+        <button onclick="switchSetTab('account')" id="st-account" data-i18n="setAccount" class="pb-2.5 px-2 border-b-2 border-transparent text-[#71717A]">アカウント</button>
+      </div>
+      <div class="p-6 text-xs space-y-4 max-h-[72vh] overflow-y-auto">
+        <div id="sp-notif" class="space-y-3">
+          <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7]"><span data-i18n="setPush" class="font-bold">プッシュ通知</span><input type="checkbox" checked class="accent-[#18181B]" /></label>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7]"><span data-i18n="setMail" class="font-bold">メール通知</span><input type="checkbox" checked class="accent-[#18181B]" /></label>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7]"><span data-i18n="setWidget" class="font-bold">待受ウィジェット表示設定</span><input type="checkbox" checked class="accent-[#18181B]" /></label>
+        </div>
+        <div id="sp-plan" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] flex items-center justify-between">
+            <span class="font-bold" data-i18n="setPlanCur">スタンダードプラン（利用中）</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-[#18181B] text-white">¥800 / 月</span>
+          </div>
+
+          <!-- Points Balance & Point History inside Plan Tab -->
+          <div class="p-4 rounded-xl bg-white border-2 border-[#18181B] space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-2.5">
+              <span data-i18n="ptBalanceLbl" class="font-bold text-sm">保有ポイント</span>
+              <span class="text-lg font-bold">240 pt</span>
+            </div>
+            <div class="space-y-1.5">
+              <p data-i18n="ptHistTitle" class="text-[11px] font-bold text-[#71717A]">ポイント履歴（獲得・利用）</p>
+              <div class="divide-y divide-[#F4F4F5] text-xs">
+                <div class="py-2 flex items-center justify-between gap-2"><span>12/01 連続ログインボーナス（6日目）</span><span class="font-bold text-[#18181B]">+20 pt</span></div>
+                <div class="py-2 flex items-center justify-between gap-2"><span>11/29 Stage 4-1 お試し解放に利用</span><span class="font-bold text-[#71717A]">-50 pt</span></div>
+                <div class="py-2 flex items-center justify-between gap-2"><span>11/28 フラッシュカード100問達成</span><span class="font-bold text-[#18181B]">+30 pt</span></div>
+                <div class="py-2 flex items-center justify-between gap-2"><span>11/26 ストリーク保護アイテム交換</span><span class="font-bold text-[#71717A]">-40 pt</span></div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="alert('支払い方法変更画面')" data-i18n="setPay" class="w-full text-left p-3 rounded-xl border border-[#D4D4D8] font-bold">お支払い方法の変更 →</button>
+          <button onclick="alert('解約前の3段階確認フローが開きます')" data-i18n="setCancel" class="w-full text-left p-3 rounded-xl border border-[#E4E4E7] text-[#71717A]">プランの解約手続き（確認ステップあり） ›</button>
+        </div>
+        <div id="sp-account" class="hidden space-y-4">
+          <div class="space-y-1"><label data-i18n="setEmail" class="font-bold block">メールアドレス変更</label><input type="email" value="alex@example.com" class="w-full px-3 py-2 rounded-lg border border-[#D4D4D8]" /></div>
+          <button onclick="alert('パスワード変更メール送信')" data-i18n="setPass" class="px-3.5 py-2 rounded-lg border border-[#D4D4D8] font-bold">パスワード変更</button>
+          <!-- Teacher Invite Code Input for Students! -->
+          <div class="p-4 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] space-y-2">
+            <label data-i18n="setInviteLbl" class="font-bold block">先生とつながる（招待コード入力）</label>
+            <div class="flex gap-2">
+              <input type="text" placeholder="例：T-8492" class="flex-1 px-3 py-2 rounded-lg border border-[#D4D4D8] bg-white" />
+              <button onclick="alert('先生と接続しました！上部バーに「授業」タブが表示されます。'); setMode('student'); closeModal('modal-settings');" data-i18n="setInviteBtn" class="px-4 py-2 rounded-lg bg-[#18181B] text-white font-bold">接続する</button>
+            </div>
+          </div>
+        </div>
+        <!-- Support & Legal Links inside Settings Footer -->
+        <div class="pt-3 border-t border-[#E4E4E7] flex flex-wrap gap-4 text-[11px] text-[#71717A]">
+          <button onclick="alert('カスタマーサポート')" data-i18n="ftSupport" class="hover:text-[#18181B] font-semibold">カスタマーサポート</button>
+          <button onclick="alert('利用規約')" data-i18n="ftTerms" class="hover:text-[#18181B]">利用規約</button>
+          <button onclick="alert('個人情報保護方針')" data-i18n="ftPrivacy" class="hover:text-[#18181B]">個人情報保護方針</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 先生用「生徒を招待する」コード＆URL発行 -->
+  <div id="modal-invite" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-invite')">
+    <div class="bg-white rounded-2xl border border-[#D4D4D8] max-w-md w-full p-6 space-y-4 shadow-xl text-xs">
+      <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
+        <h3 class="text-base font-bold">生徒を招待する（招待コード・URL）</h3>
+        <button onclick="closeModal('modal-invite')" class="font-bold text-[#71717A]">閉じる</button>
+      </div>
+      <p class="text-[#52525B] leading-relaxed">生徒さんが自分のアカウントでこのコードを入力（またはリンクをクリック）すると、自動的にあなたの生徒管理リストへ追加され、生徒側に「授業」タブが表示されます。</p>
+      <div class="p-4 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] flex items-center justify-between">
+        <div><span class="text-[11px] text-[#71717A] block">先生専用・招待コード</span><span class="text-lg font-bold tracking-widest">T-8492</span></div>
+        <button onclick="alert('招待コード T-8492 をコピーしました')" class="px-3.5 py-2 rounded-lg bg-[#18181B] text-white font-bold">コピー</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] flex items-center justify-between gap-2">
+        <span class="truncate text-[#52525B]">https://nihongo-app.com/join?code=T-8492</span>
+        <button onclick="alert('招待URLをコピーしました')" class="px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-white font-bold shrink-0">URLコピー</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 手書き漢字検索（案2・正方形マス目パッド＋熟語連続入力＋部首切替） -->
+  <div id="modal-handwriting" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) closeModal('modal-handwriting')">
+    <div id="hw-modal-card" class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border-2 border-[#18181B] overflow-hidden shadow-2xl"></div>
+  </div>
+
+  <script>
+    // Unified Minimal Line SVG Icons for EVERY sub-item (Zero Emoji!)
+    const ICONS = {
+      book: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      cards: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="14" height="14" rx="2"></rect><path d="M7 3h12a2 2 0 0 1 2 2v12"></path></svg>`,
+      pen: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
+      target: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>`,
+      aiChat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
+      scene: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path></svg>`,
+      three: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`,
+      brief: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`,
+      diary: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
+      news: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"></path><line x1="10" y1="8" x2="18" y2="8"></line><line x1="10" y1="13" x2="18" y2="13"></line></svg>`,
+      board: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg>`,
+      video: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>`,
+      blog: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`,
+      hw: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`,
+      note: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="12" y2="17"></line></svg>`,
+      whiteboard: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+      bookmark: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`,
+      refresh: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>`,
+      chart: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+      bell: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
+      ear: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>`,
+      exam: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+      blank: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="10" x2="17" y2="10"></line><line x1="7" y1="14" x2="11" y2="14"></line><rect x="13" y="12.5" width="4" height="3" rx="0.5"></rect></svg>`
+    };
+
+    const I18N = {
+      ja: {
+        appName: "日本語アプリ", navFeatures: "機能一覧", navHowto: "使い方", navPricing: "料金",
+        navTeachers: "導入をご検討の先生へ", langLabel: "日本語", btnLogin: "ログイン", btnTrial: "フリートライアル", btnSearch: "検索",
+        searchPh: "単語検索（日本語・読み方・英語で検索）",
+        tabHome: "ホーム", tabBasics: "基礎", tabPractice: "実践", tabJlpt: "JLPT", tabMedia: "メディア", tabLessons: "授業", tabStudents: "生徒管理", tabMypage: "マイページ",
+        home3Title: "これ、日本語で何と言う？", home3Sub: "母国語で送ると「丁寧・ふつう・カジュアル」の3パターンで返答します",
+        home3Ph: "例：I'll be 5 minutes late. / ちょっと遅れます", home3Btn: "3パターンで変換",
+        home3L1: "丁寧（先生・ビジネス）", home3L2: "ふつう（日常の丁寧語）", home3L3: "カジュアル（友だち）",
+        homePickupLbl: "今日のピックアップ：何が違う？", homeBoardLbl: "今日のお題ボード", homeBoardTopic: "お題：日本で一番行ってみたい場所は？",
+        homeBoardPh: "日本語で1行書いてみよう…", homeBoardPost: "投稿", homeBoardMore: "お題ボードを見る →",
+        homeNewLbl: "最新コンテンツ", homeRecLbl: "おすすめ機能・設定",
+        homeTutorTitle: "先生と実際に話してみよう", homeTutorSub: "覚えた表現を、プロの日本語教師とマンツーマンレッスンで実践できます。",
+        lpHero: "基礎から実践、JLPTまで。<br/>日本語学習に必要なすべてを、この1つに。",
+        lpCtaTrial: "14日間フリートライアルを始める →", lpCtaTeacher: "導入をご検討の先生へ →",
+        backHome: "← トップページへ戻る", backBasics: "← 基礎へ戻る",
+        teacherDesc: "詳しい機能一覧と講師向け料金表をまとめたPDF資料をご用意しています。フォームをご入力いただくと、ダウンロードURLをメールですぐにお届けします。",
+        teacherFormTitle: "PDF資料ダウンロード・お問い合わせ", fName: "お名前（必須）", fEmail: "メールアドレス（必須）",
+        fSource: "どこでこのアプリを知りましたか？", fExp: "日本語教師のご経験", fPlatform: "どのプラットフォームで教えていますか？",
+        fMaterial: "普段お使いの主な教材", fQuestion: "ご質問（任意）", fSubmit: "資料ダウンロードURLをメールで受け取る →",
+        guideTitle: "使い方ガイド", close: "閉じる", guideBody: "上のバーからカテゴリを選び、単語検索でいつでも辞書を引けます。保存した単語はマイページ左上のマイリストに集まります。",
+        setTitle: "設定", setNotif: "通知設定", setPlan: "契約プラン・ポイント", setAccount: "アカウント",
+        ptBalanceLbl: "保有ポイント", ptHistTitle: "ポイント履歴（獲得・利用）",
+        streakText: "連続学習 6日", ptsText: "保有ポイント",
+        setPush: "プッシュ通知", setMail: "メール通知", setWidget: "待受ウィジェット表示設定",
+        setPlanCur: "スタンダードプラン（利用中）", setPay: "お支払い方法の変更 →", setCancel: "プランの解約手続き（確認ステップあり） ›",
+        setEmail: "メールアドレス変更", setPass: "パスワード変更",
+        setInviteLbl: "先生とつながる（招待コード入力）", setInviteBtn: "接続する",
+        ftSupport: "カスタマーサポート", ftTerms: "利用規約", ftPrivacy: "個人情報保護方針", ftLegal: "特定商取引法に基づく表記",
+        streakPts: "連続学習 <strong>6日</strong> ／ 保有ポイント <strong>240 pt</strong>",
+        btnResume: "前回の続きから学ぶ →",
+        notifBanner: "先生から新しい宿題（Stage 4-1）が届いています",
+        myList: "マイリスト", myListDesc: "テキストやニュースで保存した単語・フレーズをまとめて管理。自分だけの確認テストも作れます。",
+        smartRev: "忘却曲線・今日の復習", smartRevDesc: "記憶が薄れるベストなタイミングで自動出題。1日3分の復習でしっかり定着させます。",
+        progress: "学習の進捗・履歴", prog1: "初級Ⅰ（Pre-Stage〜Stage 5）", prog2: "初級Ⅱ（Stage 6〜Stage 12）",
+        goalLbl: "現在の目標", goalVal: "JLPT N4 合格（達成率 64%）",
+        chartWeek: "今週", chartMonth: "今月",
+        statToday: "今日", statWeek: "今週", statMonth: "今月",
+        histTitle: "直近の学習履歴", weakTitle: "よく間違える弱点トップ3", retryBtn: "復習する",
+        basics: [
+          ["book", "テキスト", "ゼロから段階的に学べる全12ステージ。豊富な例文と音声つきで、一歩ずつ着実に定着します"],
+          ["cards", "フラッシュカード", "テキストと連動した単語帳や動詞の活用を、ネイティブ音声を聞きながらリズムよく暗記できます"],
+          ["pen", "ライティング", "ひらがな・カタカナ・漢字の正しい書き順を、画面でなぞりながら楽しく習得。印刷用シート付き"],
+          ["target", "苦手克服", "「は・が」などの助詞や動詞の活用、オノマトペまで。つまずきやすいポイントを集中強化できます"]
+        ],
+        practice: [
+          ["aiChat", "AIと会話特訓", "カフェや旅行先などの身近な場面をAIとロールプレイ。言いたい表現を「丁寧・ふつう・カジュアル」で聞き比べられます"],
+          ["scene", "シチュエーション別日本語", "旅行・買い物・学校・仕事など14のリアルな場面で、そのまま使える生きたフレーズを身につけよう"],
+          ["brief", "ビジネス敬語", "職場で迷わない敬語の基本から、目上の人への自然な言い換え・ビジネスメールの書き方まで実践的に学べます"],
+          ["diary", "AI日記添削", "今日あったことを自由に日本語で書いてみよう。ネイティブらしい自然な言い回しにやさしく添削します"]
+        ],
+        media: [
+          ["news", "ニュースで学ぶ日本語", "日本の身近な話題をやさしい日本語で毎日更新。音読音声つきでリスニング力も自然と伸びます"],
+          ["board", "今日のお題ボード", "毎日届くテーマに日本語で1行投稿。世界中の学習者の回答をのぞきながら楽しく続けられます"],
+          ["video", "YouTube 動画", "スキマ時間に1分で観られる表現解説やシャドーイング動画で、生きたイントネーションを体感できます"],
+          ["blog", "ブログ・コラム", "教科書には載っていないニュアンスの違いや日本の暮らし・文化を、読みもの感覚で楽しく解説"]
+        ],
+        lessons: [
+          ["hw", "今回の宿題", "先生から届いた課題を確認して、そのままアプリから提出できます"],
+          ["note", "授業の復習・共有ノート", "前回のレッスンで出てきた単語や先生からのまとめを、いつでも見返せます"],
+          ["whiteboard", "板書アルバム", "授業中に先生が書いたホワイトボードを日付ごとに自動保存。復習にすぐ振り返れます"]
+        ],
+        studentsTitle: "生徒管理", studentsBtn: "+ 生徒を招待（コード発行）",
+        jlptByMethod: "勉強方法から選ぶ", jlptByLevel: "レベルから選ぶ", jlptBack: "← JLPTへ戻る",
+        jlptGroups: [
+          { title: "覚える", items: [[0, "cards", "フラッシュカード"], [1, "book", "文法"]] },
+          { title: "練習する", items: [[2, "blank", "穴埋め問題（語彙）"], [3, "hw", "穴埋め問題（文法）"], [4, "blog", "読解"], [5, "ear", "聴解"]] },
+          { title: "実力を試す", items: [[6, "exam", "模擬試験"]] }
+        ],
+        jlptMethods: [
+          ["cards", "フラッシュカード"],
+          ["book", "文法"],
+          ["blank", "穴埋め問題（語彙）"],
+          ["hw", "穴埋め問題（文法）"],
+          ["blog", "読解"],
+          ["ear", "聴解"],
+          ["exam", "模擬試験"]
+        ]
+      },
+      en: {
+        appName: "Japanese App", navFeatures: "Features", navHowto: "How it works", navPricing: "Pricing",
+        navTeachers: "For Teachers", langLabel: "English", btnLogin: "Log in", btnTrial: "Start free trial", btnSearch: "Search",
+        searchPh: "Search words (Japanese, reading, or English)",
+        tabHome: "Home", tabBasics: "Basics", tabPractice: "Practice", tabJlpt: "JLPT", tabMedia: "Media", tabLessons: "Lessons", tabStudents: "Students", tabMypage: "My Page",
+        home3Title: "How do you say this in Japanese?", home3Sub: "Type in your language to get Polite, Standard, and Casual Japanese instantly.",
+        home3Ph: "e.g., I'll be 5 minutes late.", home3Btn: "Show 3 Styles",
+        home3L1: "Polite (Teachers / Business)", home3L2: "Standard (Everyday Polite)", home3L3: "Casual (Friends)",
+        homePickupLbl: "Today's Pickup: What's the Difference?", homeBoardLbl: "Daily Topic Board", homeBoardTopic: "Topic: Where do you want to visit most in Japan?",
+        homeBoardPh: "Write one line in Japanese...", homeBoardPost: "Post", homeBoardMore: "View Topic Board →",
+        homeNewLbl: "Latest Content", homeRecLbl: "Recommended Features",
+        homeTutorTitle: "Practice Speaking with a Teacher", homeTutorSub: "Try out what you learned in 1-on-1 lessons with a professional Japanese tutor.",
+        lpHero: "From basics to JLPT & real conversation.<br/>Everything you need to master Japanese in one place.",
+        lpCtaTrial: "Start 14-day free trial →", lpCtaTeacher: "For Teachers →",
+        backHome: "← Back to Home", backBasics: "← Back to Basics",
+        teacherDesc: "Get our full feature guide and teacher pricing PDF. Enter your details below and we will email you the download link immediately.",
+        teacherFormTitle: "Download Teacher Guide PDF & Inquiry", fName: "Name (Required)", fEmail: "Email Address (Required)",
+        fSource: "How did you hear about us?", fExp: "Japanese Teaching Experience", fPlatform: "Which platforms do you teach on?",
+        fMaterial: "Main textbooks you use", fQuestion: "Questions (Optional)", fSubmit: "Email me the PDF download link →",
+        guideTitle: "How to Use", close: "Close", guideBody: "Pick a category from the top bar or use the search bar anytime. Saved words appear in My List on the top-left of My Page.",
+        setTitle: "Settings", setNotif: "Notifications", setPlan: "Plan & Points", setAccount: "Account",
+        ptBalanceLbl: "Available Points", ptHistTitle: "Point History (Earned & Used)",
+        streakText: "Streak 6 days", ptsText: "Points",
+        setPush: "Push Notifications", setMail: "Email Notifications", setWidget: "Lock Screen Widget",
+        setPlanCur: "Standard Plan (Active)", setPay: "Update Payment Method →", setCancel: "Cancel Subscription ›",
+        setEmail: "Change Email Address", setPass: "Change Password",
+        setInviteLbl: "Connect with Teacher (Invite Code)", setInviteBtn: "Connect",
+        ftSupport: "Customer Support", ftTerms: "Terms of Service", ftPrivacy: "Privacy Policy", ftLegal: "Commercial Disclosures",
+        streakPts: "Streak <strong>6 days</strong> ／ Points <strong>240 pt</strong>",
+        btnResume: "Continue Learning →",
+        notifBanner: "New homework from your teacher (Stage 4-1)",
+        myList: "My List", myListDesc: "All your saved words and phrases in one place—review and quiz yourself anytime.",
+        smartRev: "Smart Review", smartRevDesc: "Quizzes you right before you forget, locking words into memory in 3 minutes a day.",
+        progress: "Learning Progress & History", prog1: "Beginner I (Pre-Stage – Stage 5)", prog2: "Beginner II (Stage 6 – Stage 12)",
+        goalLbl: "Current Goal", goalVal: "Pass JLPT N4 (64% Complete)",
+        chartWeek: "This Week", chartMonth: "This Month",
+        statToday: "Today", statWeek: "Week", statMonth: "Month",
+        histTitle: "Recent Study History", weakTitle: "Top 3 Weak Points", retryBtn: "Review",
+        basics: [
+          ["book", "Textbooks", "Build solid grammar step by step across 12 stages with clear examples and audio."],
+          ["cards", "Flashcards", "Memorize lesson vocabulary and verb conjugations effortlessly with native audio."],
+          ["pen", "Writing", "Master hiragana, katakana, and kanji stroke order with interactive tracing and printable sheets."],
+          ["target", "Weakness Training", "Overcome common stumbling blocks—particles, verb forms, and onomatopoeia—at your own pace."]
+        ],
+        practice: [
+          ["aiChat", "AI Conversation", "Role-play everyday scenes with AI and compare Polite, Standard, and Casual phrasing anytime."],
+          ["scene", "Situational Japanese", "Pick up natural phrases you can use right away across 14 real-life scenes, from travel to work."],
+          ["brief", "Business Keigo", "Learn polite workplace Japanese with confidence—from 350+ core expressions to business emails."],
+          ["diary", "AI Diary Correction", "Write freely about your day and receive gentle, natural phrasing feedback from AI."]
+        ],
+        media: [
+          ["news", "Learn with News", "Read daily stories from Japan in approachable Japanese, complete with shadowing audio."],
+          ["board", "Daily Topic Board", "Share one line in Japanese on today's prompt and get inspired by learners around the world."],
+          ["video", "YouTube Videos", "Watch bite-sized 1-minute tips and shadowing videos to catch natural rhythm and intonation."],
+          ["blog", "Blog", "Explore subtle nuances, real-world usage, and Japanese culture that textbooks rarely cover."]
+        ],
+        lessons: [
+          ["hw", "Homework", "Check assignments from your teacher and submit your work directly in the app."],
+          ["note", "Lesson Notes", "Revisit new words, examples, and personal notes shared from your past lessons."],
+          ["whiteboard", "Whiteboard Album", "Browse every lesson whiteboard saved automatically by date whenever you want to review."]
+        ],
+        studentsTitle: "Student Management", studentsBtn: "+ Invite Student (Code)",
+        jlptByMethod: "By Study Method", jlptByLevel: "By Level", jlptBack: "← Back to JLPT",
+        jlptGroups: [
+          { title: "Learn", items: [[0, "cards", "Flashcards"], [1, "book", "Grammar"]] },
+          { title: "Practice", items: [[2, "blank", "Fill-in-the-Blank (Vocab)"], [3, "hw", "Fill-in-the-Blank (Grammar)"], [4, "blog", "Reading"], [5, "ear", "Listening"]] },
+          { title: "Mock Exam", items: [[6, "exam", "Mock Exam"]] }
+        ],
+        jlptMethods: [
+          ["cards", "Flashcards"],
+          ["book", "Grammar"],
+          ["blank", "Fill-in-the-Blank (Vocab)"],
+          ["hw", "Fill-in-the-Blank (Grammar)"],
+          ["blog", "Reading"],
+          ["ear", "Listening"],
+          ["exam", "Mock Exam"]
+        ]
+      }
+    };
+
+    let lang = 'ja';
+    let currentHub = 'home';
+    let currentMode = 'member';
+    let unreadNotif = true;
+    let chartSpan = 'week';
+    let homePosts = [
+      { user: "Alex", text: "京都のお寺に行って、抹茶を飲みたいです！" },
+      { user: "Minji", text: "北海道で美味しいラーメンを食べてみたいです。" }
+    ];
+    let pickupIdx = 0;
+    const PICKUPS = [
+      {
+        title: "「了解しました」vs「承知しました」",
+        sub: "どちらも OK の意味ですが、目上の人・ビジネスでは「承知しました」を使います。「了解」は同僚・後輩向け。",
+        ex1: "× 部長、了解しました。", ex2: "○ 部長、承知いたしました。"
+      },
+      {
+        title: "「すみません」vs「ごめんなさい」",
+        sub: "「すみません」は謝罪・感謝・呼びかけの万能表現。「ごめんなさい」は親しい相手への謝罪専用です。",
+        ex1: "お店の人を呼ぶとき：すみません！", ex2: "友だちに遅刻を謝るとき：遅れてごめんなさい！"
+      },
+      {
+        title: "「大丈夫です」の3つの意味",
+        sub: "「問題ない」「いらない（断り）」「心配しないで」を場面とイントネーションで使い分けます。",
+        ex1: "コンビニで「袋いりますか？」→ 大丈夫です（いりません）", ex2: "「熱は下がった？」→ もう大丈夫です（元気です）"
+      }
+    ];
+    function nextPickup() { pickupIdx = (pickupIdx + 1) % PICKUPS.length; openHub('home'); }
+    function addBoardPost() {
+      const inp = document.getElementById('home-board-input');
+      const warn = document.getElementById('board-ng-warn');
+      const ok = document.getElementById('board-ok-msg');
+      if (!inp || !inp.value.trim()) return;
+      const val = inp.value.trim();
+      // Demo NG word & external contact filter
+      const ngPat = /(ばか|しね|死ね|LINE|http|www\.|090|080|fuck|shit)/i;
+      if (ngPat.test(val)) {
+        if (warn) warn.classList.remove('hidden');
+        if (ok) ok.classList.add('hidden');
+        return;
+      }
+      if (warn) warn.classList.add('hidden');
+      homePosts.unshift({ user: lang === 'ja' ? 'あなた' : 'You', text: val });
+      inp.value = '';
+      if (ok) {
+        ok.textContent = lang === 'ja'
+          ? `投稿しました：「${val}」（※禁止ワード・連絡先自動フィルタ通過済み）`
+          : `Posted: "${val}" (Auto-moderation passed)`;
+        ok.classList.remove('hidden');
+      }
+    }
+
+    // Center-mode Infinite Peek Carousel (Home)
+    const HOME_SLIDES = {
+      ja: [
+        { tag: "NEW ニュース", sub: "毎日やさしい日本語・1分音声つき", title: "コンビニの新しいセルフレジ、使い方が話題に", foot: "N5〜N4レベル ｜ 12/01 更新", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
+        { tag: "NEW ブログ", sub: "何が違う？ニュアンス徹底比較", title: "「了解しました」vs「承知しました」", foot: "目上の人に失礼にならない言い換えを解説", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
+        { tag: "NEW YouTube", sub: "1分ショート動画でリアルな発音を確認", title: "「大丈夫です」のリアルな使い分け 4選", foot: "コンビニの断り方から相手への気遣いまで", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
+        { tag: "人気のお題ボード", sub: "いま42人が日本語で1行投稿中", title: "お題：日本で一番行ってみたい場所は？", foot: "みんなの回答を読んで「いいね」してみよう", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
+        { tag: "おすすめ機能", sub: "スマホを開くたびに自動で1語インプット", title: "待受ウィジェットで単語を毎日1回チェック", foot: "設定は30秒 ｜ iPhone・Android対応", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
+      ],
+      en: [
+        { tag: "NEW News", sub: "Daily easy Japanese with 1-min audio", title: "New convenience store self-checkouts spark buzz", foot: "JLPT N5–N4 ｜ Updated 12/01", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
+        { tag: "NEW Blog", sub: "What's the difference? Nuance guide", title: "「了解しました」vs「承知しました」", foot: "Polite alternatives that never sound rude to superiors", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
+        { tag: "NEW YouTube", sub: "1-minute video for real pronunciation", title: "4 real-life ways to use 「大丈夫です」", foot: "From politely declining bags to checking on friends", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
+        { tag: "Popular Topic Board", sub: "42 learners posting 1 line in Japanese", title: "Topic: Where in Japan do you want to visit?", foot: "Read everyone's answers and join in", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
+        { tag: "Featured Tool", sub: "Review 1 word every time you unlock your phone", title: "Set up your Lock Screen Vocabulary Widget", foot: "30-second setup ｜ iPhone & Android", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
+      ]
+    };
+
+    const CC_CLONES = 2;
+    let ccTrackIdx = CC_CLONES;
+    let ccBusy = false;
+    let ccHover = false;
+    let ccAutoTimer = null;
+
+    function stopHomeCarousel() {
+      if (ccAutoTimer) { clearInterval(ccAutoTimer); ccAutoTimer = null; }
+    }
+
+    function ccMetrics() {
+      const vp = document.getElementById('cc-viewport');
+      const vw = vp ? vp.clientWidth : 1024;
+      const isSp = vw < 600;
+      const slideW = Math.round(vw * (isSp ? 0.78 : 0.64));
+      const gap = isSp ? 12 : 28;
+      return { vw, slideW, gap, isSp };
+    }
+
+    function initHomeCarousel() {
+      stopHomeCarousel();
+      const track = document.getElementById('cc-track');
+      const dotsEl = document.getElementById('cc-dots');
+      const vpEl = document.getElementById('cc-viewport');
+      if (!track || !dotsEl || !vpEl) return;
+
+      const list = HOME_SLIDES[lang];
+      const n = list.length;
+      const { isSp } = ccMetrics();
+      ccTrackIdx = CC_CLONES;
+      ccBusy = false;
+
+      const items = [];
+      for (let i = n - CC_CLONES; i < n; i++) items.push({ s: list[i], real: i });
+      for (let i = 0; i < n; i++) items.push({ s: list[i], real: i });
+      for (let i = 0; i < CC_CLONES; i++) items.push({ s: list[i], real: i });
+
+      track.innerHTML = items.map((it, domIdx) => `
+        <div class="cc-slide" data-dom="${domIdx}" onclick="clickHomeSlide(${domIdx})">
+          <div class="cc-card ${it.s.theme} flex flex-col justify-between ${isSp ? 'min-h-[168px]' : 'min-h-[220px]'}">
+            <div class="p-5 sm:p-7 flex-1 flex flex-col items-center justify-center text-center relative">
+              <div class="absolute right-4 top-4 opacity-20 scale-150 pointer-events-none">${ICONS[it.s.icon]}</div>
+              <span class="px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide ${it.s.badge}">${it.s.tag}</span>
+              <p class="text-[11px] sm:text-xs opacity-80 mt-2.5 font-medium">${it.s.sub}</p>
+              <h2 class="${isSp ? 'text-base' : 'text-2xl'} font-extrabold leading-snug mt-1.5 max-w-lg">${it.s.title}</h2>
+            </div>
+            <div class="${it.s.footBg} px-4 py-2 text-center text-[11px] font-semibold tracking-wide">${it.s.foot}</div>
+          </div>
+        </div>
+      `).join('');
+
+      dotsEl.innerHTML = list.map((_, i) => `
+        <button onclick="goHomeReal(${i})" aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full transition-all cc-dot"></button>
+      `).join('');
+
+      track.ontransitionend = () => {
+        ccBusy = false;
+        if (ccTrackIdx >= n + CC_CLONES) {
+          ccTrackIdx -= n;
+          positionHomeCarousel(false);
+        } else if (ccTrackIdx < CC_CLONES) {
+          ccTrackIdx += n;
+          positionHomeCarousel(false);
+        }
+      };
+
+      let touchStartX = 0;
+      vpEl.ontouchstart = e => { touchStartX = e.touches[0].clientX; };
+      vpEl.ontouchend = e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) moveHomeSlide(dx < 0 ? 1 : -1);
+      };
+
+      positionHomeCarousel(false);
+      ccAutoTimer = setInterval(() => {
+        if (!ccHover && !ccBusy && currentHub === 'home' && currentMode !== 'guest') moveHomeSlide(1);
+      }, 3500);
+    }
+
+    function positionHomeCarousel(animate) {
+      const track = document.getElementById('cc-track');
+      if (!track) return;
+      const list = HOME_SLIDES[lang];
+      const n = list.length;
+      const { vw, slideW, gap, isSp } = ccMetrics();
+
+      track.style.gap = gap + 'px';
+      Array.from(track.children).forEach((el, idx) => {
+        el.style.width = slideW + 'px';
+        el.classList.toggle('is-active', idx === ccTrackIdx);
+        el.classList.toggle('is-side', idx !== ccTrackIdx);
+      });
+
+      const leftEdge = (vw - slideW) / 2;
+      const arrowPos = Math.max(8, leftEdge - (isSp ? 24 : 54));
+      const prevBtn = document.getElementById('cc-prev');
+      const nextBtn = document.getElementById('cc-next');
+      if (prevBtn && nextBtn) {
+        prevBtn.style.left = arrowPos + 'px';
+        nextBtn.style.right = arrowPos + 'px';
+        prevBtn.style.width = nextBtn.style.width = isSp ? '32px' : '40px';
+        prevBtn.style.height = nextBtn.style.height = isSp ? '32px' : '40px';
+      }
+
+      const offset = (vw - slideW) / 2 - ccTrackIdx * (slideW + gap);
+      track.classList.toggle('is-animating', animate);
+      track.style.transform = `translate3d(${offset}px, 0, 0)`;
+
+      const realIdx = ((ccTrackIdx - CC_CLONES) % n + n) % n;
+      document.querySelectorAll('.cc-dot').forEach((d, i) => {
+        d.className = `w-2.5 h-2.5 rounded-full transition-all cc-dot ${i === realIdx ? 'bg-[#18181B] scale-110' : 'bg-[#D4D4D8] hover:bg-[#A1A1AA]'}`;
+      });
+    }
+
+    function moveHomeSlide(dir) {
+      if (ccBusy) return;
+      ccBusy = true;
+      ccTrackIdx += dir;
+      positionHomeCarousel(true);
+    }
+
+    function goHomeReal(realIdx) {
+      if (ccBusy) return;
+      ccTrackIdx = CC_CLONES + realIdx;
+      positionHomeCarousel(true);
+    }
+
+    function clickHomeSlide(domIdx) {
+      if (domIdx < ccTrackIdx) { moveHomeSlide(-1); return; }
+      if (domIdx > ccTrackIdx) { moveHomeSlide(1); return; }
+      const list = HOME_SLIDES[lang];
+      const realIdx = ((ccTrackIdx - CC_CLONES) % list.length + list.length) % list.length;
+      list[realIdx].action();
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentHub === 'home' && currentMode !== 'guest') positionHomeCarousel(false);
+    });
+    let home3Open = false;
+    function runHome3Pattern() {
+      const v = (document.getElementById('home-3-input')?.value || '').trim();
+      const box = document.getElementById('home-3-result');
+      if (!box) return;
+      home3Open = true;
+      box.classList.remove('hidden');
+      if (v && !v.includes('5 minutes')) {
+        document.getElementById('h3-1').textContent = `「${v}」の丁寧な表現（AIが自動生成）`;
+        document.getElementById('h3-2').textContent = `「${v}」の日常の丁寧語（AIが自動生成）`;
+        document.getElementById('h3-3').textContent = `「${v}」のカジュアルな表現（AIが自動生成）`;
+      }
+    }
+    function closeHome3() {
+      home3Open = false;
+      const box = document.getElementById('home-3-result');
+      if (box) box.classList.add('hidden');
+    }
+    function setChartSpan(sp) { chartSpan = sp; openHub('mypage'); }
+
+    function t(k) { return I18N[lang][k]; }
+
+    function applyI18n() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key] !== undefined) el.innerHTML = I18N[lang][key];
+      });
+      document.getElementById('search-g').placeholder = t('searchPh');
+      document.getElementById('search-u').placeholder = t('searchPh');
+      if (currentMode !== 'guest' && !document.getElementById('view-app-hub').classList.contains('hidden')) openHub(currentHub);
+    }
+
+    function toggleLang() { lang = lang === 'ja' ? 'en' : 'ja'; applyI18n(); }
+    function togglePlatformField() { document.getElementById('platform-field').classList.toggle('hidden', document.getElementById('sel-exp').value !== 'exp'); }
+    function submitTeacherForm(e) { e.preventDefault(); document.getElementById('teacher-form-done').classList.remove('hidden'); }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function switchSetTab(tab) {
+      ['notif','plan','account'].forEach(k => {
+        document.getElementById('sp-' + k).classList.toggle('hidden', k !== tab);
+        document.getElementById('st-' + k).className = k === tab ? "pb-2.5 px-2 border-b-2 border-[#18181B] text-[#18181B]" : "pb-2.5 px-2 border-b-2 border-transparent text-[#71717A]";
+      });
+    }
+    function openGuestLP(anchor) {
+      document.getElementById('view-teachers').classList.add('hidden');
+      document.getElementById('view-guest-lp').classList.remove('hidden');
+      if (anchor) {
+        setTimeout(() => { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    function openTeachersPage() { document.getElementById('view-guest-lp').classList.add('hidden'); document.getElementById('view-teachers').classList.remove('hidden'); }
+    function openLesson() { document.getElementById('view-app-hub').classList.add('hidden'); document.getElementById('view-lesson').classList.remove('hidden'); }
+    function clearNotif() {
+      unreadNotif = false;
+      document.getElementById('badge-mypage-dot').classList.add('hidden');
+      document.getElementById('badge-lesson-dot').classList.add('hidden');
+      openHub('lessons');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const isGuest = mode === 'guest';
+      const hasLessons = mode === 'student' || mode === 'teacher';
+      const isTeacher = mode === 'teacher';
+
+      document.getElementById('hdr-guest').classList.toggle('hidden', !isGuest);
+      document.getElementById('hdr-user').classList.toggle('hidden', isGuest);
+      document.getElementById('ribbon-wrap').classList.toggle('hidden', isGuest);
+      document.getElementById('view-guest-lp').classList.toggle('hidden', !isGuest);
+      document.getElementById('view-teachers').classList.add('hidden');
+      document.getElementById('view-app-hub').classList.toggle('hidden', isGuest);
+      document.getElementById('view-lesson').classList.add('hidden');
+
+      const rl = document.getElementById('rib-lessons');
+      rl.classList.toggle('hidden', !hasLessons); rl.classList.toggle('flex', hasLessons);
+      const rs = document.getElementById('rib-students_admin');
+      rs.classList.toggle('hidden', !isTeacher); rs.classList.toggle('flex', isTeacher);
+
+      ['guest','member','student','teacher'].forEach(k => {
+        document.getElementById('m-' + k).className = k === mode
+          ? "px-2.5 py-1 rounded text-[11px] font-bold bg-white text-[#18181B]"
+          : "px-2.5 py-1 rounded text-[11px] font-bold text-[#A1A1AA] hover:text-white";
+      });
+
+      if (!isGuest) openHub('home');
+      else stopHomeCarousel();
+    }
+
+    function iconBox(name) {
+      return `<span class="w-10 h-10 rounded-xl bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS[name]}</span>`;
+    }
+
+    function openHub(hub) {
+      stopHomeCarousel();
+      currentHub = hub;
+      document.getElementById('view-lesson').classList.add('hidden');
+      document.getElementById('view-app-hub').classList.remove('hidden');
+      document.querySelectorAll('.ribbon-item').forEach(b => b.classList.remove('is-active'));
+      const el = document.getElementById('rib-' + hub);
+      if (el) el.classList.add('is-active');
+      const st = document.getElementById('hub-stage');
+
+      if (hub === 'home') {
+        const isJa = lang === 'ja';
+        st.innerHTML = `
+          <div class="space-y-5">
+
+            <!-- BLOCK 1 (SLIM 1-ROW BAR): これ、日本語で何と言う？ 3パターン変換 -->
+            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-4 py-3.5 space-y-3">
+              <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.aiChat}</span>
+                  <span class="text-sm font-bold whitespace-nowrap">${t('home3Title')}</span>
+                </div>
+                <div class="flex flex-1 gap-2">
+                  <input id="home-3-input" type="text" placeholder="${t('home3Ph')}" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-[#D4D4D8] focus:border-[#18181B] text-xs sm:text-sm outline-none" />
+                  <button onclick="runHome3Pattern()" class="px-4 py-2 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-bold shrink-0">${t('home3Btn')}</button>
+                </div>
+              </div>
+              <div id="home-3-result" class="${home3Open ? '' : 'hidden'} pt-2 border-t border-[#E4E4E7] space-y-2">
+                <div class="flex justify-end"><button onclick="closeHome3()" class="text-[11px] font-bold text-[#71717A] hover:text-[#18181B]">${isJa ? '閉じる' : 'Close'}</button></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                  <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] space-y-1">
+                    <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#18181B] text-white">${t('home3L1')}</span>
+                    <p id="h3-1" class="text-sm font-bold pt-0.5">5分ほど遅れてしまいます。申し訳ございません。</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] space-y-1">
+                    <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#52525B] text-white">${t('home3L2')}</span>
+                    <p id="h3-2" class="text-sm font-bold pt-0.5">すみません、5分くらい遅れます。</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] space-y-1">
+                    <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-[#E4E4E7] text-[#18181B]">${t('home3L3')}</span>
+                    <p id="h3-3" class="text-sm font-bold pt-0.5">ごめん、5分くらい遅れる！</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- BLOCK 2: CENTER-MODE INFINITE PEEK CAROUSEL (Auto-slides every 3.5s, pauses on hover) -->
+            <section class="bg-white rounded-2xl border border-[#D4D4D8] py-6 overflow-hidden" onmouseenter="ccHover=true" onmouseleave="ccHover=false">
+              <div id="cc-viewport" class="cc-viewport">
+                <div id="cc-track" class="cc-track"></div>
+                <button id="cc-prev" onclick="moveHomeSlide(-1)" aria-label="${isJa ? '前へ' : 'Previous'}" class="cc-arrow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button id="cc-next" onclick="moveHomeSlide(1)" aria-label="${isJa ? '次へ' : 'Next'}" class="cc-arrow">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+              <div id="cc-dots" class="flex items-center justify-center gap-2.5 mt-4"></div>
+            </section>
+
+            <!-- BLOCK 3 (PATTERN 2 BOTTOM): 今日のお題（1行投稿）＋ 今日の忘却曲線復習 -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm">${isJa ? '今日のお題：行ってみたい場所は？' : "Today's Topic: Where do you want to visit?"}</span>
+                  <button onclick="openHub('media')" class="font-bold text-[#71717A] hover:text-[#18181B] shrink-0">${isJa ? '一覧 →' : 'View all →'}</button>
+                </div>
+                <div class="flex gap-2">
+                  <input id="home-board-input" type="text" placeholder="${t('homeBoardPh')}" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-[#D4D4D8] focus:border-[#18181B] outline-none" />
+                  <button onclick="addBoardPost()" class="px-3.5 py-1.5 rounded-lg bg-[#18181B] text-white font-bold shrink-0">${t('homeBoardPost')}</button>
+                </div>
+                <p id="board-ng-warn" class="hidden text-[11px] font-bold text-[#B91C1C]">${isJa ? '不適切な表現または外部連絡先・URLが含まれているため投稿できません。' : 'Cannot post: contains restricted words, contact info, or URLs.'}</p>
+                <p id="board-ok-msg" class="hidden text-[11px] font-semibold text-[#3F3F46]"></p>
+              </div>
+
+              <button onclick="openHub('mypage')" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-5 flex items-center justify-between gap-3 transition">
+                <div>
+                  <p class="font-bold text-sm">${isJa ? '今日の忘却曲線復習（残り10語）' : "Today's Smart Review (10 words left)"}</p>
+                  <p class="text-[#52525B] mt-1">${isJa ? '忘れかけた単語を3分で復習しよう' : 'Review words right before you forget in 3 minutes'}</p>
+                </div>
+                <span class="font-bold shrink-0">${isJa ? '始める →' : 'Start →'}</span>
+              </button>
+            </section>
+
+            <!-- BLOCK 4 (ONLY FOR GENERAL SELF-STUDY USERS — Auto-hidden for linked students!) -->
+            ${currentMode === 'member' ? `
+              <section class="bg-white rounded-2xl border border-[#D4D4D8] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-bold">${t('homeTutorTitle')}</p>
+                  <p class="text-[11px] text-[#52525B] mt-0.5">${t('homeTutorSub')}</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0 text-xs font-bold">
+                  <button onclick="alert('AmazingTalker')" class="px-4 py-2 rounded-full bg-[#18181B] text-white hover:bg-[#27272A]">AmazingTalker →</button>
+                  <button onclick="alert('Preply')" class="px-4 py-2 rounded-full border border-[#D4D4D8] hover:border-[#18181B]">Preply →</button>
+                </div>
+              </section>
+            ` : ''}
+
+          </div>
+        `;
+        initHomeCarousel();
+      } else if (hub === 'mypage') {
+        st.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 1. TOP-LEFT: マイリスト -->
+            <button onclick="alert('${t('myList')}')" class="text-left bg-white rounded-2xl border-2 border-[#18181B] p-6 flex items-start gap-4">
+              ${iconBox('bookmark')}
+              <div class="flex-1 space-y-1.5">
+                <div class="flex justify-between items-center"><span class="text-base font-bold">${t('myList')}</span><span class="text-xs font-bold text-[#52525B]">24</span></div>
+                <p class="text-xs text-[#52525B]">${t('myListDesc')}</p>
+              </div>
+            </button>
+
+            <!-- 2. TOP-RIGHT: 忘却曲線・今日の復習 -->
+            <button onclick="alert('${t('smartRev')}')" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 flex items-start gap-4">
+              ${iconBox('refresh')}
+              <div class="flex-1 space-y-1.5">
+                <div class="flex justify-between items-center"><span class="text-base font-bold">${t('smartRev')}</span><span class="text-xs font-bold text-[#52525B]">10</span></div>
+                <p class="text-xs text-[#52525B]">${t('smartRevDesc')}</p>
+              </div>
+            </button>
+
+            <!-- 3. Progress, Streak & Clickable 240 pt -> Plan & Points History -->
+            <div class="sm:col-span-2 bg-white rounded-2xl border border-[#D4D4D8] p-6 space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] pb-4">
+                <div class="flex items-start sm:items-center gap-3">
+                  ${iconBox('chart')}
+                  <div>
+                    <p class="text-base font-bold">${t('progress')}</p>
+                    <p class="text-xs text-[#52525B] mt-1 flex flex-wrap items-center gap-2">
+                      <span><strong class="text-[#18181B]">${t('streakText')}</strong></span>
+                      <span class="text-[#D4D4D8]">／</span>
+                      <span>${t('ptsText')} <button onclick="openModal('modal-settings'); switchSetTab('plan')" class="font-bold text-[#18181B] underline hover:opacity-70 transition">240 pt</button></span>
+                      <span class="text-[#D4D4D8]">／</span>
+                      <span>${t('goalLbl')}：<strong class="text-[#18181B]">${t('goalVal')}</strong></span>
+                    </p>
+                  </div>
+                </div>
+                <div class="inline-flex bg-[#F4F4F5] p-0.5 rounded-lg border border-[#E4E4E7] text-[11px] font-bold">
+                  <button onclick="setChartSpan('week')" class="px-3 py-1 rounded-md ${chartSpan==='week'?'bg-white text-[#18181B] shadow-sm':'text-[#71717A]'}">${t('chartWeek')}</button>
+                  <button onclick="setChartSpan('month')" class="px-3 py-1 rounded-md ${chartSpan==='month'?'bg-white text-[#18181B] shadow-sm':'text-[#71717A]'}">${t('chartMonth')}</button>
+                </div>
+              </div>
+
+              <!-- 3 Compact Summary Numbers + Bar Graph -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+                <div class="lg:col-span-4 grid grid-cols-3 gap-2 text-center">
+                  <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7]"><p class="text-[11px] text-[#71717A] font-semibold">${t('statToday')}</p><p class="text-lg font-bold mt-0.5">18</p></div>
+                  <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7]"><p class="text-[11px] text-[#71717A] font-semibold">${t('statWeek')}</p><p class="text-lg font-bold mt-0.5">112</p></div>
+                  <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7]"><p class="text-[11px] text-[#71717A] font-semibold">${t('statMonth')}</p><p class="text-lg font-bold mt-0.5">430</p></div>
+                </div>
+                <div class="lg:col-span-8 bg-[#FAFAFA] rounded-xl border border-[#E4E4E7] p-4">
+                  <div class="flex items-end justify-between gap-2 h-24">
+                    ${(chartSpan === 'week'
+                      ? [['月',35],['火',60],['水',45],['木',85],['金',50],['土',95],['日',65]]
+                      : [['1週',55],['2週',75],['3週',68],['4週',92]]
+                    ).map(([lbl, pct]) => `
+                      <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                        <div class="w-full max-w-[32px] rounded-t-md bg-[#27272A] transition-all" style="height:${pct}%"></div>
+                        <span class="text-[10px] font-semibold text-[#71717A]">${lbl}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clickable Stage Progress Bars (Click directly to jump into that stage!) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <button onclick="openLesson()" class="text-left p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] transition space-y-1.5">
+                  <div class="flex justify-between items-center"><span class="font-bold">${t('prog1')}</span><span class="font-bold">72% ›</span></div>
+                  <div class="h-2 rounded-full bg-[#E4E4E7]"><div class="h-full bg-[#27272A] rounded-full" style="width:72%"></div></div>
+                </button>
+                <button onclick="openLesson()" class="text-left p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] transition space-y-1.5">
+                  <div class="flex justify-between items-center"><span class="font-bold">${t('prog2')}</span><span class="font-bold">10% ›</span></div>
+                  <div class="h-2 rounded-full bg-[#E4E4E7]"><div class="h-full bg-[#27272A] rounded-full" style="width:10%"></div></div>
+                </button>
+              </div>
+
+              <!-- Recent Study History (Clickable rows!) + Top 3 Weak Points -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-[#E4E4E7] text-xs">
+                <div class="space-y-2">
+                  <p class="font-bold text-[#18181B]">${t('histTitle')}</p>
+                  <div class="divide-y divide-[#F4F4F5] border border-[#E4E4E7] rounded-xl bg-[#FAFAFA] px-3.5">
+                    <button onclick="openLesson()" class="w-full py-2.5 flex justify-between hover:underline"><span>12/1 テキスト Stage 4-1</span><span class="font-bold">完了 ›</span></button>
+                    <button onclick="openHub('basics')" class="w-full py-2.5 flex justify-between hover:underline"><span>11/30 フラッシュカード 基本動詞(4)</span><span class="font-bold">89% ›</span></button>
+                    <button onclick="openHub('jlpt')" class="w-full py-2.5 flex justify-between hover:underline"><span>11/29 JLPT N4 読解</span><span class="font-bold">80% ›</span></button>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <p class="font-bold text-[#18181B]">${t('weakTitle')}</p>
+                  <div class="divide-y divide-[#F4F4F5] border border-[#E4E4E7] rounded-xl bg-[#FAFAFA] px-3.5">
+                    <div class="py-2 flex items-center justify-between"><span>て形の例外（帰る・入る）</span><button onclick="alert('復習スタート')" class="px-2.5 py-1 rounded bg-[#18181B] text-white text-[11px] font-bold">${t('retryBtn')}</button></div>
+                    <div class="py-2 flex items-center justify-between"><span>助詞「は」と「が」の使い分け</span><button onclick="alert('復習スタート')" class="px-2.5 py-1 rounded bg-[#18181B] text-white text-[11px] font-bold">${t('retryBtn')}</button></div>
+                    <div class="py-2 flex items-center justify-between"><span>自動詞・他動詞ペア</span><button onclick="alert('復習スタート')" class="px-2.5 py-1 rounded bg-[#18181B] text-white text-[11px] font-bold">${t('retryBtn')}</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (hub === 'basics') {
+        st.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${t('basics').map(([ic, title, desc], i) => `
+          <button onclick="${i===0?'openLesson()':`alert('${title}')`}" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 flex items-center justify-between gap-4">
+            <div class="flex items-start gap-4">${iconBox(ic)}<div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1">${desc}</p></div></div>
+            <span class="font-bold shrink-0">→</span>
+          </button>`).join('')}</div>`;
+      } else if (hub === 'practice') {
+        st.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${t('practice').map(([ic, title, desc], i) => `
+          <button onclick="alert('${title}')" class="text-left bg-white rounded-2xl ${i===0?'border-2 border-[#18181B]':'border border-[#D4D4D8] hover:border-[#18181B]'} p-6 flex items-center justify-between gap-4">
+            <div class="flex items-start gap-4">${iconBox(ic)}<div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1">${desc}</p></div></div>
+            <span class="font-bold shrink-0">→</span>
+          </button>`).join('')}</div>`;
+      } else if (hub === 'jlpt') {
+        jlptSelectedMethod = null;
+        jlptSelectedLevel = null;
+        renderJlptHub();
+      } else if (hub === 'media') {
+        st.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${t('media').map(([ic, title, desc]) => `
+          <button onclick="alert('${title}')" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 flex items-center justify-between gap-4">
+            <div class="flex items-start gap-4">${iconBox(ic)}<div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1">${desc}</p></div></div>
+            <span class="font-bold shrink-0">→</span>
+          </button>`).join('')}</div>`;
+      } else if (hub === 'lessons') {
+        st.innerHTML = `
+          <div class="space-y-4">
+            ${unreadNotif ? `
+              <button onclick="clearNotif()" class="w-full text-left bg-white rounded-xl border border-[#D4D4D8] hover:border-[#18181B] px-4 py-3 flex items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-[#EF4444] shrink-0"></span>
+                  ${ICONS.bell}
+                  <span class="font-bold text-[#18181B]">${t('notifBanner')}</span>
+                </div>
+                <span class="font-bold text-[#52525B] shrink-0">確認済みにする →</span>
+              </button>
+            ` : ''}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${t('lessons').map(([ic, title, desc]) => `
+              <button onclick="alert('${title}')" class="text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 space-y-3">
+                ${iconBox(ic)}
+                <div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1">${desc}</p></div>
+              </button>`).join('')}</div>
+          </div>
+        `;
+      } else if (hub === 'students_admin') {
+        renderStudentsAdmin();
+      }
+    }
+
+    // JLPT 2-Mode Switcher (Default: By Study Method -> N1..N5 / By Level: N1..N5 -> 7 Methods)
+    let jlptViewMode = 'method'; // default: 'method' | 'level'
+    let jlptSelectedMethod = null;
+    let jlptSelectedLevel = null;
+
+    function setJlptMode(m) {
+      jlptViewMode = m;
+      jlptSelectedMethod = null;
+      jlptSelectedLevel = null;
+      renderJlptHub();
+    }
+    function pickJlptMethod(idx) { jlptSelectedMethod = idx; renderJlptHub(); }
+    function pickJlptLevel(lv) { jlptSelectedLevel = lv; renderJlptHub(); }
+
+    function renderJlptHub() {
+      const st = document.getElementById('hub-stage');
+      const methods = t('jlptMethods');
+      const levels = ['N1', 'N2', 'N3', 'N4', 'N5'];
+
+      const switcher = `
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <div class="inline-flex bg-white p-1 rounded-xl border border-[#D4D4D8] text-xs font-bold">
+            <button onclick="setJlptMode('method')" class="px-4 py-2 rounded-lg transition ${jlptViewMode === 'method' ? 'bg-[#18181B] text-white' : 'text-[#52525B] hover:text-[#18181B]'}">${t('jlptByMethod')}</button>
+            <button onclick="setJlptMode('level')" class="px-4 py-2 rounded-lg transition ${jlptViewMode === 'level' ? 'bg-[#18181B] text-white' : 'text-[#52525B] hover:text-[#18181B]'}">${t('jlptByLevel')}</button>
+          </div>
+          ${(jlptSelectedMethod !== null || jlptSelectedLevel !== null) ? `<button onclick="setJlptMode('${jlptViewMode}')" class="text-xs font-bold text-[#52525B] hover:text-[#18181B]">${t('jlptBack')}</button>` : ''}
+        </div>
+      `;
+
+      function renderGroupedMethods(onClickFn) {
+        return `<div class="space-y-6">${t('jlptGroups').map((grp, gIdx) => `
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-[#71717A] tracking-wide pl-1">${grp.title}</p>
+            <div class="grid grid-cols-1 ${gIdx === 2 ? '' : 'sm:grid-cols-2'} gap-3">
+              ${grp.items.map(([idx, ic, label]) => `
+                <button onclick="${onClickFn(idx, label)}" class="text-left bg-white rounded-2xl ${gIdx === 2 ? 'border-2 border-[#27272A]' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-5 flex items-center justify-between gap-3 transition">
+                  <div class="flex items-center gap-3.5">${iconBox(ic)}<span class="text-sm sm:text-base font-bold">${label}</span></div>
+                  <span class="font-bold text-[#71717A]">›</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      // Mode 1 (Default): By Study Method -> then N1 to N5
+      if (jlptViewMode === 'method') {
+        if (jlptSelectedMethod === null) {
+          st.innerHTML = switcher + renderGroupedMethods((idx) => `pickJlptMethod(${idx})`);
+        } else {
+          const [ic, label] = methods[jlptSelectedMethod];
+          st.innerHTML = switcher + `
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">${iconBox(ic)}<h2 class="text-base font-bold">${label}</h2></div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                ${levels.map(lv => `
+                  <button onclick="alert('JLPT ${lv} — ${label}')" class="hub-tile bg-white border-2 border-[#27272A] rounded-xl p-6 text-left flex justify-between items-center">
+                    <span class="text-xl font-bold">${lv}</span><span>›</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        // Mode 2: By Level (N1 -> N5) -> then Grouped 7 Methods
+        if (jlptSelectedLevel === null) {
+          st.innerHTML = switcher + `
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              ${levels.map(lv => `
+                <button onclick="pickJlptLevel('${lv}')" class="hub-tile bg-white border-2 border-[#27272A] rounded-xl p-6 text-left flex justify-between items-center">
+                  <span class="text-xl font-bold">${lv}</span><span>›</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          st.innerHTML = switcher + `
+            <div class="space-y-4">
+              <h2 class="text-base font-bold">JLPT ${jlptSelectedLevel}</h2>
+              ${renderGroupedMethods((idx, label) => `alert('JLPT ${jlptSelectedLevel} — ${label}')`)}
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Teacher Student Management: Left = Saved Dates Calendar, Right = Clean Name-Only List
+    const STUDENT_LIST = [
+      { id: 's1', name: 'Alex', days: [4, 11, 18, 25, 29] },
+      { id: 's2', name: 'Minji', days: [2, 9, 16, 23, 28] },
+      { id: 's3', name: 'Mei', days: [5, 12, 19, 27] },
+      { id: 's4', name: 'Lucas', days: [7, 14, 21, 29] },
+      { id: 's5', name: 'Emma', days: [3, 10, 17, 24] },
+      { id: 's6', name: 'Jiwon', days: [6, 13, 20, 27] }
+    ];
+    let selectedStudentId = null;
+    let selectedDay = 29;
+
+    function pickStudent(id) {
+      selectedStudentId = selectedStudentId === id ? null : id;
+      if (selectedStudentId) {
+        const s = STUDENT_LIST.find(x => x.id === selectedStudentId);
+        if (s && s.days.length) selectedDay = s.days[s.days.length - 1];
+      }
+      renderStudentsAdmin();
+    }
+    function pickCalDay(d) {
+      selectedDay = d;
+      renderStudentsAdmin();
+    }
+
+    function renderStudentsAdmin() {
+      const st = document.getElementById('hub-stage');
+      const activeStudent = STUDENT_LIST.find(x => x.id === selectedStudentId);
+      const markedDays = new Set(activeStudent ? activeStudent.days : STUDENT_LIST.flatMap(s => s.days));
+      const dayStudents = STUDENT_LIST.filter(s => s.days.includes(selectedDay));
+      const daysOfWeek = lang === 'ja' ? ['日','月','火','水','木','金','土'] : ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+      let cells = '';
+      // Dec 2026 starts on Tuesday (2 blank cells)
+      for (let i = 0; i < 2; i++) cells += `<div class="h-10"></div>`;
+      for (let d = 1; d <= 31; d++) {
+        const hasData = markedDays.has(d);
+        const isSel = selectedDay === d;
+        cells += `
+          <button onclick="pickCalDay(${d})" class="h-10 rounded-lg text-xs font-semibold flex flex-col items-center justify-center relative transition ${isSel ? 'bg-[#18181B] text-white' : hasData ? 'bg-[#F4F4F5] hover:bg-[#E4E4E7] text-[#18181B]' : 'text-[#A1A1AA] hover:bg-[#FAFAFA]'}">
+            <span>${d}</span>
+            ${hasData ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSel ? 'bg-white' : 'bg-[#18181B]'}"></span>` : '<span class="h-1.5 mt-0.5"></span>'}
+          </button>
+        `;
+      }
+
+      st.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- LEFT: Saved Dates Calendar -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E4E4E7] p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold">${lang === 'ja' ? '保存した日のカレンダー' : 'Saved Dates Calendar'}</h2>
+                <p class="text-[11px] text-[#71717A] mt-0.5">${activeStudent ? (lang === 'ja' ? `${activeStudent.name} さんの保存日を表示中` : `Showing dates for ${activeStudent.name}`) : (lang === 'ja' ? '日付を選ぶと、その日の授業・板書を開けます' : 'Select a date to view saved notes & boards')}</p>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-lg bg-[#F4F4F5]">2026年 11月</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#71717A]">
+              ${daysOfWeek.map(w => `<div class="py-1">${w}</div>`).join('')}
+            </div>
+            <div class="grid grid-cols-7 gap-1">
+              ${cells}
+            </div>
+
+            <!-- Selected Date Summary Strip -->
+            <div class="pt-3 border-t border-[#E4E4E7] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="font-bold">11月${selectedDay}日</span>
+                <span class="text-[#71717A] ml-2">${dayStudents.length ? dayStudents.map(s => s.name).join('・') : (lang === 'ja' ? '保存データなし' : 'No saved data')}</span>
+              </div>
+              ${dayStudents.length ? `<div class="flex gap-2">
+                <button onclick="alert('11月${selectedDay}日の共有ノート・宿題を開きます')" class="px-3 py-1.5 rounded-lg bg-[#18181B] text-white font-bold">ノート・宿題</button>
+                <button onclick="alert('11月${selectedDay}日の板書を開きます')" class="px-3 py-1.5 rounded-lg border border-[#D4D4D8] font-bold">板書</button>
+              </div>` : ''}
+            </div>
+          </div>
+
+          <!-- RIGHT: Clean Name-Only Student List -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E4E4E7] p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold">${lang === 'ja' ? '生徒一覧' : 'Students'} <span class="text-xs font-normal text-[#71717A]">(${STUDENT_LIST.length})</span></h2>
+              <button onclick="openModal('modal-invite')" class="px-3.5 py-1.5 rounded-full bg-[#18181B] text-white text-[11px] font-bold">${t('studentsBtn')}</button>
+            </div>
+            <input type="text" oninput="filterStudentNames(this.value)" placeholder="${lang === 'ja' ? '名前で絞り込み…' : 'Filter by name...'}" class="w-full px-3 py-2 rounded-lg border border-[#D4D4D8] text-xs outline-none" />
+            <div id="student-name-list" class="divide-y divide-[#F4F4F5] max-h-[340px] overflow-y-auto">
+              ${STUDENT_LIST.map(s => `
+                <button onclick="pickStudent('${s.id}')" class="student-row w-full text-left px-3 py-3 flex items-center justify-between rounded-lg transition ${selectedStudentId === s.id ? 'bg-[#18181B] text-white font-bold' : 'hover:bg-[#F4F4F5] text-[#18181B] font-medium'}" data-name="${s.name.toLowerCase()}">
+                  <span class="text-sm">${s.name}</span>
+                  <span class="text-xs ${selectedStudentId === s.id ? 'text-[#D4D4D8]' : 'text-[#A1A1AA]'}">›</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterStudentNames(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('.student-row').forEach(row => {
+        row.classList.toggle('hidden', term && !row.dataset.name.includes(term));
+      });
+    }
+
+    // Square-Pad Kanji Handwriting & Radical Search Modal (Pattern 2)
+    const HW_CANDS = {
+      0: ["食", "駅", "読", "書", "見", "聞", "話", "行"],
+      1: ["一", "乙", "ノ", "丨", "し", "へ", "く", "つ"],
+      2: ["人", "入", "八", "力", "十", "二", "九", "七"],
+      3: ["口", "山", "川", "大", "女", "子", "小", "土"],
+      4: ["日", "月", "水", "火", "木", "手", "中", "今"],
+      5: ["本", "出", "生", "白", "目", "田", "北", "右"],
+      6: ["休", "先", "名", "年", "早", "気", "行", "会"],
+      7: ["見", "言", "車", "来", "住", "体", "作", "何"],
+      8: ["学", "国", "雨", "金", "長", "知", "明", "店"],
+      9: ["食", "思", "持", "待", "海", "春", "風", "急"],
+      10: ["書", "時", "高", "帰", "夏", "家", "校", "紙"],
+      11: ["魚", "鳥", "強", "教", "黒", "週", "雪", "習"],
+      12: ["飲", "買", "開", "間", "朝", "道", "場", "寒"],
+      13: ["新", "電", "話", "漢", "働", "暗", "意", "楽"],
+      14: ["駅", "読", "語", "聞", "銀", "静", "図", "館"]
+    };
+    const HW_RADS = [
+      { label: "氵", chars: ["海", "泳", "洗", "漢", "池", "注", "活", "消"] },
+      { label: "亻", chars: ["休", "体", "作", "住", "働", "何", "使", "借"] },
+      { label: "言", chars: ["話", "語", "読", "記", "計", "試", "説", "議"] },
+      { label: "木", chars: ["校", "橋", "村", "林", "机", "桜", "様", "横"] },
+      { label: "食", chars: ["飲", "飯", "館", "飼", "飾", "餅", "養", "飽"] },
+      { label: "馬", chars: ["駅", "駐", "験", "騒", "驚", "騎", "駆", "駄"] }
+    ];
+    let hwTab = 'draw';
+    let hwRadIdx = 0;
+    let hwStrokes = [];
+    let hwDrawing = false;
+    let hwBuffer = '';
+
+    function openHandwritingModal() {
+      const inp = document.getElementById(currentMode === 'guest' ? 'search-g' : 'search-u');
+      hwBuffer = inp ? inp.value : '';
+      hwTab = 'draw';
+      openModal('modal-handwriting');
+      renderHwModal();
+    }
+
+    function renderHwModal() {
+      const card = document.getElementById('hw-modal-card');
+      if (!card) return;
+      const isJa = lang === 'ja';
+      const cands = HW_CANDS[Math.min(hwStrokes.length, 14)] || HW_CANDS[14];
+      card.innerHTML = `
+        <div class="px-5 py-3.5 border-b border-[#E4E4E7] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            ${ICONS.pen}
+            <span class="text-sm font-bold">${isJa ? '手書きで漢字を検索' : 'Handwriting Kanji Search'}</span>
+          </div>
+          <button onclick="closeModal('modal-handwriting')" class="text-xs font-bold text-[#71717A] hover:text-[#18181B]">${isJa ? '閉じる ×' : 'Close ×'}</button>
+        </div>
+
+        <div class="px-5 py-3 bg-[#FAFAFA] border-b border-[#E4E4E7] flex items-center gap-2">
+          <input id="hw-buf-in" type="text" value="${hwBuffer}" oninput="hwBuffer=this.value" placeholder="${isJa ? '1文字ずつタップして熟語（例：図書館）も作れます' : 'Tap characters to build a word (e.g., 図書館)'}" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-[#D4D4D8] bg-white text-sm font-bold outline-none" />
+          <button onclick="applyHwSearch()" class="px-4 py-1.5 rounded-xl bg-[#18181B] text-white text-xs font-bold shrink-0">${t('btnSearch')}</button>
+        </div>
+
+        <div class="px-5 pt-3 pb-2 space-y-2">
+          <div class="flex items-center justify-between text-[11px] text-[#71717A] font-semibold">
+            <span>${hwStrokes.length === 0 ? (isJa ? '下の正方形枠に漢字を書いてください' : 'Draw a kanji in the square box below') : (isJa ? `${hwStrokes.length}画の認識候補（タップで追加）` : `Candidates (${hwStrokes.length} strokes)`)}</span>
+            <button onclick="hwTab=(hwTab==='draw'?'radical':'draw'); renderHwModal();" class="underline text-[#18181B] font-bold">${hwTab==='draw' ? (isJa ? '部首から探す →' : 'By Radical →') : (isJa ? '手書きに戻る →' : 'Back to Draw →')}</button>
+          </div>
+          ${hwTab === 'draw' ? `
+            <div class="flex gap-1.5 overflow-x-auto pb-1">
+              ${cands.map(ch => `<button onclick="hwAppend('${ch}')" class="w-11 h-11 shrink-0 rounded-xl border border-[#D4D4D8] hover:bg-[#18181B] hover:text-white text-lg font-bold transition">${ch}</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        ${hwTab === 'draw' ? `
+          <div class="px-5 pb-5 space-y-3">
+            <div class="hw-canvas-wrap rounded-2xl border-2 border-[#D4D4D8] overflow-hidden mx-auto" style="width:280px; height:280px;">
+              <canvas id="hw-main-canvas" width="280" height="280" class="w-full h-full cursor-crosshair"></canvas>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs font-bold mx-auto" style="max-width:280px;">
+              <button onclick="if(hwStrokes.length){hwStrokes.pop();renderHwModal();}" class="px-4 py-2 rounded-xl border border-[#D4D4D8] hover:border-[#18181B]">${isJa ? '1画戻す' : 'Undo'}</button>
+              <button onclick="hwStrokes=[];renderHwModal();" class="px-4 py-2 rounded-xl border border-[#D4D4D8] hover:border-[#18181B]">${isJa ? '全部消す' : 'Clear'}</button>
+            </div>
+          </div>
+        ` : `
+          <div class="px-5 pb-5 space-y-3 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              ${HW_RADS.map((r, i) => `<button onclick="hwRadIdx=${i};renderHwModal();" class="px-3 py-1.5 rounded-lg font-bold border ${i===hwRadIdx?'bg-[#18181B] text-white border-[#18181B]':'bg-[#FAFAFA] border-[#D4D4D8]'}">${r.label}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              ${HW_RADS[hwRadIdx].chars.map(ch => `<button onclick="hwAppend('${ch}')" class="h-11 rounded-xl border border-[#D4D4D8] hover:bg-[#18181B] hover:text-white text-lg font-bold transition">${ch}</button>`).join('')}
+            </div>
+          </div>
+        `}
+      `;
+      if (hwTab === 'draw') initHwMainCanvas();
+    }
+
+    function initHwMainCanvas() {
+      const c = document.getElementById('hw-main-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const redraw = () => {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#18181B'; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (const s of hwStrokes) {
+          if (!s.length) continue;
+          ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
+          for (let i = 1; i < s.length; i++) ctx.lineTo(s[i].x, s[i].y);
+          if (s.length === 1) ctx.lineTo(s[0].x + 0.1, s[0].y + 0.1);
+          ctx.stroke();
+        }
+      };
+      redraw();
+      const pos = e => {
+        const r = c.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (c.width / r.width), y: (e.clientY - r.top) * (c.height / r.height) };
+      };
+      c.onpointerdown = e => { c.setPointerCapture(e.pointerId); hwDrawing = true; hwStrokes.push([pos(e)]); redraw(); };
+      c.onpointermove = e => { if (!hwDrawing) return; hwStrokes[hwStrokes.length - 1].push(pos(e)); redraw(); };
+      c.onpointerup = () => { if (!hwDrawing) return; hwDrawing = false; renderHwModal(); };
+    }
+
+    function hwAppend(ch) { hwBuffer += ch; hwStrokes = []; renderHwModal(); }
+    function applyHwSearch() {
+      const q = (hwBuffer || '').trim();
+      const target = document.getElementById(currentMode === 'guest' ? 'search-g' : 'search-u');
+      if (target && q) target.value = q;
+      closeModal('modal-handwriting');
+      if (q) alert(lang === 'ja' ? `辞書検索：「${q}」の読み方・意味・熟語を表示` : `Dictionary search: "${q}"`);
+    }
+
+    setMode('member');
+    applyI18n();
+  </script>
+</body>
+</html>
