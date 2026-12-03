@@ -35,7 +35,7 @@
     .cc-slide.is-active .cc-card { opacity: 1; }
     .cc-arrow {
       position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
-      width: 40px; height: 40px; border-radius: 9999px;
+      width: 44px; height: 44px; border-radius: 9999px;
       background: rgba(39, 39, 42, 0.88); color: #FFFFFF;
       display: flex; align-items: center; justify-content: center;
       border: 2px solid rgba(255, 255, 255, 0.9);
@@ -43,12 +43,23 @@
       transition: background 0.15s ease, transform 0.15s ease;
     }
     .cc-arrow:hover { background: #18181B; transform: translateY(-50%) scale(1.06); }
-    /* Square Kanji Handwriting Pad */
-    .hw-canvas-wrap {
+    .cc-dot-btn {
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9999px; cursor: pointer; background: transparent; border: 0; padding: 0;
+    }
+    .cc-dot-btn:hover .cc-dot-core { background-color: #71717A; }
+    .cc-dot-core { width: 10px; height: 10px; border-radius: 9999px; transition: all 0.2s ease; display: block; }
+    /* Square Kanji Handwriting Pad & Tablet Note Pad */
+    .hw-canvas-wrap, .lesson-memo-wrap {
       position: relative; background-color: #FFFFFF; touch-action: none;
       background-image:
         linear-gradient(to right, transparent calc(50% - 0.5px), #E4E4E7 calc(50% - 0.5px), #E4E4E7 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
         linear-gradient(to bottom, transparent calc(50% - 0.5px), #E4E4E7 calc(50% - 0.5px), #E4E4E7 calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .lesson-memo-wrap {
+      background-image:
+        radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 20px 20px;
     }
     .hw-canvas-wrap::after { content: ""; position: absolute; inset: 8px; border: 1px dashed #E4E4E7; border-radius: 8px; pointer-events: none; }
     .notif-dot {
@@ -69,7 +80,7 @@
       -webkit-user-select: text;
       user-select: text;
     }
-    .hw-canvas-wrap, .cc-arrow { -webkit-user-select: none; user-select: none; }
+    .hw-canvas-wrap, .lesson-memo-wrap, .cc-arrow, .cc-dot-btn { -webkit-user-select: none; user-select: none; }
   </style>
 </head>
 <body class="antialiased">
@@ -77,7 +88,7 @@
   <!-- REVIEW SWITCHER -->
   <div class="bg-[#18181B] text-[#D4D4D8] text-xs border-b border-[#3F3F46]">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-      <span class="font-bold text-white text-[11px] sm:text-xs">構成確認 v7（文字選択辞書・授業内チャット・ヘッダー整理）</span>
+      <span class="font-bold text-white text-[11px] sm:text-xs">構成確認 v7（タブレット縦横最適化・文字選択辞書・授業内チャット）</span>
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
         <div class="inline-flex bg-[#27272A] p-0.5 rounded-md border border-[#3F3F46] shrink-0">
           <button onclick="setMode('guest')" id="m-guest" class="px-2 sm:px-2.5 py-1 rounded text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 bg-white text-[#18181B]">1. ログイン前</button>
@@ -155,47 +166,90 @@
 
     <!-- LOGGED-IN HEADER -->
     <div id="hdr-user" class="hidden border-b border-[#E4E4E7]">
-      <!-- PC HEADER (md and up — unchanged layout + Chat icon for student/teacher) -->
-      <div class="hidden md:flex max-w-6xl mx-auto px-6 h-16 items-center justify-between gap-5">
+      <!-- PC & TABLET LANDSCAPE HEADER (lg and up: 1024px+ — Single row with spacious touch targets!) -->
+      <div class="hidden lg:flex max-w-6xl mx-auto px-6 h-16 items-center justify-between gap-5">
         <a href="#" onclick="openHub('home'); return false;" class="flex items-center gap-2 text-[#18181B] no-underline shrink-0">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           <span data-i18n="appName" class="text-lg font-bold tracking-tight">日本語アプリ</span>
         </a>
         <div class="flex-1 max-w-xl">
           <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-u').value); return false;" class="flex items-center rounded-full border-2 border-[#27272A] pl-3.5 pr-1.5 py-1 gap-2">
-            <button type="submit" aria-label="検索" class="p-0.5 text-[#27272A] hover:opacity-70 shrink-0">
+            <button type="submit" aria-label="検索" class="p-1 text-[#27272A] hover:opacity-70 shrink-0">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
             <input id="search-u" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
-              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-9 h-9 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-9 h-9 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-9 h-9 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
-            <button type="submit" data-i18n="btnSearch" class="px-3 py-1 rounded-full bg-[#18181B] text-white hover:bg-[#27272A] text-xs font-bold shrink-0">検索</button>
+            <button type="submit" data-i18n="btnSearch" class="px-3.5 py-1.5 rounded-full bg-[#18181B] text-white hover:bg-[#27272A] text-xs font-bold shrink-0">検索</button>
           </form>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] hover:bg-[#F4F4F5] text-xs font-semibold text-[#3F3F46] flex items-center gap-1">
+          <button onclick="toggleLang()" class="px-3 min-h-[40px] rounded-lg border border-[#D4D4D8] hover:bg-[#F4F4F5] text-xs font-semibold text-[#3F3F46] flex items-center gap-1.5">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
             <span data-i18n="langLabel">日本語</span>
           </button>
           <!-- Chat Shortcut (Shown ONLY for Teacher! Linked students access Chat inside Lessons tab) -->
-          <button id="pc-chat-btn" onclick="openChatModal()" title="生徒チャット" class="hidden relative w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <button id="pc-chat-btn" onclick="openChatModal()" title="生徒チャット" class="hidden relative w-10 h-10 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             <span id="pc-chat-badge" class="notif-dot">4</span>
           </button>
-          <button onclick="openModal('modal-guide')" title="使い方ガイド" class="w-8 h-8 rounded-full border-2 border-[#3F3F46] hover:bg-[#18181B] hover:text-white text-[#18181B] flex items-center justify-center font-bold text-sm leading-none transition">?</button>
-          <button onclick="openModal('modal-settings'); switchSetTab('notif')" title="設定" class="w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] flex items-center justify-center transition">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <button onclick="openModal('modal-guide')" title="使い方ガイド" class="w-10 h-10 rounded-full border-2 border-[#3F3F46] hover:bg-[#18181B] hover:text-white text-[#18181B] flex items-center justify-center font-bold text-sm leading-none transition">?</button>
+          <button onclick="openModal('modal-settings'); switchSetTab('notif')" title="設定" class="w-10 h-10 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] flex items-center justify-center transition">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </button>
         </div>
+      </div>
+
+      <!-- TABLET PORTRAIT DEDICATED 2-ROW HEADER (md to lg-1: 768px–1023px — Zero Search Truncation + 44px Touch Targets!) -->
+      <div class="hidden md:block lg:hidden max-w-5xl mx-auto px-6 pt-2.5 pb-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-4">
+          <a href="#" onclick="openHub('home'); return false;" class="flex items-center gap-2 text-[#18181B] no-underline shrink-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span data-i18n="appName" class="text-lg font-bold tracking-tight">日本語アプリ</span>
+          </a>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleLang()" class="px-3.5 min-h-[42px] rounded-xl border border-[#D4D4D8] hover:bg-[#F4F4F5] text-xs font-semibold text-[#3F3F46] flex items-center gap-1.5">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+              <span data-i18n="langLabel">日本語</span>
+            </button>
+            <button id="tab-chat-btn" onclick="openChatModal()" title="生徒チャット" class="hidden relative w-11 h-11 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span id="tab-chat-badge" class="notif-dot">4</span>
+            </button>
+            <button onclick="openModal('modal-guide')" title="使い方ガイド" class="w-11 h-11 rounded-full border-2 border-[#3F3F46] hover:bg-[#18181B] hover:text-white text-[#18181B] flex items-center justify-center font-bold text-sm leading-none transition">?</button>
+            <button onclick="openModal('modal-settings'); switchSetTab('notif')" title="設定" class="w-11 h-11 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] flex items-center justify-center transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+          </div>
+        </div>
+        <!-- Row 2: Full-width Tablet Search Bar (Zero truncation + Apple Pencil / Finger friendly controls) -->
+        <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-t').value); return false;" class="flex items-center rounded-full border-2 border-[#27272A] bg-white pl-4 pr-2 py-1 gap-2">
+          <button type="submit" aria-label="検索" class="p-1.5 text-[#27272A] hover:opacity-70 shrink-0">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+          <input id="search-t" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
+          <div class="flex items-center gap-1 pl-2 border-l border-[#E4E4E7] shrink-0">
+            <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-10 h-10 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </button>
+            <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-10 h-10 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </button>
+            <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-10 h-10 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            </button>
+          </div>
+          <button type="submit" data-i18n="btnSearch" class="px-4 py-2 rounded-full bg-[#18181B] text-white hover:bg-[#27272A] text-xs font-bold shrink-0">検索</button>
+        </form>
       </div>
 
       <!-- MOBILE HEADER (Member/Student: Left 3-line drawer + Centered Title + Clean Empty Right! / Teacher: Left Title + Right Chat & Gear!) -->
@@ -256,35 +310,35 @@
       </div>
     </div>
 
-    <!-- CATEGORY ICON RIBBON (PC ONLY: md:block — Mobile uses fixed Bottom 5-Tab Bar!) -->
+    <!-- CATEGORY ICON RIBBON (Tablet & PC: md:block — Mobile/SplitView uses fixed Bottom 5-Tab Bar!) -->
     <div id="ribbon-wrap" class="hidden ribbon-bar text-white">
-      <div class="hidden md:block max-w-6xl mx-auto px-6">
-        <div class="flex items-center justify-center overflow-x-auto no-scrollbar py-2 gap-3.5">
+      <div class="hidden md:block max-w-6xl mx-auto px-3 lg:px-6">
+        <div class="flex items-center justify-center overflow-x-auto no-scrollbar py-2 gap-1.5 lg:gap-3.5">
           <!-- 0. ホーム -->
-          <button onclick="openHub('home')" id="rib-home" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[74px] gap-1.5">
+          <button onclick="openHub('home')" id="rib-home" class="ribbon-item shrink-0 flex flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[66px] lg:min-w-[74px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             <span data-i18n="tabHome" class="text-xs font-semibold">ホーム</span>
           </button>
-          <button onclick="openHub('basics')" id="rib-basics" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[74px] gap-1.5">
+          <button onclick="openHub('basics')" id="rib-basics" class="ribbon-item shrink-0 flex flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[66px] lg:min-w-[74px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             <span data-i18n="tabBasics" class="text-xs font-semibold">基礎</span>
           </button>
           <!-- 実践: Approved Pattern A Speaking Person Icon! -->
-          <button onclick="openHub('practice')" id="rib-practice" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+          <button onclick="openHub('practice')" id="rib-practice" class="ribbon-item shrink-0 flex flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[66px] lg:min-w-[78px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path><path d="M16.5 8.5a3.5 3.5 0 0 1 0 5"></path><path d="M19.5 6a7 7 0 0 1 0 10"></path></svg>
             <span data-i18n="tabPractice" class="text-xs font-semibold">実践</span>
           </button>
-          <button onclick="openHub('jlpt')" id="rib-jlpt" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+          <button onclick="openHub('jlpt')" id="rib-jlpt" class="ribbon-item shrink-0 flex flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[66px] lg:min-w-[78px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 12l2 2 4-4"></path></svg>
             <span data-i18n="tabJlpt" class="text-xs font-semibold">JLPT</span>
           </button>
-          <button onclick="openHub('media')" id="rib-media" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+          <button onclick="openHub('media')" id="rib-media" class="ribbon-item shrink-0 flex flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[68px] lg:min-w-[78px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><line x1="10" y1="8" x2="18" y2="8"></line><line x1="10" y1="13" x2="18" y2="13"></line></svg>
             <span data-i18n="tabMedia" class="text-xs font-semibold">メディア</span>
           </button>
 
           <!-- 5. 授業 (With Phone-Style Badge "1" when homework arrives!) -->
-          <button onclick="openHub('lessons')" id="rib-lessons" class="hidden ribbon-item shrink-0 flex-col items-center px-4 py-2 rounded-lg min-w-[78px] gap-1.5">
+          <button onclick="openHub('lessons')" id="rib-lessons" class="hidden ribbon-item shrink-0 flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[66px] lg:min-w-[78px] gap-1.5">
             <span class="relative inline-flex">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
               <span id="badge-lesson-dot" class="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#EF4444] text-white text-[10px] font-bold flex items-center justify-center leading-none ring-2 ring-[#27272A]">1</span>
@@ -292,16 +346,16 @@
             <span data-i18n="tabLessons" class="text-xs font-semibold">授業</span>
           </button>
 
-          <span class="h-8 w-px bg-white/20 shrink-0 hidden sm:block"></span>
+          <span class="h-8 w-px bg-white/20 shrink-0 hidden lg:block"></span>
 
           <!-- 6. 生徒管理 (Teachers ONLY) -->
-          <button onclick="openHub('students_admin')" id="rib-students_admin" class="hidden ribbon-item shrink-0 flex-col items-center px-4 py-2 rounded-lg min-w-[84px] gap-1.5">
+          <button onclick="openHub('students_admin')" id="rib-students_admin" class="hidden ribbon-item shrink-0 flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[70px] lg:min-w-[84px] gap-1.5">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             <span data-i18n="tabStudents" class="text-xs font-semibold">生徒管理</span>
           </button>
 
           <!-- マイページ (With Phone-Style Notification Badge "1"!) -->
-          <button onclick="openHub('mypage')" id="rib-mypage" class="ribbon-item shrink-0 flex flex-col items-center px-4 py-2 rounded-lg min-w-[86px] gap-1.5">
+          <button onclick="openHub('mypage')" id="rib-mypage" class="ribbon-item shrink-0 flex flex-col items-center px-2.5 lg:px-4 py-2 rounded-lg min-w-[72px] lg:min-w-[86px] gap-1.5">
             <span class="relative inline-flex">
               <span class="w-6 h-6 rounded-full bg-white/90 text-[#18181B] flex items-center justify-center">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
@@ -931,23 +985,59 @@
       <div id="hub-stage"></div>
     </div>
 
-    <!-- VIEW C: SAMPLE LESSON -->
+    <!-- VIEW C: SAMPLE LESSON (Tablet-Optimized 2-Pane Study: Left Textbook + Right Collapsible Handwriting Memo / Quick Vocab) -->
     <div id="view-lesson" class="hidden tb-surface py-8">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
-        <button onclick="openHub('basics')" data-i18n="backBasics" class="text-xs font-bold tb-navy hover:underline">← 基礎へ戻る</button>
-        <div class="tb-card p-6 space-y-2">
-          <p class="text-xs font-bold tb-teal">Stage 4 - Lesson 1</p>
-          <h1 class="text-2xl font-bold tb-navy">ちょっと<ruby>待<rt>ま</rt></ruby>ってください</h1>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="openHub('basics')" data-i18n="backBasics" class="px-3 py-2 rounded-xl text-xs font-bold tb-navy hover:bg-white/70 transition">← 基礎へ戻る</button>
+          <button onclick="toggleLessonMemo()" id="lesson-memo-toggle" class="px-3.5 py-2 rounded-xl bg-white border border-[#C4DFE6] text-xs font-bold tb-navy hover:border-[#005864] flex items-center gap-1.5 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span id="lesson-memo-toggle-lbl">手書きメモ・板書を隠す</span>
+          </button>
         </div>
-        <div class="tb-card p-6 space-y-4">
-          <div class="p-4 rounded-xl bg-[#F4FAF8] border border-[#C4DFE6]">
-            <p class="text-base font-bold">ここに<span class="tb-marker"><ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください</span>。</p>
-            <p class="text-xs tb-sub mt-1">Please write your name here.</p>
+
+        <div id="lesson-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Pane: Preserved Textbook Content -->
+          <div id="lesson-main-pane" class="lg:col-span-7 space-y-5">
+            <div class="tb-card p-6 space-y-2">
+              <p class="text-xs font-bold tb-teal">Stage 4 - Lesson 1</p>
+              <h1 class="text-2xl font-bold tb-navy">ちょっと<ruby>待<rt>ま</rt></ruby>ってください</h1>
+            </div>
+            <div class="tb-card p-6 space-y-4">
+              <div class="p-4 rounded-xl bg-[#F4FAF8] border border-[#C4DFE6]">
+                <p class="text-base sm:text-lg font-bold">ここに<span class="tb-marker"><ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください</span>。</p>
+                <p class="text-xs sm:text-sm tb-sub mt-1">Please write your name here.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F4FAF8] border border-[#C4DFE6] space-y-1">
+                <p class="text-xs sm:text-sm font-bold tb-navy">動詞の「て形」に「ください」をつけると、丁寧なお願いになります。</p>
+                <p class="text-xs sm:text-sm tb-sub">Attach ください to the te-form of a verb to make a polite request.</p>
+              </div>
+              <div class="pt-1 flex flex-wrap gap-2">
+                <button onclick="openDictModal('待ってください')" class="px-4 py-2.5 rounded-xl bg-[#005864] text-white text-xs font-bold hover:opacity-90 transition">連動カードを見る</button>
+                <button onclick="openInstantSpeaking('basics')" class="px-4 py-2.5 rounded-xl bg-white border border-[#C4DFE6] tb-navy text-xs font-bold hover:border-[#005864] transition">このレッスンで学んだことを練習する！ →</button>
+              </div>
+            </div>
           </div>
-          <div class="p-4 rounded-xl bg-[#F4FAF8] border border-[#C4DFE6] space-y-1">
-            <p class="text-xs font-bold tb-navy">動詞の「て形」に「ください」をつけると、丁寧なお願いになります。</p>
-            <p class="text-xs tb-sub">Attach ください to the te-form of a verb to make a polite request.</p>
-          </div>
+
+          <!-- Right Pane (Tablet Landscape / PC Side Panel; Stacks cleanly below on Tablet Portrait): Handwriting Memo & Quick Vocab -->
+          <aside id="lesson-memo-pane" class="lg:col-span-5 tb-card p-5 space-y-3.5 lg:sticky lg:top-40">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#005864] text-white text-[10px] font-bold">ペン対応</span>
+                <p class="text-xs font-bold tb-navy">タブレット手書きメモ・板書</p>
+              </div>
+              <button onclick="clearLessonMemo()" class="px-3 py-1.5 rounded-lg border border-[#C4DFE6] text-[11px] font-bold tb-sub hover:border-[#005864]">消す</button>
+            </div>
+            <div class="lesson-memo-wrap rounded-xl border border-[#C4DFE6] overflow-hidden" style="height: 220px;">
+              <canvas id="lesson-memo-canvas" width="440" height="220" class="w-full h-full cursor-crosshair"></canvas>
+            </div>
+            <p class="text-[11px] tb-sub">Apple Pencil や指でそのまま書き込めます（iPad横向き＝テキストと2画面同時表示）。</p>
+            <div class="pt-2 border-t border-[#E4E4E7] flex flex-wrap gap-1.5 text-[11px]">
+              <button onclick="openDictModal('待つ')" class="px-3 py-1.5 rounded-full bg-[#F4FAF8] border border-[#C4DFE6] font-bold tb-navy hover:border-[#005864]">待つ（まつ）</button>
+              <button onclick="openDictModal('書く')" class="px-3 py-1.5 rounded-full bg-[#F4FAF8] border border-[#C4DFE6] font-bold tb-navy hover:border-[#005864]">書く（かく）</button>
+              <button onclick="openDictModal('名前')" class="px-3 py-1.5 rounded-full bg-[#F4FAF8] border border-[#C4DFE6] font-bold tb-navy hover:border-[#005864]">名前（なまえ）</button>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
@@ -955,13 +1045,13 @@
 
   <!-- COMMON FOOTER (FAQ, Terms, Privacy Policy, Tokushoho — Contact lives inside FAQ!) -->
   <footer class="bg-white border-t border-[#E4E4E7] mt-10 pb-24 md:pb-0">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#71717A]">
       <span data-i18n="appName" class="font-bold text-[#18181B]">日本語アプリ</span>
-      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-medium">
-        <button onclick="openFaqModal()" data-i18n="ftFaq" class="hover:text-[#18181B]">よくある質問（FAQ）</button>
-        <button onclick="alert('利用規約ページが開きます')" data-i18n="ftTerms" class="hover:text-[#18181B]">利用規約</button>
-        <button onclick="alert('個人情報保護方針（プライバシーポリシー）が開きます')" data-i18n="ftPrivacy" class="hover:text-[#18181B]">個人情報保護方針</button>
-        <button onclick="alert('特定商取引法に基づく表記が開きます')" data-i18n="ftLegal" class="hover:text-[#18181B]">特定商取引法に基づく表記</button>
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 font-medium">
+        <button onclick="openFaqModal()" data-i18n="ftFaq" class="px-2 py-2 rounded-lg hover:text-[#18181B] hover:bg-[#F4F4F5] transition">よくある質問（FAQ）</button>
+        <button onclick="alert('利用規約ページが開きます')" data-i18n="ftTerms" class="px-2 py-2 rounded-lg hover:text-[#18181B] hover:bg-[#F4F4F5] transition">利用規約</button>
+        <button onclick="alert('個人情報保護方針（プライバシーポリシー）が開きます')" data-i18n="ftPrivacy" class="px-2 py-2 rounded-lg hover:text-[#18181B] hover:bg-[#F4F4F5] transition">個人情報保護方針</button>
+        <button onclick="alert('特定商取引法に基づく表記が開きます')" data-i18n="ftLegal" class="px-2 py-2 rounded-lg hover:text-[#18181B] hover:bg-[#F4F4F5] transition">特定商取引法に基づく表記</button>
       </div>
     </div>
   </footer>
@@ -1399,11 +1489,11 @@
       const total = opts.reduce((s, o) => s + o.votes, 0);
       if (!weeklyPollVoted) {
         box.innerHTML = `
-          <div class="grid grid-cols-2 gap-1.5">
+          <div class="grid grid-cols-2 gap-2">
             ${opts.map(o => `
-              <button onclick="voteWeeklyPoll('${o.id}')" class="px-3 py-1.5 rounded-lg border border-[#D4D4D8] bg-[#FAFAFA] hover:border-[#18181B] hover:bg-white text-left font-bold flex items-center justify-between transition">
+              <button onclick="voteWeeklyPoll('${o.id}')" class="px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] hover:border-[#18181B] hover:bg-white text-left font-bold flex items-center justify-between transition">
                 <span>${o.label}</span>
-                <span class="text-[10px] text-[#71717A]">${isJa ? '投票' : 'Vote'}</span>
+                <span class="text-[11px] text-[#71717A]">${isJa ? '投票' : 'Vote'}</span>
               </button>
             `).join('')}
           </div>
@@ -1464,9 +1554,10 @@
       const vp = document.getElementById('cc-viewport');
       const vw = vp ? vp.clientWidth : 1024;
       const isSp = vw < 600;
-      const slideW = Math.round(vw * (isSp ? 0.78 : 0.64));
-      const gap = isSp ? 12 : 28;
-      return { vw, slideW, gap, isSp };
+      const isTab = vw >= 600 && vw < 960;
+      const slideW = Math.round(vw * (isSp ? 0.78 : (isTab ? 0.72 : 0.64)));
+      const gap = isSp ? 12 : (isTab ? 20 : 28);
+      return { vw, slideW, gap, isSp, isTab };
     }
 
     function initHomeCarousel() {
@@ -1478,7 +1569,7 @@
 
       const list = HOME_SLIDES[lang];
       const n = list.length;
-      const { isSp } = ccMetrics();
+      const { isSp, isTab } = ccMetrics();
       ccTrackIdx = CC_CLONES;
       ccBusy = false;
 
@@ -1494,7 +1585,7 @@
               <div class="absolute right-4 top-4 opacity-20 scale-150 pointer-events-none">${ICONS[it.s.icon]}</div>
               <span class="px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide ${it.s.badge}">${it.s.tag}</span>
               <p class="text-[11px] sm:text-xs opacity-80 mt-2.5 font-medium">${it.s.sub}</p>
-              <h2 class="${isSp ? 'text-base' : 'text-2xl'} font-extrabold leading-snug mt-1.5 max-w-lg">${it.s.title}</h2>
+              <h2 class="${isSp ? 'text-base' : (isTab ? 'text-xl' : 'text-2xl')} font-extrabold leading-snug mt-1.5 max-w-lg">${it.s.title}</h2>
             </div>
             <div class="${it.s.footBg} px-4 py-2 flex items-center justify-center gap-2 text-[11px] font-semibold tracking-wide">
               ${it.s.isNew ? `<span class="px-1.5 py-0.5 rounded bg-white text-[#18181B] text-[9px] font-extrabold tracking-wider leading-none">NEW</span>` : ''}
@@ -1505,7 +1596,7 @@
       `).join('');
 
       dotsEl.innerHTML = list.map((_, i) => `
-        <button onclick="goHomeReal(${i})" aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full transition-all cc-dot"></button>
+        <button onclick="goHomeReal(${i})" aria-label="Slide ${i + 1}" class="cc-dot-btn"><span class="cc-dot-core cc-dot"></span></button>
       `).join('');
 
       track.ontransitionend = () => {
@@ -1553,8 +1644,8 @@
       if (prevBtn && nextBtn) {
         prevBtn.style.left = arrowPos + 'px';
         nextBtn.style.right = arrowPos + 'px';
-        prevBtn.style.width = nextBtn.style.width = isSp ? '32px' : '40px';
-        prevBtn.style.height = nextBtn.style.height = isSp ? '32px' : '40px';
+        prevBtn.style.width = nextBtn.style.width = isSp ? '34px' : '44px';
+        prevBtn.style.height = nextBtn.style.height = isSp ? '34px' : '44px';
       }
 
       const offset = (vw - slideW) / 2 - ccTrackIdx * (slideW + gap);
@@ -1563,7 +1654,7 @@
 
       const realIdx = ((ccTrackIdx - CC_CLONES) % n + n) % n;
       document.querySelectorAll('.cc-dot').forEach((d, i) => {
-        d.className = `w-2.5 h-2.5 rounded-full transition-all cc-dot ${i === realIdx ? 'bg-[#18181B] scale-110' : 'bg-[#D4D4D8] hover:bg-[#A1A1AA]'}`;
+        d.className = `cc-dot-core cc-dot ${i === realIdx ? 'bg-[#18181B] scale-110' : 'bg-[#D4D4D8]'}`;
       });
     }
 
@@ -1632,6 +1723,8 @@
       });
       document.getElementById('search-g').placeholder = t('searchPh');
       document.getElementById('search-u').placeholder = t('searchPh');
+      const stIn = document.getElementById('search-t');
+      if (stIn) stIn.placeholder = t('searchPh');
       const sm = document.getElementById('search-m');
       if (sm) sm.placeholder = lang === 'ja' ? '単語検索（日本語・読み方・英語）' : 'Search words (Japanese / English)';
       updateMobileHeaderChrome();
@@ -1659,7 +1752,59 @@
       }
     }
     function openTeachersPage() { document.getElementById('view-guest-lp').classList.add('hidden'); document.getElementById('view-teachers').classList.remove('hidden'); }
-    function openLesson() { document.getElementById('view-app-hub').classList.add('hidden'); document.getElementById('view-lesson').classList.remove('hidden'); }
+    let lessonMemoOpen = true;
+    let lessonMemoInited = false;
+    function openLesson() {
+      document.getElementById('view-app-hub').classList.add('hidden');
+      document.getElementById('view-lesson').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      initLessonMemoCanvas();
+    }
+    function toggleLessonMemo() {
+      lessonMemoOpen = !lessonMemoOpen;
+      const pane = document.getElementById('lesson-memo-pane');
+      const mainPane = document.getElementById('lesson-main-pane');
+      const lbl = document.getElementById('lesson-memo-toggle-lbl');
+      if (pane) pane.classList.toggle('hidden', !lessonMemoOpen);
+      if (mainPane) mainPane.className = lessonMemoOpen ? 'lg:col-span-7 space-y-5' : 'lg:col-span-12 max-w-3xl mx-auto w-full space-y-5';
+      if (lbl) lbl.textContent = lessonMemoOpen ? (lang === 'ja' ? '手書きメモ・板書を隠す' : 'Hide Notes & Board') : (lang === 'ja' ? '手書きメモ・板書を開く' : 'Show Notes & Board');
+    }
+    function initLessonMemoCanvas() {
+      if (lessonMemoInited) return;
+      const c = document.getElementById('lesson-memo-canvas');
+      if (!c) return;
+      lessonMemoInited = true;
+      const ctx = c.getContext('2d');
+      let drawing = false;
+      const pos = e => {
+        const r = c.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (c.width / r.width), y: (e.clientY - r.top) * (c.height / r.height) };
+      };
+      c.onpointerdown = e => {
+        c.setPointerCapture(e.pointerId);
+        drawing = true;
+        const p = pos(e);
+        ctx.strokeStyle = '#005864';
+        ctx.lineWidth = e.pointerType === 'pen' ? 2.5 : 3.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      c.onpointermove = e => {
+        if (!drawing) return;
+        const p = pos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      c.onpointerup = () => { drawing = false; };
+      c.onpointercancel = () => { drawing = false; };
+    }
+    function clearLessonMemo() {
+      const c = document.getElementById('lesson-memo-canvas');
+      if (!c) return;
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
     function clearNotif() {
       unreadNotif = false;
       document.getElementById('badge-mypage-dot')?.classList.add('hidden');
@@ -1695,6 +1840,13 @@
         pcChat.classList.toggle('flex', isTeacher);
         const pb = document.getElementById('pc-chat-badge');
         if (pb) pb.textContent = '4';
+      }
+      const tabChat = document.getElementById('tab-chat-btn');
+      if (tabChat) {
+        tabChat.classList.toggle('hidden', !isTeacher);
+        tabChat.classList.toggle('flex', isTeacher);
+        const tb = document.getElementById('tab-chat-badge');
+        if (tb) tb.textContent = '4';
       }
 
       ['guest','member','student','teacher'].forEach(k => {
@@ -1797,16 +1949,16 @@
               </button>
             ` : ''}
 
-            <!-- BLOCK 1 (SLIM 1-ROW BAR): これ、日本語で何と言う？ 3パターン変換 -->
-            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-4 py-3.5 space-y-3">
-              <div class="flex flex-col md:flex-row md:items-center gap-2.5">
+            <!-- BLOCK 1 (SLIM 1-ROW ON DESKTOP/LANDSCAPE, SPACIOUS 2-ROW ON TABLET PORTRAIT/MOBILE): これ、日本語で何と言う？ 3パターン変換 -->
+            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-4 sm:px-5 py-3.5 space-y-3">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-2.5">
                 <div class="flex items-center gap-2 shrink-0">
                   <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.aiChat}</span>
                   <span class="text-sm font-bold whitespace-nowrap">${t('home3Title')}</span>
                 </div>
                 <div class="flex flex-1 gap-2">
-                  <input id="home-3-input" type="text" placeholder="${t('home3Ph')}" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-[#D4D4D8] focus:border-[#18181B] text-xs sm:text-sm outline-none" />
-                  <button onclick="runHome3Pattern()" class="px-4 py-2 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-bold shrink-0">${t('home3Btn')}</button>
+                  <input id="home-3-input" type="text" placeholder="${t('home3Ph')}" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#D4D4D8] focus:border-[#18181B] text-xs sm:text-sm outline-none" />
+                  <button onclick="runHome3Pattern()" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-bold shrink-0">${t('home3Btn')}</button>
                 </div>
               </div>
               <div id="home-3-result" class="${home3Open ? '' : 'hidden'} pt-2 border-t border-[#E4E4E7] space-y-2">
@@ -1839,24 +1991,24 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
               </div>
-              <div id="cc-dots" class="flex items-center justify-center gap-2.5 mt-4"></div>
+              <div id="cc-dots" class="flex items-center justify-center gap-0.5 mt-2"></div>
             </section>
 
-            <!-- BLOCK 3: 今週のお題＆選択式アンケート（週1更新）＋ 前回の続きから -->
-            <section class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <!-- BLOCK 3: 今週のお題＆選択式アンケート（週1更新）＋ 前回の続きから (Tablet Portrait: spacious 1-col zero truncation / Tablet Landscape & PC: 2-col 50/50!) -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
               <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="px-2 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#3F3F46] shrink-0">${isJa ? '週1回' : 'Weekly'}</span>
                     <span class="font-bold text-sm truncate">${isJa ? '今週のお題：行ってみたい場所は？' : "Weekly Poll: Where to visit?"}</span>
                   </div>
-                  <button onclick="openHub('media')" class="font-bold text-[#71717A] hover:text-[#18181B] shrink-0">${isJa ? '結果・一覧 →' : 'Results →'}</button>
+                  <button onclick="openHub('media')" class="px-2 py-1.5 rounded-lg font-bold text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] shrink-0 transition">${isJa ? '結果・一覧 →' : 'Results →'}</button>
                 </div>
                 <!-- Interactive 4-Choice Poll (1-tap vote -> instant % bar results!) -->
                 <div id="weekly-poll-area"></div>
                 <div class="flex gap-2 pt-0.5">
-                  <input id="home-board-input" type="text" placeholder="${isJa ? '理由を日本語で1行書いてみよう（任意）…' : 'Add a 1-line reason in Japanese (optional)...'}" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-[#D4D4D8] focus:border-[#18181B] outline-none" />
-                  <button onclick="addBoardPost()" class="px-3.5 py-1.5 rounded-lg bg-[#18181B] text-white font-bold shrink-0">${t('homeBoardPost')}</button>
+                  <input id="home-board-input" type="text" placeholder="${isJa ? '理由を日本語で1行書いてみよう（任意）…' : 'Add a 1-line reason in Japanese (optional)...'}" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#D4D4D8] focus:border-[#18181B] outline-none" />
+                  <button onclick="addBoardPost()" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#18181B] text-white font-bold shrink-0">${t('homeBoardPost')}</button>
                 </div>
                 <p id="board-ng-warn" class="hidden text-[11px] font-bold text-[#B91C1C]">${isJa ? '不適切な表現または外部連絡先・URLが含まれているため投稿できません。' : 'Cannot post: contains restricted words, contact info, or URLs.'}</p>
                 <p id="board-ok-msg" class="hidden text-[11px] font-semibold text-[#3F3F46]"></p>
@@ -1866,11 +2018,11 @@
               <div role="button" tabindex="0" onclick="openLesson()" class="cursor-pointer text-left bg-white rounded-2xl border-2 border-[#18181B] p-5 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition">
                 <div class="space-y-1 min-w-0">
                   <span class="inline-block px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? '前回の続きから' : 'Continue Learning'}</span>
-                  <p class="font-bold text-sm truncate">${isJa ? 'テキスト Stage 4-1（進捗 72%）' : 'Textbook Stage 4-1 (72%)'}</p>
+                  <p class="font-bold text-sm sm:text-base truncate">${isJa ? 'テキスト Stage 4-1（進捗 72%）' : 'Textbook Stage 4-1 (72%)'}</p>
                   <p class="text-[#52525B] truncate">${isJa ? '「ちょっと待ってください」を再開' : 'Resume "Chotto matte kudasai"'}</p>
                 </div>
-                <span class="w-9 h-9 rounded-full bg-[#18181B] text-white flex items-center justify-center shrink-0">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span class="w-11 h-11 rounded-full bg-[#18181B] text-white flex items-center justify-center shrink-0">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </span>
               </div>
             </section>
@@ -1883,22 +2035,22 @@
                   <p class="text-[11px] text-[#52525B] mt-0.5">${t('homeTutorSub')}</p>
                 </div>
                 <div class="flex flex-wrap gap-2 shrink-0 text-xs font-bold">
-                  <button onclick="alert('AmazingTalker')" class="px-4 py-2 rounded-full bg-[#18181B] text-white hover:bg-[#27272A]">AmazingTalker →</button>
-                  <button onclick="alert('Preply')" class="px-4 py-2 rounded-full border border-[#D4D4D8] hover:border-[#18181B]">Preply →</button>
+                  <button onclick="alert('AmazingTalker')" class="px-5 py-2.5 min-h-[42px] rounded-full bg-[#18181B] text-white hover:bg-[#27272A]">AmazingTalker →</button>
+                  <button onclick="alert('Preply')" class="px-5 py-2.5 min-h-[42px] rounded-full border border-[#D4D4D8] hover:border-[#18181B]">Preply →</button>
                 </div>
               </section>
             ` : ''}
 
-            <!-- BLOCK 5 (HOME BOTTOM — AFFILIATE / PR RECOMMENDED BOOKS & TOOLS) -->
+            <!-- BLOCK 5 (HOME BOTTOM — AFFILIATE / PR RECOMMENDED BOOKS & TOOLS: Tablet Portrait 2+1 wide / Landscape & PC 3-col!) -->
             <section class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-3 text-xs">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="px-1.5 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#71717A]">PR</span>
                   <h3 class="text-sm font-bold">${currentMode === 'teacher' ? (isJa ? '日本語教師おすすめ機材・定番教材' : 'Recommended Teaching Gear & Books') : (isJa ? 'おすすめ教材・日本旅行＆学習ツール' : 'Recommended Textbooks & Japan Tools')}</h3>
                 </div>
-                <button onclick="openHub('media')" class="text-[11px] font-bold text-[#71717A] hover:text-[#18181B] shrink-0">${isJa ? 'すべて見る →' : 'View all →'}</button>
+                <button onclick="openHub('media')" class="px-2 py-1.5 rounded-lg text-[11px] font-bold text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] shrink-0 transition">${isJa ? 'すべて見る →' : 'View all →'}</button>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 ${(currentMode === 'teacher' ? [
                   [isJa ? 'おすすめペンタブ（3,000円台）' : 'Recommended Pen Tablet', isJa ? 'XPPen Deco 640・iPad不要で板書が快適' : 'XPPen Deco 640 for smooth whiteboard teaching'],
                   [isJa ? '定番の日本語指導テキスト' : 'Classic Teaching Textbooks', isJa ? 'みんなの日本語・教え方ガイド（Amazon）' : 'Minna no Nihongo & teacher guides (Amazon)'],
@@ -1907,11 +2059,11 @@
                   [isJa ? 'JLPT・初級定番テキスト' : 'Top JLPT & Beginner Books', isJa ? 'GENKI・TRY!・新完全マスター（Amazon海外対応）' : 'GENKI, TRY!, Shin Kanzen Master (Amazon)'],
                   [isJa ? '日本旅行 eSIM・交通ガイド' : 'Japan Travel eSIM & Transit', isJa ? '空港受取不要・スマホ1つで即日開通' : 'Instant setup eSIM & IC card guide for Japan'],
                   [isJa ? '日本語学習おすすめグッズ' : 'Japanese Study Essentials', isJa ? '漢字ノート・電子辞書・シャドーイング用イヤホン' : 'Kanji notebooks & shadowing earphones']
-                ]).map(([title, sub]) => `
-                  <div role="button" tabindex="0" onclick="alert('公開おすすめ紹介ページ（アフィリエイトPR）が開きます：${title}')" class="cursor-pointer p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] flex flex-col justify-between gap-2 transition">
+                ]).map(([title, sub], idx) => `
+                  <div role="button" tabindex="0" onclick="alert('公開おすすめ紹介ページ（アフィリエイトPR）が開きます：${title}')" class="${idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''} cursor-pointer p-4 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] flex flex-col justify-between gap-2 transition">
                     <div>
                       <p class="font-bold text-[#18181B]">${title}</p>
-                      <p class="text-[11px] text-[#52525B] mt-0.5 leading-snug">${sub}</p>
+                      <p class="text-[11px] text-[#52525B] mt-1 leading-relaxed">${sub}</p>
                     </div>
                     <span class="text-[11px] font-bold text-[#18181B]">${isJa ? '詳しく見る →' : 'Learn more →'}</span>
                   </div>
@@ -2106,10 +2258,10 @@
               </button>
             ` : ''}
             ${chatPreviewBox}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${t('lessons').map(([ic, title, desc]) => `
-              <div role="button" tabindex="0" onclick="alert('${title}')" class="cursor-pointer text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 space-y-3 transition">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${t('lessons').map(([ic, title, desc], idx) => `
+              <div role="button" tabindex="0" onclick="alert('${title}')" class="${idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''} cursor-pointer text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 space-y-3 transition">
                 ${iconBox(ic)}
-                <div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1">${desc}</p></div>
+                <div><p class="text-base font-bold">${title}</p><p class="text-xs text-[#52525B] mt-1 leading-relaxed">${desc}</p></div>
               </div>`).join('')}</div>
           </div>
         `;
@@ -2405,8 +2557,15 @@
     let hwDrawing = false;
     let hwBuffer = '';
 
+    function getActiveSearchInput() {
+      if (currentMode === 'guest') return document.getElementById('search-g');
+      if (isMobileView()) return document.getElementById('search-m');
+      if (window.innerWidth < 1024) return document.getElementById('search-t');
+      return document.getElementById('search-u');
+    }
+
     function openHandwritingModal() {
-      const inp = document.getElementById(currentMode === 'guest' ? 'search-g' : (isMobileView() ? 'search-m' : 'search-u'));
+      const inp = getActiveSearchInput();
       hwBuffer = inp ? inp.value : '';
       hwTab = 'draw';
       openModal('modal-handwriting');
@@ -2438,8 +2597,8 @@
             <button onclick="hwTab=(hwTab==='draw'?'radical':'draw'); renderHwModal();" class="underline text-[#18181B] font-bold">${hwTab==='draw' ? (isJa ? '部首から探す →' : 'By Radical →') : (isJa ? '手書きに戻る →' : 'Back to Draw →')}</button>
           </div>
           ${hwTab === 'draw' ? `
-            <div class="flex gap-1.5 overflow-x-auto pb-1">
-              ${cands.map(ch => `<button onclick="hwAppend('${ch}')" class="w-11 h-11 shrink-0 rounded-xl border border-[#D4D4D8] hover:bg-[#18181B] hover:text-white text-lg font-bold transition">${ch}</button>`).join('')}
+            <div class="flex gap-2 overflow-x-auto pb-1">
+              ${cands.map(ch => `<button onclick="hwAppend('${ch}')" class="w-12 h-12 shrink-0 rounded-xl border border-[#D4D4D8] hover:bg-[#18181B] hover:text-white text-lg font-bold transition">${ch}</button>`).join('')}
             </div>
           ` : ''}
         </div>
@@ -2450,8 +2609,8 @@
               <canvas id="hw-main-canvas" width="280" height="280" class="w-full h-full cursor-crosshair"></canvas>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs font-bold mx-auto" style="max-width:280px;">
-              <button onclick="if(hwStrokes.length){hwStrokes.pop();renderHwModal();}" class="px-4 py-2 rounded-xl border border-[#D4D4D8] hover:border-[#18181B]">${isJa ? '1画戻す' : 'Undo'}</button>
-              <button onclick="hwStrokes=[];renderHwModal();" class="px-4 py-2 rounded-xl border border-[#D4D4D8] hover:border-[#18181B]">${isJa ? '全部消す' : 'Clear'}</button>
+              <button onclick="if(hwStrokes.length){hwStrokes.pop();renderHwModal();}" class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D4D4D8] hover:border-[#18181B]">${isJa ? '1画戻す' : 'Undo'}</button>
+              <button onclick="hwStrokes=[];renderHwModal();" class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D4D4D8] hover:border-[#18181B]">${isJa ? '全部消す' : 'Clear'}</button>
             </div>
           </div>
         ` : `
@@ -2496,7 +2655,7 @@
     function hwAppend(ch) { hwBuffer += ch; hwStrokes = []; renderHwModal(); }
     function applyHwSearch() {
       const q = (hwBuffer || '').trim();
-      const target = document.getElementById(currentMode === 'guest' ? 'search-g' : (isMobileView() ? 'search-m' : 'search-u'));
+      const target = getActiveSearchInput();
       if (target && q) target.value = q;
       closeModal('modal-handwriting');
       if (q) openDictModal(q);
