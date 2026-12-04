@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>日本語アプリ — 構成ワイヤーフレーム v7（通知バッジ・全アイコン・招待コード・フッター完備）</title>
+  <title>日本語アプリ — デザインプレビュー（確定カラー・ミックス角丸・全6バナー）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     body {
@@ -81,14 +81,358 @@
       user-select: text;
     }
     .hw-canvas-wrap, .lesson-memo-wrap, .cc-arrow, .cc-dot-btn { -webkit-user-select: none; user-select: none; }
+
+    /* =========================================================================
+       CONFIRMED DESIGN SYSTEM (Pattern 2: Indigo/Blueberry/Periwinkle + Overcast BG + Soft Yellow Accent)
+       + Hybrid Shape (Rounded controls & search bar; crisp 0px outer cards & home carousel banners)
+       Zero changes to Textbook interior (.tb-surface)!
+       ========================================================================= */
+    :root, body[data-theme="p2"] {
+      --bg-page: #F1F1F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F5F7FA;
+      --bg-tint: #E6EFFB;
+      --periwinkle: #D0E1F9;
+      --blueberry: #4D648D;
+      --indigo: #283655;
+      --midnight: #1E1F26;
+
+      --ink-main: #1E1F26;
+      --ink-sub: #4D648D;
+      --ink-muted: #6E7B91;
+      --border-soft: #D9DFEA;
+      --border-strong: #4D648D;
+
+      --ribbon-bg: #283655;
+      --ribbon-active: rgba(255, 255, 255, 0.22);
+      --primary: #283655;
+      --primary-hover: #1E1F26;
+      --primary-deep: #1E1F26;
+      --primary-ink: #FFFFFF;
+
+      --icon-bg: #E5EFFC;
+      --icon-ink: #283655;
+      --search-border: #283655;
+      --pill-bg: #D0E1F9;
+      --pill-ink: #1E1F26;
+      --progress-track: #D0E1F9;
+      --progress-fill: #283655;
+      --chart-bar: #4D648D;
+
+      --cta-band-bg: linear-gradient(135deg, #1E1F26 0%, #283655 58%, #4D648D 100%);
+      --resume-bg: linear-gradient(135deg, #1E1F26 0%, #283655 58%, #4D648D 100%);
+      --dict-hdr: linear-gradient(135deg, #283655 0%, #4D648D 100%);
+      --sel-bar-bg: #1E1F26;
+      --sel-btn-primary-bg: #4D648D;
+      --sel-btn-primary-ink: #FFFFFF;
+      --logo-ink: #1E1F26;
+      --logo-icon: #283655;
+      --mob-active: #283655;
+      --mob-active-bg: #D0E1F9;
+
+      /* Pattern 2 Soft Butter Yellow Accent (#FFF4C2) */
+      --accent: #FFF4C2;
+      --accent-hover: #F7E59A;
+      --accent-ink: #1E1F26;
+      --accent-border: #DEC96F;
+      --accent-bar-bg: #FFF4C2;
+      --accent-bar-border: #D9C162;
+      --accent-dot-bg: #283655;
+      --accent-dot-border: #283655;
+      --sel-btn-save-bg: #FFF4C2;
+      --sel-btn-save-ink: #1E1F26;
+
+      /* Soft pale blue-gray small tag/pill color (unified with PR badge) */
+      --tag-bg: #E5EFFC;
+      --tag-border: #D9DFEA;
+      --tag-ink: #6E7B91;
+    }
+
+    body[data-theme] {
+      background-color: var(--bg-page) !important;
+      color: var(--ink-main) !important;
+    }
+
+    body[data-theme] .ribbon-bar { background-color: var(--ribbon-bg) !important; }
+    body[data-theme] .ribbon-item:focus { outline: none; }
+    body[data-theme] .ribbon-item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.65); outline-offset: -2px; }
+    body[data-theme] .ribbon-item.is-active { background-color: var(--ribbon-active) !important; }
+
+    body[data-theme] header { border-color: var(--border-soft) !important; }
+    body[data-theme] header a svg { color: var(--logo-icon); }
+    body[data-theme] header a span { color: var(--logo-ink); }
+
+    /* Search bars */
+    body[data-theme] header form { border-color: var(--search-border) !important; }
+    body[data-theme] header form button[type="submit"].bg-\[\#18181B\] {
+      background-color: var(--primary) !important; color: var(--primary-ink) !important;
+    }
+    body[data-theme] header form button[type="submit"].bg-\[\#18181B\]:hover {
+      background-color: var(--primary-hover) !important;
+    }
+
+    /* Soft surfaces & borders (preserving .tb-surface) */
+    body[data-theme] #view-guest-lp .bg-\[\#FAFAFA\],
+    body[data-theme] #view-teachers .bg-\[\#FAFAFA\],
+    body[data-theme] #view-app-hub .bg-\[\#FAFAFA\],
+    body[data-theme] #mob-drawer .bg-\[\#FAFAFA\],
+    body[data-theme] #modal-settings .bg-\[\#FAFAFA\],
+    body[data-theme] #modal-dict .bg-\[\#FAFAFA\],
+    body[data-theme] #modal-cancel .bg-\[\#FAFAFA\],
+    body[data-theme] #modal-invite .bg-\[\#FAFAFA\],
+    body[data-theme] #modal-faq .bg-\[\#FAFAFA\],
+    body[data-theme] #modal-mylist .bg-\[\#FAFAFA\],
+    body[data-theme] #mob-student-bar button {
+      background-color: var(--bg-soft) !important;
+    }
+
+    body[data-theme] #view-guest-lp .bg-\[\#F4F4F5\],
+    body[data-theme] #view-teachers .bg-\[\#F4F4F5\],
+    body[data-theme] #view-app-hub .bg-\[\#F4F4F5\],
+    body[data-theme] #mob-drawer .bg-\[\#F4F4F5\],
+    body[data-theme] #modal-faq .bg-\[\#F4F4F5\],
+    body[data-theme] #modal-mylist .bg-\[\#F4F4F5\] {
+      background-color: var(--icon-bg) !important;
+      color: var(--icon-ink) !important;
+    }
+
+    body[data-theme] #view-guest-lp .border-\[\#E4E4E7\],
+    body[data-theme] #view-teachers .border-\[\#E4E4E7\],
+    body[data-theme] #view-app-hub .border-\[\#E4E4E7\],
+    body[data-theme] #modal-faq .border-\[\#E4E4E7\],
+    body[data-theme] #modal-mylist .border-\[\#E4E4E7\],
+    body[data-theme] footer,
+    body[data-theme] #mob-bottom-nav {
+      border-color: var(--border-soft) !important;
+    }
+
+    body[data-theme] #view-guest-lp .border-\[\#D4D4D8\],
+    body[data-theme] #view-teachers .border-\[\#D4D4D8\],
+    body[data-theme] #view-app-hub .border-\[\#D4D4D8\],
+    body[data-theme] header .border-\[\#D4D4D8\] {
+      border-color: var(--border-soft) !important;
+    }
+
+    body[data-theme] #view-guest-lp .border-\[\#18181B\],
+    body[data-theme] #view-teachers .border-\[\#18181B\],
+    body[data-theme] #view-app-hub .border-\[\#18181B\],
+    body[data-theme] #view-app-hub .border-\[\#27272A\],
+    body[data-theme] #modal-dict > div,
+    body[data-theme] #modal-chat > div,
+    body[data-theme] #modal-handwriting > div,
+    body[data-theme] #modal-cancel > div,
+    body[data-theme] #modal-faq > div,
+    body[data-theme] #modal-mylist > div,
+    body[data-theme] #modal-mylist .border-\[\#18181B\] {
+      border-color: var(--primary) !important;
+    }
+
+    /* Primary buttons & dark accents */
+    body[data-theme] #view-guest-lp .bg-\[\#18181B\],
+    body[data-theme] #view-teachers .bg-\[\#18181B\],
+    body[data-theme] #view-app-hub .bg-\[\#18181B\],
+    body[data-theme] #hdr-guest .bg-\[\#18181B\],
+    body[data-theme] #mob-drawer .bg-\[\#18181B\],
+    body[data-theme] #modal-settings .bg-\[\#18181B\],
+    body[data-theme] #modal-invite .bg-\[\#18181B\],
+    body[data-theme] #modal-chat .bg-\[\#18181B\],
+    body[data-theme] #modal-handwriting .bg-\[\#18181B\],
+    body[data-theme] #modal-cancel .bg-\[\#18181B\],
+    body[data-theme] #modal-faq .bg-\[\#18181B\],
+    body[data-theme] #modal-mylist .bg-\[\#18181B\] {
+      background-color: var(--primary) !important;
+      color: var(--primary-ink) !important;
+    }
+    body[data-theme] #view-guest-lp .bg-\[\#27272A\] {
+      background: var(--cta-band-bg) !important;
+    }
+    body[data-theme] #view-app-hub .bg-\[\#27272A\] {
+      background-color: var(--blueberry) !important;
+    }
+    body[data-theme] #view-guest-lp .bg-\[\#52525B\],
+    body[data-theme] #view-app-hub .bg-\[\#52525B\] {
+      background-color: var(--blueberry) !important;
+      color: #FFFFFF !important;
+    }
+    body[data-theme] #view-guest-lp .bg-\[\#E4E4E7\],
+    body[data-theme] #view-app-hub .bg-\[\#E4E4E7\] {
+      background-color: var(--periwinkle) !important;
+      color: var(--midnight) !important;
+    }
+
+    body[data-theme] .theme-prog-track { background-color: var(--progress-track) !important; }
+    body[data-theme] .theme-prog-fill { background-color: var(--progress-fill) !important; }
+    body[data-theme] .theme-chart-bar { background-color: var(--chart-bar) !important; }
+
+    body[data-theme] .resume-hero-bar {
+      background: var(--resume-bg) !important;
+      color: #FFFFFF !important;
+    }
+    body[data-theme] .resume-hero-bar button {
+      background-color: var(--accent) !important;
+      color: var(--accent-ink) !important;
+      border: 1.5px solid var(--accent-border) !important;
+    }
+    body[data-theme] .resume-hero-bar button:hover {
+      background-color: var(--accent-hover) !important;
+    }
+
+    /* Text colors */
+    body[data-theme] #view-guest-lp .text-\[\#18181B\],
+    body[data-theme] #view-teachers .text-\[\#18181B\],
+    body[data-theme] #view-app-hub .text-\[\#18181B\],
+    body[data-theme] footer .text-\[\#18181B\] {
+      color: var(--ink-main) !important;
+    }
+    body[data-theme] #view-guest-lp .text-\[\#52525B\],
+    body[data-theme] #view-teachers .text-\[\#52525B\],
+    body[data-theme] #view-app-hub .text-\[\#52525B\] {
+      color: var(--ink-sub) !important;
+    }
+    body[data-theme] #view-guest-lp .text-\[\#71717A\],
+    body[data-theme] #view-teachers .text-\[\#71717A\],
+    body[data-theme] #view-app-hub .text-\[\#71717A\] {
+      color: var(--ink-muted) !important;
+    }
+
+    body[data-theme] .hub-tile:hover {
+      background-color: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #FFFFFF !important;
+    }
+    body[data-theme] .hub-tile:hover span { color: #FFFFFF !important; }
+
+    /* Carousel arrows & active pill dot (preserving 36px touch wrapper .cc-dot-btn!) */
+    body[data-theme] .cc-arrow { background: var(--primary-deep) !important; opacity: 0.9; }
+    body[data-theme] .cc-arrow:hover { background: var(--primary) !important; opacity: 1; }
+    body[data-theme] .cc-dot-active {
+      background-color: var(--accent-dot-bg) !important;
+      width: 22px !important;
+    }
+    body[data-theme] .cc-dot-idle { background-color: #C5D2E4 !important; }
+
+    /* Dictionary & Selection Floating Bar */
+    body[data-theme] #modal-dict .dict-hdr-bar { background: var(--dict-hdr) !important; }
+    body[data-theme] #sel-floating-bar,
+    body[data-theme] #sel-arrow {
+      background-color: var(--sel-bar-bg) !important;
+      border-color: rgba(255,255,255,0.18) !important;
+    }
+    body[data-theme] #sel-btn-dict {
+      background-color: var(--sel-btn-primary-bg) !important;
+      color: var(--sel-btn-primary-ink) !important;
+    }
+    body[data-theme] #sel-btn-save {
+      background-color: var(--sel-btn-save-bg) !important;
+      color: var(--sel-btn-save-ink) !important;
+    }
+    body[data-theme] #mob-bottom-nav .mob-tab-active { color: var(--mob-active) !important; }
+    body[data-theme] #mob-bottom-nav .mob-tab-active-pill { background-color: var(--mob-active-bg) !important; }
+
+    /* Dedicated Accent Buttons & Unified Pale Blue-Gray Small Tags */
+    body[data-theme] .theme-accent-btn,
+    body[data-theme] #hdr-guest .theme-accent-btn,
+    body[data-theme] #view-guest-lp .theme-accent-btn,
+    body[data-theme] #view-app-hub .theme-accent-btn {
+      background-color: var(--accent) !important;
+      color: var(--accent-ink) !important;
+      border: 1.5px solid var(--accent-border) !important;
+      box-shadow: 0 2px 8px rgba(30, 31, 38, 0.08);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    body[data-theme] .theme-accent-btn:hover,
+    body[data-theme] #hdr-guest .theme-accent-btn:hover,
+    body[data-theme] #view-guest-lp .theme-accent-btn:hover,
+    body[data-theme] #view-app-hub .theme-accent-btn:hover {
+      background-color: var(--accent-hover) !important;
+    }
+    body[data-theme] .theme-accent-pill,
+    body[data-theme] #view-guest-lp .theme-accent-pill,
+    body[data-theme] #view-app-hub .theme-accent-pill {
+      background-color: var(--tag-bg) !important;
+      color: var(--tag-ink) !important;
+      border: 1px solid var(--tag-border) !important;
+    }
+    body[data-theme] .theme-accent-bar,
+    body[data-theme] #view-app-hub .theme-accent-bar {
+      background-color: var(--accent-bar-bg) !important;
+      border: 1px solid var(--accent-bar-border) !important;
+    }
+
+    /* =========================================================================
+       CONFIRMED HYBRID SHAPE (data-shape="hybrid")
+       - Search bar, buttons, inputs, tags, nav active: friendly rounded
+       - Outer section cards & Home Carousel banners: crisp 0px square
+       ========================================================================= */
+    body[data-shape="hybrid"] #view-app-hub .cc-card,
+    body[data-shape="hybrid"] #view-app-hub section:has(#cc-viewport),
+    body[data-shape="hybrid"] #view-app-hub section.bg-white,
+    body[data-shape="hybrid"] #view-app-hub #hub-stage > div > section > div.bg-white,
+    body[data-shape="hybrid"] #view-app-hub #hub-stage > div > div.bg-white,
+    body[data-shape="hybrid"] #view-app-hub .resume-hero-bar,
+    body[data-shape="hybrid"] #view-guest-lp > section,
+    body[data-shape="hybrid"] #view-guest-lp .rounded-3xl,
+    body[data-shape="hybrid"] #view-guest-lp article.rounded-2xl,
+    body[data-shape="hybrid"] #view-teachers .rounded-3xl {
+      border-radius: 0 !important;
+    }
+    body[data-shape="hybrid"] header form.rounded-full { border-radius: 9999px !important; }
+    body[data-shape="hybrid"] #view-app-hub input,
+    body[data-shape="hybrid"] #view-app-hub button:not(.cc-arrow):not(.cc-dot-btn):not(.rounded-full),
+    body[data-shape="hybrid"] #view-guest-lp button:not(.rounded-full) {
+      border-radius: 8px !important;
+    }
+    body[data-shape="hybrid"] #view-app-hub .theme-accent-pill,
+    body[data-shape="hybrid"] #view-guest-lp .theme-accent-pill {
+      border-radius: 6px !important;
+    }
+
+    /* Final 6 Stylish Banner Backgrounds (B/C/D/E + IG-5) */
+    .cc-card {
+      position: relative;
+      border-radius: 0 !important;
+      box-shadow: 0 6px 18px rgba(18, 24, 38, 0.14);
+    }
+    .cc-bg-pinstripe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.055) 0px,
+        rgba(255,255,255,0.055) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+      pointer-events: none;
+    }
+    .cc-bg-spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 75% at 15% 10%, rgba(255,255,255,0.20) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 65% at 92% 95%, rgba(0,0,0,0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cc-bg-polygon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(150deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.09) 24%, transparent 24.4%),
+        linear-gradient(25deg, rgba(0,0,0,0.11) 0%, rgba(0,0,0,0.11) 28%, transparent 28.4%),
+        linear-gradient(215deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.06) 18%, transparent 18.4%);
+      pointer-events: none;
+    }
   </style>
 </head>
-<body class="antialiased">
+<body data-theme="p2" data-shape="hybrid" class="antialiased">
 
   <!-- REVIEW SWITCHER -->
-  <div class="bg-[#18181B] text-[#D4D4D8] text-xs border-b border-[#3F3F46]">
+  <div id="review-switcher" class="bg-[#1E1F26] text-[#D4D4D8] text-xs border-b border-[#343C52]">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-      <span class="font-bold text-white text-[11px] sm:text-xs">構成確認 v7（タブレット縦横最適化・文字選択辞書・授業内チャット）</span>
+      <span class="font-bold text-white text-[11px] sm:text-xs">デザインプレビュー（確定カラー・ミックス角丸・全6バナー・タブレット最適化）</span>
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
         <div class="inline-flex bg-[#27272A] p-0.5 rounded-md border border-[#3F3F46] shrink-0">
           <button onclick="setMode('guest')" id="m-guest" class="px-2 sm:px-2.5 py-1 rounded text-[10px] sm:text-[11px] font-bold whitespace-nowrap shrink-0 bg-white text-[#18181B]">1. ログイン前</button>
@@ -126,7 +470,7 @@
               <span data-i18n="langLabel">日本語</span>
             </button>
             <button onclick="setMode('member')" data-i18n="btnLogin" class="px-2 py-1.5 text-xs sm:text-sm font-semibold text-[#3F3F46]">ログイン</button>
-            <button onclick="setMode('member')" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#18181B] text-white text-[11px] sm:text-sm font-bold flex items-center gap-1">
+            <button onclick="setMode('member')" class="theme-accent-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#18181B] text-white text-[11px] sm:text-sm font-bold flex items-center gap-1">
               <span data-i18n="btnTrial">フリートライアル</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="hidden sm:block"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
@@ -378,13 +722,13 @@
       <!-- 1. Hero (【D-1 案B】Left Catchphrase + Right Live Interactive 3-Pattern Tryout!) -->
       <section class="bg-white rounded-3xl border border-[#E4E4E7] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-5 text-left">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-bold tracking-wider text-[#3F3F46]">登録不要で今すぐ右でお試し</span>
+          <span class="theme-accent-pill inline-block px-3 py-1 rounded-full bg-[#F4F4F5] text-[11px] font-bold tracking-wider text-[#3F3F46]">登録不要で今すぐ右でお試し</span>
           <h1 data-i18n="lpHero" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">基礎から実践、JLPTまで。<br/>日本語学習に必要なすべてを、この1つに。</h1>
           <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
             テキスト65教材・フラッシュカード・手書き漢字検索・AI会話・ビジネス敬語・ライティング・JLPT N1〜N5・毎日ニュースまで統合。まずは右のボックスを押して使い心地を体験してみてください。
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <button onclick="setMode('member')" data-i18n="lpCtaTrial" class="px-7 py-3.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-bold">14日間フリートライアルを始める →</button>
+            <button onclick="setMode('member')" data-i18n="lpCtaTrial" class="theme-accent-btn px-7 py-3.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-bold">14日間フリートライアルを始める →</button>
             <button onclick="openTeachersPage()" data-i18n="lpCtaTeacher" class="px-6 py-3.5 rounded-full bg-white border border-[#D4D4D8] hover:bg-[#F4F4F5] text-sm font-bold">導入をご検討の先生へ →</button>
           </div>
         </div>
@@ -393,7 +737,7 @@
         <div class="lg:col-span-6 bg-[#FAFAFA] rounded-3xl border-2 border-[#18181B] p-5 sm:p-6 space-y-3.5 shadow-sm text-left">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold">お試し体験：これ、日本語で何と言う？</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#18181B] text-white">無料デモ</span>
+            <span class="theme-accent-pill text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#18181B] text-white">無料デモ</span>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
             <button onclick="setLpHeroDemo(0)" class="px-2.5 py-1 rounded-full bg-white border border-[#D4D4D8] hover:border-[#18181B] font-semibold">5分遅れます</button>
@@ -458,7 +802,7 @@
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-lg font-bold">1. 基礎を固める</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">4機能</span>
+                  <span class="theme-accent-pill px-2.5 py-0.5 rounded-full font-bold text-[11px]">4機能</span>
                 </div>
                 <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">ゼロから段階的に学べる全12ステージのテキスト、課連動フラッシュカード、なぞり書き＆印刷シート対応のライティング、助詞・活用の苦手克服がすべて揃っています。</p>
               </div>
@@ -498,7 +842,7 @@
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-lg font-bold">2. 実践で使いこなす</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">5機能</span>
+                  <span class="theme-accent-pill px-2.5 py-0.5 rounded-full font-bold text-[11px]">5機能</span>
                 </div>
                 <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">AIとのロールプレイ会話、母国語からパッと口に出す瞬間スピーキング、旅行や暮らしのシチュエーション別表現、ビジネス敬語、AI日記添削までアウトプットを徹底強化。</p>
               </div>
@@ -537,7 +881,7 @@
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-lg font-bold">3. JLPT 完全対策</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">N1〜N5 対応</span>
+                  <span class="theme-accent-pill px-2.5 py-0.5 rounded-full font-bold text-[11px]">N1〜N5 対応</span>
                 </div>
                 <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">「勉強方法から選ぶ」「レベルから選ぶ」の2通りで迷わずアクセス。語彙・文法・穴埋め・読解・聴解から本番形式の模擬試験までこれ1つで完結します。</p>
               </div>
@@ -575,7 +919,7 @@
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-lg font-bold">4. 毎日楽しく続ける</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#F4F4F5] font-bold text-[11px] text-[#52525B]">毎日更新</span>
+                  <span class="theme-accent-pill px-2.5 py-0.5 rounded-full font-bold text-[11px]">毎日更新</span>
                 </div>
                 <p class="text-[#52525B] leading-relaxed text-xs sm:text-sm">やさしい日本語ニュース・週1お題アンケート・動画・コラムに加え、マイリスト・スマート復習・スマホ待受ウィジェットで「自然と開く」習慣を作ります。</p>
               </div>
@@ -598,7 +942,7 @@
           <p class="text-xs text-[#A1A1AA] font-semibold">まずは14日間、すべての機能を無料でお試し</p>
           <p class="text-lg sm:text-xl font-bold">自分のレベルに合ったステージから、今日すぐ始められます</p>
         </div>
-        <button onclick="setMode('member')" class="px-7 py-3.5 rounded-full bg-white hover:bg-[#F4F4F5] text-[#18181B] text-sm font-bold shrink-0">フリートライアルへ進む →</button>
+        <button onclick="setMode('member')" class="theme-accent-btn px-7 py-3.5 rounded-full text-sm font-bold shrink-0">フリートライアルへ進む →</button>
       </section>
 
       <!-- 3. 使い方 ＆ こだわりポイント (#lp-howto — Detailed Feature Walkthroughs with Visual Mini-UIs!) -->
@@ -666,7 +1010,7 @@
               </div>
             </div>
             <div class="md:col-span-7 space-y-3">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 01</span>
+              <span class="theme-accent-pill inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 01</span>
               <h3 class="text-lg sm:text-xl font-bold leading-snug">読めない漢字は、画面に「手書き」ですぐ調べられる</h3>
               <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                 街の看板やテキストで「読み方がわからない漢字」に出会っても大丈夫。検索バー右端の鉛筆ボタンから、<strong>正方形のマス目に指やマウスでなぞるだけ</strong>で意味と読み方を一発検索できます。書き順が少し違っても候補が出て、<strong>「図」「書」「館」と1文字ずつ続けて熟語検索</strong>や、画数が多い漢字を<strong>部首から探す</strong>ことも可能です。
@@ -678,7 +1022,7 @@
           <!-- POINT 02: 3パターン表現変換 -->
           <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
             <div class="md:col-span-7 space-y-3 order-2 md:order-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 02</span>
+              <span class="theme-accent-pill inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 02</span>
               <h3 class="text-lg sm:text-xl font-bold leading-snug">「これ、日本語で何と言う？」を3つの丁寧さで一気に聞き比べ</h3>
               <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                 教科書どおりの日本語だけでは、「友だちには硬すぎる」「先生や上司には少し失礼かも…」と迷ってしまうもの。ホーム画面から母国語で入力するだけで、<strong>「丁寧（ビジネス・先生）」「ふつう（日常）」「カジュアル（友だち）」の3パターン</strong>を瞬時に並べて表示。相手との距離感にぴったりの生きた表現が自然と身につきます。
@@ -722,7 +1066,7 @@
               </div>
             </div>
             <div class="md:col-span-7 space-y-3">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 03</span>
+              <span class="theme-accent-pill inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 03</span>
               <h3 class="text-lg sm:text-xl font-bold leading-snug">保存した単語はぜんぶ自動連動。他アプリの単語帳も1クリック移行</h3>
               <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                 テキスト・辞書・ニュース・JLPT問題で「覚えておきたい」と思った言葉をタップして保存するだけで、マイページ左上の<strong>マイリスト</strong>に一元集約。さらに<strong>忘却曲線アルゴリズム</strong>が「そろそろ忘れそう」なタイミングを自動計算して出題します。すでに <strong>Anki や Quizlet</strong> で作っている単語帳も、マイリストから1クリックでそのまま移行できるので乗り換えも安心です。
@@ -733,7 +1077,7 @@
           <!-- POINT 04: なぞり書き＆印刷PDF -->
           <div class="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
             <div class="md:col-span-7 space-y-3 order-2 md:order-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 04</span>
+              <span class="theme-accent-pill inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 04</span>
               <h3 class="text-lg sm:text-xl font-bold leading-snug">画面で「なぞり書き」も、紙の「印刷練習シート」も両方できる</h3>
               <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                 ひらがな・カタカナ・漢字は、画面上で正しい書き順をアニメーションで確認しながら指やペンでなぞって練習できます。さらに「やっぱり紙と鉛筆でしっかり書きたい！」という方のために、<strong>そのまま印刷できる練習用PDFシート</strong>も完備。お子さまから大人の学び直しまで対応します。
@@ -770,7 +1114,7 @@
               </div>
             </div>
             <div class="md:col-span-7 space-y-3">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 05</span>
+              <span class="theme-accent-pill inline-block px-3 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold tracking-wider">こだわり POINT 05</span>
               <h3 class="text-lg sm:text-xl font-bold leading-snug">待受ウィジェット ＆ 毎日コンテンツで「無理なく続く」</h3>
               <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                 「勉強しよう」と気合を入れなくても大丈夫。<strong>スマホの待受ウィジェット</strong>を設定しておけば、スマホを開くたびにマイリストの単語が1つ目に飛び込んできます。さらに毎日更新のやさしい日本語ニュースと1行お題ボードで、移動時間の3分が楽しい習慣に変わります。
@@ -864,12 +1208,12 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <p class="font-bold">スタンダードプラン</p>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#18181B] text-white">14日間無料</span>
+                <span class="theme-accent-pill text-[10px] font-bold px-2 py-0.5 rounded bg-[#18181B] text-white">14日間無料</span>
               </div>
               <p class="text-2xl font-bold">¥800 <span class="text-xs font-normal text-[#71717A]">/ 月〜（年額割あり）</span></p>
               <p class="text-[#52525B] leading-relaxed">基礎・実践・JLPT全35教材・メディア・マイページ・広告ゼロですべて使い放題。</p>
             </div>
-            <button onclick="setMode('member')" class="w-full py-2.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white font-bold">フリートライアルを始める →</button>
+            <button onclick="setMode('member')" class="theme-accent-btn w-full py-2.5 rounded-full bg-[#18181B] hover:bg-[#27272A] text-white font-bold">フリートライアルを始める →</button>
           </div>
 
           <div class="rounded-2xl border border-[#E4E4E7] p-6 flex flex-col justify-between gap-4">
@@ -1511,7 +1855,7 @@
                     <span>${pct}%</span>
                   </div>
                   <div class="h-1.5 rounded-full bg-[#F4F4F5] overflow-hidden">
-                    <div class="h-full rounded-full ${picked ? 'bg-[#18181B]' : 'bg-[#A1A1AA]'}" style="width:${pct}%"></div>
+                    <div class="h-full rounded-full ${picked ? 'theme-accent-bar' : 'bg-[#4D648D]/55'}" style="width:${pct}%"></div>
                   </div>
                 </div>
               `;
@@ -1525,20 +1869,96 @@
     // Center-mode Infinite Peek Carousel (Home — Clean Category Labels; NEW separated into footer strip!)
     const HOME_SLIDES = {
       ja: [
-        { tag: "毎日ニュース", isNew: true, sub: "やさしい日本語ニュース・音声＆クイズつき", title: "コンビニの新しいセルフレジ、使い方が話題に", foot: "12/01 更新 ｜ レベル切替・音声つき", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
-        { tag: "ブログ・コラム", isNew: true, sub: "何が違う？ニュアンス徹底比較", title: "「了解しました」vs「承知しました」", foot: "12/01 更新 ｜ 表現の使い分け", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
-        { tag: "YouTube 動画", isNew: true, sub: "聞き流し・シャドーイング動画", title: "「大丈夫です」のリアルな使い分け 4選", foot: "11/30 更新 ｜ 音声＋字幕つき", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
-        { tag: "先週のアンケート結果発表", isNew: true, sub: "投票 128件 ｜ お題：一番好きな日本の食べ物は？", title: "1位 ラーメン 44% ／ 2位 寿司 31%", foot: "毎週月曜に結果発表＆新しいお題を公開！", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
-        { tag: "おすすめ機能", isNew: false, sub: "スマホを開くたびに自動で1語インプット", title: "待受ウィジェットで単語を毎日1回チェック", foot: "設定は30秒 ｜ iPhone・Android対応", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
+        { key: "news", tag: "毎日ニュース", isNew: true, sub: "やさしい日本語ニュース・音声＆クイズつき", title: "コンビニの新しいセルフレジ、使い方が話題に", foot: "12/01 更新 ｜ レベル切替・音声つき", action: () => openHub('media') },
+        { key: "blog", tag: "ブログ・コラム", isNew: true, sub: "何が違う？ニュアンス徹底比較", title: "「了解しました」vs「承知しました」", foot: "12/01 更新 ｜ 表現の使い分け", action: () => openHub('media') },
+        { key: "youtube", tag: "YouTube 動画", isNew: true, sub: "聞き流し・シャドーイング対応 ｜ 日英字幕つき", title: "ネイティブが毎日使う自然な相づち 10選", foot: "12/01 公開 ｜ リアル会話リスニング", action: () => openHub('media') },
+        { key: "poll", tag: "先週のアンケート結果発表", isNew: true, sub: "投票 128件 ｜ お題：一番好きな日本の食べ物は？", title: "1位 ラーメン 44% ／ 2位 寿司 31%", foot: "毎週月曜に結果発表＆新しいお題を公開！", action: () => openHub('media') },
+        { key: "feature", tag: "おすすめ機能", isNew: false, sub: "スマホを開くたびに自動で1語インプット", title: "待受ウィジェットで単語を毎日1回チェック", foot: "設定は30秒 ｜ iPhone・Android対応", action: () => { openModal('modal-settings'); switchSetTab('notif'); } },
+        { key: "insta", tag: "Instagram", isNew: true, sub: "1日30秒で生きた日本語をインプット", title: "公式Instagramで毎日30秒の日本語リール", foot: "毎日更新中 ｜ 公式アカウントをフォロー →", action: () => alert('公式Instagramアカウントを開きます') }
       ],
       en: [
-        { tag: "Daily News", isNew: true, sub: "Easy Japanese news with audio & quiz", title: "New convenience store self-checkouts spark buzz", foot: "Updated 12/01 ｜ Level switch & audio", theme: "bg-[#27272A] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#18181B] text-[#E4E4E7]", icon: "news", action: () => openHub('media') },
-        { tag: "Blog & Columns", isNew: true, sub: "What's the difference? Nuance guide", title: "「了解しました」vs「承知しました」", foot: "Updated 12/01 ｜ Real-life usage", theme: "bg-[#3F3F46] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#27272A] text-[#E4E4E7]", icon: "blog", action: () => openHub('media') },
-        { tag: "YouTube Videos", isNew: true, sub: "Listening & shadowing videos", title: "4 real-life ways to use 「大丈夫です」", foot: "Updated 11/30 ｜ Audio & subtitles", theme: "bg-[#18181B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-black/40 text-[#D4D4D8]", icon: "video", action: () => openHub('media') },
-        { tag: "Last Week's Poll Results", isNew: true, sub: "128 votes ｜ Favorite Japanese food?", title: "#1 Ramen 44% ／ #2 Sushi 31%", foot: "New poll & results every Monday!", theme: "bg-[#52525B] text-white", badge: "bg-white text-[#18181B]", footBg: "bg-[#3F3F46] text-[#F4F4F5]", icon: "board", action: () => openHub('media') },
-        { tag: "Featured Tool", isNew: false, sub: "Review 1 word every time you unlock your phone", title: "Set up your Lock Screen Vocabulary Widget", foot: "30-second setup ｜ iPhone & Android", theme: "bg-[#E4E4E7] text-[#18181B] border border-[#D4D4D8]", badge: "bg-[#18181B] text-white", footBg: "bg-[#D4D4D8]/80 text-[#18181B]", icon: "cards", action: () => { openModal('modal-settings'); switchSetTab('notif'); } }
+        { key: "news", tag: "Daily News", isNew: true, sub: "Easy Japanese news with audio & quiz", title: "New convenience store self-checkouts spark buzz", foot: "Updated 12/01 ｜ Level switch & audio", action: () => openHub('media') },
+        { key: "blog", tag: "Blog & Columns", isNew: true, sub: "What's the difference? Nuance guide", title: "「了解しました」vs「承知しました」", foot: "Updated 12/01 ｜ Real-life usage", action: () => openHub('media') },
+        { key: "youtube", tag: "YouTube Videos", isNew: true, sub: "Listening & shadowing ｜ JP & EN subtitles", title: "10 Natural Japanese Reactions Natives Use Daily", foot: "New 12/01 ｜ Real conversation audio", action: () => openHub('media') },
+        { key: "poll", tag: "Last Week's Poll Results", isNew: true, sub: "128 votes ｜ Favorite Japanese food?", title: "#1 Ramen 44% ／ #2 Sushi 31%", foot: "New poll & results every Monday!", action: () => openHub('media') },
+        { key: "feature", tag: "Featured Tool", isNew: false, sub: "Review 1 word every time you unlock your phone", title: "Set up your Lock Screen Vocabulary Widget", foot: "30-second setup ｜ iPhone & Android", action: () => { openModal('modal-settings'); switchSetTab('notif'); } },
+        { key: "insta", tag: "Instagram", isNew: true, sub: "Pick up real Japanese in 30 seconds a day", title: "Follow Instagram for Daily 30s Japanese Reels", foot: "Updated daily ｜ Follow our official account →", action: () => alert('Opening official Instagram account') }
       ]
     };
+
+    function renderFinalBannerSlide(s, cardH, isSp, isTab) {
+      const titleSize = isSp ? 'text-base' : (isTab ? 'text-xl' : 'text-2xl');
+
+      // 3. YouTube: Indigo Navy + Red Badge & Hairline + Background B (4 Corner L-Brackets)
+      if (s.key === 'youtube') {
+        const ytIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+        return `
+          <div class="cc-card flex flex-col justify-between ${cardH}" style="background:linear-gradient(135deg,#283655 0%,#1A2338 100%); color:#FFFFFF;">
+            <div class="pointer-events-none absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-white/45 z-10"></div>
+            <div class="pointer-events-none absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-white/45 z-10"></div>
+            <div class="pointer-events-none absolute bottom-12 left-3.5 w-5 h-5 border-b-2 border-l-2 border-white/45 z-10"></div>
+            <div class="pointer-events-none absolute bottom-12 right-3.5 w-5 h-5 border-b-2 border-r-2 border-white/45 z-10"></div>
+            <div class="flex-1 px-5 sm:px-7 py-5 sm:py-7 flex flex-col items-center justify-center text-center relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold text-white" style="background:#E02B36;">${ytIcon}<span>${s.tag}</span></span>
+              <h2 class="${titleSize} font-extrabold leading-snug tracking-tight mt-2.5 max-w-lg">${s.title}</h2>
+              <div class="w-10 h-0.5 mt-2.5" style="background:#E02B36;"></div>
+              <p class="text-[11px] sm:text-xs mt-2 font-medium tracking-wide" style="color:#D0E1F9;">${s.sub}</p>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10 border-t border-black/5" style="background:#EEF3FA; color:#283655;">
+              <span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white" style="background:#E02B36;">NEW</span>
+              <span>${s.foot}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. Instagram: IG-5 Sunset Gradient + Inner Frame + 1.5px Seamless Gradient Outer Border around White Footer
+      if (s.key === 'insta') {
+        const igSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
+        return `
+          <div class="cc-card flex flex-col justify-between ${cardH} p-[1.5px]" style="background:linear-gradient(135deg,#7A2E9E 0%,#CF366C 55%,#E66A43 100%); color:#FFFFFF;">
+            <div class="relative flex-1 flex flex-col items-center justify-center text-center py-5 sm:py-7 px-5 sm:px-7">
+              <div class="pointer-events-none absolute inset-3 border border-white/30"></div>
+              <span class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold bg-white" style="color:#9E1F4E;">${igSvg}<span>${s.tag}</span></span>
+              <p class="relative z-10 text-[11px] sm:text-xs opacity-95 mt-2.5 font-medium tracking-wide">${s.sub}</p>
+              <h2 class="relative z-10 ${titleSize} font-extrabold leading-snug tracking-tight mt-1.5 max-w-lg">${s.title}</h2>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10" style="background:#FFFFFF; color:#9E1F4E;">
+              <span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white" style="background:#CF366C;">NEW</span>
+              <span>${s.foot}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 1. News (D Spotlight), 2. Blog (E Polygon), 4. Poll (C Pinstripe + Left Bar), 5. Feature (C Pinstripe)
+      const pals = {
+        news:    { style: 'minimal', bgCls: 'cc-bg-spotlight', grad: 'linear-gradient(135deg, #169691 0%, #0E6D6B 100%)', badgeBg: '#FFFFFF', badgeInk: '#0E6D6B', barHex: '#FF9F43', footBg: '#0F7471', footInk: '#F0FAFA', newBg: '#FF9F43', newInk: '#1A2433' },
+        blog:    { style: 'minimal', bgCls: 'cc-bg-polygon',   grad: 'linear-gradient(135deg, #1E63B5 0%, #123E7C 100%)', badgeBg: '#E03C72', badgeInk: '#FFFFFF', barHex: '#E03C72', footBg: '#164B8E', footInk: '#F5F8FF', newBg: '#E03C72', newInk: '#FFFFFF' },
+        poll:    { style: 'sidebar', bgCls: 'cc-bg-pinstripe', grad: 'linear-gradient(135deg, #EA733B 0%, #C95522 100%)', badgeBg: '#FFE66D', badgeInk: '#1E1F26', barHex: '#FFE66D', footBg: '#C7531F', footInk: '#FFF8F0', newBg: '#FFE66D', newInk: '#1E1F26' },
+        feature: { style: 'clean',   bgCls: 'cc-bg-pinstripe', grad: 'linear-gradient(135deg, #1B4D6B 0%, #113247 100%)', badgeBg: '#4ECDC4', badgeInk: '#0D2A3B', barHex: '#4ECDC4', footBg: '#E8F1F6', footInk: '#1B4D6B', newBg: '#169691', newInk: '#FFFFFF' }
+      };
+      const pal = pals[s.key] || pals.news;
+      const isSide = pal.style === 'sidebar';
+      const decor = isSide ? `<div class="pointer-events-none absolute left-0 top-0 bottom-0 w-1.5 z-10" style="background:${pal.barHex};"></div>` : '';
+      const alignCls = isSide ? 'items-start text-left px-7 sm:px-9' : 'items-center text-center px-5 sm:px-7';
+      const minRule = pal.style === 'minimal' ? `<div class="w-10 h-0.5 mt-2.5" style="background:${pal.barHex};"></div>` : '';
+      return `
+        <div class="cc-card ${pal.bgCls} flex flex-col justify-between ${cardH}" style="background:${pal.grad}; color:#FFFFFF;">
+          ${decor}
+          <div class="py-5 sm:py-7 ${alignCls} flex-1 flex flex-col justify-center relative z-10">
+            <span class="px-3 py-1 text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-2xs" style="background:${pal.badgeBg}; color:${pal.badgeInk};">${s.tag}</span>
+            <h2 class="${titleSize} font-extrabold leading-snug tracking-tight mt-2.5 max-w-lg">${s.title}</h2>
+            ${minRule}
+            <p class="text-[11px] sm:text-xs opacity-90 mt-2 font-medium tracking-wide">${s.sub}</p>
+          </div>
+          <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10 border-t border-white/10" style="background:${pal.footBg}; color:${pal.footInk};">
+            ${s.isNew ? `<span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none" style="background:${pal.newBg}; color:${pal.newInk};">NEW</span>` : ''}
+            <span>${s.foot}</span>
+          </div>
+        </div>
+      `;
+    }
 
     const CC_CLONES = 2;
     let ccTrackIdx = CC_CLONES;
@@ -1580,18 +2000,7 @@
 
       track.innerHTML = items.map((it, domIdx) => `
         <div class="cc-slide" data-dom="${domIdx}" onclick="clickHomeSlide(${domIdx})">
-          <div class="cc-card ${it.s.theme} flex flex-col justify-between ${isSp ? 'min-h-[168px]' : 'min-h-[220px]'}">
-            <div class="p-5 sm:p-7 flex-1 flex flex-col items-center justify-center text-center relative">
-              <div class="absolute right-4 top-4 opacity-20 scale-150 pointer-events-none">${ICONS[it.s.icon]}</div>
-              <span class="px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide ${it.s.badge}">${it.s.tag}</span>
-              <p class="text-[11px] sm:text-xs opacity-80 mt-2.5 font-medium">${it.s.sub}</p>
-              <h2 class="${isSp ? 'text-base' : (isTab ? 'text-xl' : 'text-2xl')} font-extrabold leading-snug mt-1.5 max-w-lg">${it.s.title}</h2>
-            </div>
-            <div class="${it.s.footBg} px-4 py-2 flex items-center justify-center gap-2 text-[11px] font-semibold tracking-wide">
-              ${it.s.isNew ? `<span class="px-1.5 py-0.5 rounded bg-white text-[#18181B] text-[9px] font-extrabold tracking-wider leading-none">NEW</span>` : ''}
-              <span>${it.s.foot}</span>
-            </div>
-          </div>
+          ${renderFinalBannerSlide(it.s, isSp ? 'min-h-[172px]' : 'min-h-[224px]', isSp, isTab)}
         </div>
       `).join('');
 
@@ -1654,7 +2063,7 @@
 
       const realIdx = ((ccTrackIdx - CC_CLONES) % n + n) % n;
       document.querySelectorAll('.cc-dot').forEach((d, i) => {
-        d.className = `cc-dot-core cc-dot ${i === realIdx ? 'bg-[#18181B] scale-110' : 'bg-[#D4D4D8]'}`;
+        d.className = `cc-dot-core cc-dot ${i === realIdx ? 'cc-dot-active' : 'cc-dot-idle'}`;
       });
     }
 
@@ -1999,7 +2408,7 @@
               <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="px-2 py-0.5 rounded bg-[#F4F4F5] border border-[#D4D4D8] text-[10px] font-bold text-[#3F3F46] shrink-0">${isJa ? '週1回' : 'Weekly'}</span>
+                    <span class="theme-accent-pill px-2 py-0.5 rounded text-[10px] font-bold shrink-0">${isJa ? '週1回' : 'Weekly'}</span>
                     <span class="font-bold text-sm truncate">${isJa ? '今週のお題：行ってみたい場所は？' : "Weekly Poll: Where to visit?"}</span>
                   </div>
                   <button onclick="openHub('media')" class="px-2 py-1.5 rounded-lg font-bold text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] shrink-0 transition">${isJa ? '結果・一覧 →' : 'Results →'}</button>
@@ -2017,11 +2426,11 @@
               <!-- Exact approved "前回の続きから" card right next to Weekly Topic & Poll! -->
               <div role="button" tabindex="0" onclick="openLesson()" class="cursor-pointer text-left bg-white rounded-2xl border-2 border-[#18181B] p-5 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition">
                 <div class="space-y-1 min-w-0">
-                  <span class="inline-block px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? '前回の続きから' : 'Continue Learning'}</span>
+                  <span class="theme-accent-pill inline-block px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? '前回の続きから' : 'Continue Learning'}</span>
                   <p class="font-bold text-sm sm:text-base truncate">${isJa ? 'テキスト Stage 4-1（進捗 72%）' : 'Textbook Stage 4-1 (72%)'}</p>
                   <p class="text-[#52525B] truncate">${isJa ? '「ちょっと待ってください」を再開' : 'Resume "Chotto matte kudasai"'}</p>
                 </div>
-                <span class="w-11 h-11 rounded-full bg-[#18181B] text-white flex items-center justify-center shrink-0">
+                <span class="theme-accent-btn w-11 h-11 rounded-full bg-[#18181B] text-white flex items-center justify-center shrink-0">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                 </span>
               </div>
@@ -2107,7 +2516,7 @@
                     <p class="text-xs text-[#52525B] mt-1 flex flex-wrap items-center gap-2">
                       <span><strong class="text-[#18181B]">${t('streakText')}</strong></span>
                       <span class="text-[#D4D4D8]">／</span>
-                      <span>${t('ptsText')} <button onclick="openModal('modal-settings'); switchSetTab('plan')" class="font-bold text-[#18181B] underline hover:opacity-70 transition">240 pt</button></span>
+                      <span>${t('ptsText')} <button onclick="openModal('modal-settings'); switchSetTab('plan')" class="theme-accent-pill px-2 py-0.5 rounded-full text-[11px] font-extrabold hover:opacity-90 transition">240 pt</button></span>
                       <span class="text-[#D4D4D8]">／</span>
                       <span>${t('goalLbl')}：<strong class="text-[#18181B]">${t('goalVal')}</strong></span>
                     </p>
@@ -2133,7 +2542,7 @@
                       : [['1週',55],['2週',75],['3週',68],['4週',92]]
                     ).map(([lbl, pct]) => `
                       <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-                        <div class="w-full max-w-[32px] rounded-t-md bg-[#27272A] transition-all" style="height:${pct}%"></div>
+                        <div class="w-full max-w-[32px] rounded-t-md transition-all ${pct >= 90 ? 'theme-accent-bar' : 'theme-chart-bar'}" style="height:${pct}%"></div>
                         <span class="text-[10px] font-semibold text-[#71717A]">${lbl}</span>
                       </div>
                     `).join('')}
@@ -2145,11 +2554,11 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <button onclick="openLesson()" class="text-left p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] transition space-y-1.5">
                   <div class="flex justify-between items-center"><span class="font-bold">${t('prog1')}</span><span class="font-bold">72% ›</span></div>
-                  <div class="h-2 rounded-full bg-[#E4E4E7]"><div class="h-full bg-[#27272A] rounded-full" style="width:72%"></div></div>
+                  <div class="h-2 rounded-full theme-prog-track"><div class="h-full theme-prog-fill rounded-full" style="width:72%"></div></div>
                 </button>
                 <button onclick="openLesson()" class="text-left p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E4E4E7] hover:border-[#18181B] transition space-y-1.5">
                   <div class="flex justify-between items-center"><span class="font-bold">${t('prog2')}</span><span class="font-bold">10% ›</span></div>
-                  <div class="h-2 rounded-full bg-[#E4E4E7]"><div class="h-full bg-[#27272A] rounded-full" style="width:10%"></div></div>
+                  <div class="h-2 rounded-full theme-prog-track"><div class="h-full theme-prog-fill rounded-full" style="width:10%"></div></div>
                 </button>
               </div>
 
@@ -2780,7 +3189,7 @@
           <button onclick="openHub('${hub}')" class="text-xs font-bold text-[#52525B] hover:text-[#18181B]">${backLabel}</button>
 
           <!-- Topmost "前回の続きから" Bar right after opening ANY category item! -->
-          <div class="bg-[#18181B] text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div class="resume-hero-bar bg-[#18181B] text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
             <div class="space-y-1">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold tracking-wider">${isJa ? '前回の続きから' : 'Continue Learning'}</span>
               <h2 class="text-base sm:text-lg font-bold">${m.resumeTitle}</h2>
