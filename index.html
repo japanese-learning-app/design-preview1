@@ -47,6 +47,9 @@
       width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
       border-radius: 9999px; cursor: pointer; background: transparent; border: 0; padding: 0;
     }
+    @media (max-width: 639px) {
+      .cc-dot-btn { width: 28px; height: 28px; }
+    }
     .cc-dot-btn:hover .cc-dot-core { background-color: #71717A; }
     .cc-dot-core { width: 10px; height: 10px; border-radius: 9999px; transition: all 0.2s ease; display: block; }
     /* Square Kanji Handwriting Pad & Tablet Note Pad */
@@ -520,7 +523,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
             <input id="search-g" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
-            <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
+            <div class="hidden sm:flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
               <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
@@ -571,7 +574,7 @@
             <span data-i18n="langLabel">日本語</span>
           </button>
           <!-- Chat Shortcut (Shown ONLY for Teacher! Linked students access Chat inside Lessons tab) -->
-          <button id="pc-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" title="生徒チャット" class="coming-soon-icon-btn hidden relative w-10 h-10 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+          <button id="pc-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" class="coming-soon-icon-btn hidden relative w-10 h-10 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             <span id="pc-chat-badge" class="notif-dot">4</span>
           </button>
@@ -594,7 +597,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
               <span data-i18n="langLabel">日本語</span>
             </button>
-            <button id="tab-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" title="生徒チャット" class="coming-soon-icon-btn hidden relative w-11 h-11 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+            <button id="tab-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" class="coming-soon-icon-btn hidden relative w-11 h-11 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
               <span id="tab-chat-badge" class="notif-dot">4</span>
             </button>
@@ -625,20 +628,20 @@
         </form>
       </div>
 
-      <!-- MOBILE HEADER (Member/Student: Left 3-line drawer + Centered Title + Clean Empty Right! / Teacher: Left Title + Right Chat & Gear!) -->
-      <div class="md:hidden px-3.5 pt-2 pb-2.5 space-y-2">
+      <!-- MOBILE HEADER (Plan A Slim: Compact header + thin 1-row search bar) -->
+      <div class="md:hidden px-3 pt-1.5 pb-2 space-y-1.5">
         <div id="mob-top-row" class="flex items-center justify-between gap-2">
-          <div id="mob-left-slot" class="w-9 flex items-center">
-            <button id="mob-drawer-btn" onclick="openMobDrawer()" aria-label="メニュー" class="relative w-9 h-9 rounded-xl hover:bg-[#F4F4F5] flex items-center justify-center text-[#18181B]">
+          <div id="mob-left-slot" class="w-8 flex items-center">
+            <button id="mob-drawer-btn" onclick="openMobDrawer()" aria-label="メニュー" class="relative w-8 h-8 rounded-xl hover:bg-[#F4F4F5] flex items-center justify-center text-[#18181B]">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
               <span id="mob-drawer-badge" class="hidden notif-dot">1</span>
             </button>
           </div>
           <a href="#" onclick="openHub('home'); return false;" class="flex items-center justify-center gap-1.5 text-[#18181B] no-underline">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             <span id="mob-brand-title" class="text-sm font-bold tracking-tight">日本語アプリ</span>
           </a>
-          <div id="mob-right-slot" class="flex items-center justify-end gap-1 min-w-[36px]">
+          <div id="mob-right-slot" class="flex items-center justify-end gap-1 min-w-[32px]">
             <!-- Teacher ONLY: Mobile Chat & Gear (Member & Student have zero clutter on right!) -->
             <button id="mob-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" aria-label="チャット" class="coming-soon-icon-btn hidden relative w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] items-center justify-center text-[#18181B]">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
@@ -650,14 +653,14 @@
           </div>
         </div>
 
-        <!-- Row 2: Full-width Search Bar with 3-icon toolbar (Pencil / Camera / Mic) + Search trigger -->
+        <!-- Row 2: Slim Full-width Search Bar (3 disabled icons hidden on narrow mobile for spacious input) -->
         <div id="mob-search-row">
-          <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-m').value); return false;" class="flex items-center rounded-full border-2 border-[#27272A] bg-white pl-3 pr-1.5 py-1 gap-1.5">
+          <form onsubmit="event.preventDefault(); openDictModal(document.getElementById('search-m').value); return false;" class="flex items-center rounded-full border border-[#27272A] bg-white pl-3 pr-1 py-0.5 gap-1.5">
             <button type="submit" aria-label="検索" class="p-0.5 text-[#27272A] shrink-0">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
             <input id="search-m" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語）" class="w-full min-w-0 text-xs bg-transparent outline-none placeholder-[#71717A]" />
-            <div class="flex items-center gap-0.5 pl-1 border-l border-[#E4E4E7] shrink-0">
+            <div class="hidden sm:flex items-center gap-0.5 pl-1 border-l border-[#E4E4E7] shrink-0">
               <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5]">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
@@ -1354,7 +1357,7 @@
     </div>
 
     <!-- VIEW B: LOGGED-IN HUB -->
-    <div id="view-app-hub" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-7">
+    <div id="view-app-hub" class="hidden max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-7">
       <div id="hub-stage"></div>
     </div>
 
@@ -1593,6 +1596,7 @@
       pen: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
       target: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>`,
       aiChat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
+      rephraseBulb: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
       scene: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path></svg>`,
       three: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`,
       brief: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`,
@@ -1621,7 +1625,7 @@
         searchPh: "単語検索（日本語・読み方・英語で検索）",
         tabHome: "ホーム", tabBasics: "基礎", tabPractice: "実践", tabJlpt: "JLPT", tabMedia: "メディア", tabLessons: "授業", tabStudents: "生徒管理", tabMypage: "マイページ",
         home3Title: "これ、日本語で何と言う？", home3Sub: "母国語で送ると「丁寧・ふつう・カジュアル」の3パターンで返答します",
-        home3Ph: "例：I'll be 5 minutes late. / ちょっと遅れます", home3Btn: "3パターンで変換",
+        home3Ph: "例：I'll be 5 minutes late. / ちょっと遅れます", home3Btn: "言い換える",
         home3L1: "丁寧（先生・ビジネス）", home3L2: "ふつう（日常の丁寧語）", home3L3: "カジュアル（友だち）",
         homePickupLbl: "今日のピックアップ：何が違う？", homeBoardLbl: "今日のお題ボード", homeBoardTopic: "お題：日本で一番行ってみたい場所は？",
         homeBoardPh: "日本語で1行書いてみよう…", homeBoardPost: "投稿", homeBoardMore: "お題ボードを見る →",
@@ -1701,7 +1705,7 @@
         searchPh: "Search words (Japanese, reading, or English)",
         tabHome: "Home", tabBasics: "Basics", tabPractice: "Practice", tabJlpt: "JLPT", tabMedia: "Media", tabLessons: "Lessons", tabStudents: "Students", tabMypage: "My Page",
         home3Title: "How do you say this in Japanese?", home3Sub: "Type in your language to get Polite, Standard, and Casual Japanese instantly.",
-        home3Ph: "e.g., I'll be 5 minutes late.", home3Btn: "Show 3 Styles",
+        home3Ph: "e.g., I'll be 5 minutes late.", home3Btn: "Rephrase",
         home3L1: "Polite (Teachers / Business)", home3L2: "Standard (Everyday Polite)", home3L3: "Casual (Friends)",
         homePickupLbl: "Today's Pickup: What's the Difference?", homeBoardLbl: "Daily Topic Board", homeBoardTopic: "Topic: Where do you want to visit most in Japan?",
         homeBoardPh: "Write one line in Japanese...", homeBoardPost: "Post", homeBoardMore: "View Topic Board →",
@@ -1927,16 +1931,16 @@
             <div class="pointer-events-none absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-white/45 z-10"></div>
             <div class="pointer-events-none absolute bottom-12 left-3.5 w-5 h-5 border-b-2 border-l-2 border-white/45 z-10"></div>
             <div class="pointer-events-none absolute bottom-12 right-3.5 w-5 h-5 border-b-2 border-r-2 border-white/45 z-10"></div>
-            <div class="flex-1 px-5 sm:px-7 py-5 sm:py-7 flex flex-col items-center justify-center text-center relative z-10">
+            <div class="flex-1 px-4 sm:px-7 py-3.5 sm:py-7 flex flex-col items-center justify-center text-center relative z-10">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold text-white" style="background:#E02B36;">${ytIcon}<span>${s.tag}</span></span>
-              <h2 class="${titleSize} font-extrabold leading-snug tracking-tight mt-2.5 max-w-lg">${s.title}</h2>
-              <div class="w-10 h-0.5 mt-2.5" style="background:#E02B36;"></div>
-              <p class="text-[11px] sm:text-xs mt-2 font-medium tracking-wide" style="color:#D0E1F9;">${s.sub}</p>
+              <h2 class="${titleSize} font-extrabold leading-snug tracking-tight mt-2 sm:mt-2.5 max-w-lg">${s.title}</h2>
+              <div class="w-10 h-0.5 mt-2 sm:mt-2.5" style="background:#E02B36;"></div>
+              <p class="text-[11px] sm:text-xs mt-1.5 sm:mt-2 font-medium tracking-wide" style="color:#D0E1F9;">${s.sub}</p>
             </div>
-            <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10 border-t border-black/5" style="background:#EEF3FA; color:#283655;">
-              <span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white" style="background:#E02B36;">NEW</span>
-              <span>${s.foot}</span>
-              <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none" style="background:rgba(40,54,85,0.12); color:#283655;">${lang==='ja'?'準備中':'Coming Soon'}</span>
+            <div class="px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-bold tracking-wide relative z-10 border-t border-black/5" style="background:#EEF3FA; color:#283655;">
+              <span class="px-1.5 sm:px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white shrink-0 whitespace-nowrap" style="background:#E02B36;">NEW</span>
+              <span class="truncate min-w-0">${s.foot}</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none shrink-0 whitespace-nowrap" style="background:rgba(40,54,85,0.12); color:#283655;">${lang==='ja'?'準備中':'Coming Soon'}</span>
             </div>
           </div>
         `;
@@ -1947,16 +1951,16 @@
         const igSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>';
         return `
           <div class="cc-card flex flex-col justify-between ${cardH} p-[1.5px]" style="background:linear-gradient(135deg,#7A2E9E 0%,#CF366C 55%,#E66A43 100%); color:#FFFFFF;">
-            <div class="relative flex-1 flex flex-col items-center justify-center text-center py-5 sm:py-7 px-5 sm:px-7">
-              <div class="pointer-events-none absolute inset-3 border border-white/30"></div>
+            <div class="relative flex-1 flex flex-col items-center justify-center text-center py-3.5 sm:py-7 px-4 sm:px-7">
+              <div class="pointer-events-none absolute inset-2.5 sm:inset-3 border border-white/30"></div>
               <span class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 text-[10px] sm:text-[11px] font-extrabold bg-white" style="color:#9E1F4E;">${igSvg}<span>${s.tag}</span></span>
-              <p class="relative z-10 text-[11px] sm:text-xs opacity-95 mt-2.5 font-medium tracking-wide">${s.sub}</p>
-              <h2 class="relative z-10 ${titleSize} font-extrabold leading-snug tracking-tight mt-1.5 max-w-lg">${s.title}</h2>
+              <p class="relative z-10 text-[11px] sm:text-xs opacity-95 mt-2 sm:mt-2.5 font-medium tracking-wide">${s.sub}</p>
+              <h2 class="relative z-10 ${titleSize} font-extrabold leading-snug tracking-tight mt-1 sm:mt-1.5 max-w-lg">${s.title}</h2>
             </div>
-            <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10" style="background:#FFFFFF; color:#9E1F4E;">
-              <span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white" style="background:#CF366C;">NEW</span>
-              <span>${s.foot}</span>
-              <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none" style="background:rgba(207,54,108,0.12); color:#9E1F4E;">${lang==='ja'?'準備中':'Coming Soon'}</span>
+            <div class="px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-bold tracking-wide relative z-10" style="background:#FFFFFF; color:#9E1F4E;">
+              <span class="px-1.5 sm:px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white shrink-0 whitespace-nowrap" style="background:#CF366C;">NEW</span>
+              <span class="truncate min-w-0">${s.foot}</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none shrink-0 whitespace-nowrap" style="background:rgba(207,54,108,0.12); color:#9E1F4E;">${lang==='ja'?'準備中':'Coming Soon'}</span>
             </div>
           </div>
         `;
@@ -1972,21 +1976,21 @@
       const pal = pals[s.key] || pals.news;
       const isSide = pal.style === 'sidebar';
       const decor = isSide ? `<div class="pointer-events-none absolute left-0 top-0 bottom-0 w-1.5 z-10" style="background:${pal.barHex};"></div>` : '';
-      const alignCls = isSide ? 'items-start text-left px-7 sm:px-9' : 'items-center text-center px-5 sm:px-7';
-      const minRule = pal.style === 'minimal' ? `<div class="w-10 h-0.5 mt-2.5" style="background:${pal.barHex};"></div>` : '';
+      const alignCls = isSide ? 'items-start text-left px-5 sm:px-9' : 'items-center text-center px-4 sm:px-7';
+      const minRule = pal.style === 'minimal' ? `<div class="w-10 h-0.5 mt-2 sm:mt-2.5" style="background:${pal.barHex};"></div>` : '';
       return `
         <div class="cc-card ${pal.bgCls} flex flex-col justify-between ${cardH}" style="background:${pal.grad}; color:#FFFFFF;">
           ${decor}
-          <div class="py-5 sm:py-7 ${alignCls} flex-1 flex flex-col justify-center relative z-10">
+          <div class="py-3.5 sm:py-7 ${alignCls} flex-1 flex flex-col justify-center relative z-10">
             <span class="px-3 py-1 text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-2xs" style="background:${pal.badgeBg}; color:${pal.badgeInk};">${s.tag}</span>
-            <h2 class="${titleSize} font-extrabold leading-snug tracking-tight mt-2.5 max-w-lg">${s.title}</h2>
+            <h2 class="${titleSize} font-extrabold leading-snug tracking-tight mt-2 sm:mt-2.5 max-w-lg">${s.title}</h2>
             ${minRule}
-            <p class="text-[11px] sm:text-xs opacity-90 mt-2 font-medium tracking-wide">${s.sub}</p>
+            <p class="text-[11px] sm:text-xs opacity-90 mt-1.5 sm:mt-2 font-medium tracking-wide">${s.sub}</p>
           </div>
-          <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10 border-t border-white/10" style="background:${pal.footBg}; color:${pal.footInk};">
-            ${s.isNew ? `<span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none" style="background:${pal.newBg}; color:${pal.newInk};">NEW</span>` : ''}
-            <span>${s.foot}</span>
-            <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none" style="background:${s.key==='feature'?'rgba(27,77,107,0.14)':'rgba(255,255,255,0.22)'}; color:${s.key==='feature'?'#1B4D6B':'#FFFFFF'};">${lang==='ja'?'準備中':'Coming Soon'}</span>
+          <div class="px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-bold tracking-wide relative z-10 border-t border-white/10" style="background:${pal.footBg}; color:${pal.footInk};">
+            ${s.isNew ? `<span class="px-1.5 sm:px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none shrink-0 whitespace-nowrap" style="background:${pal.newBg}; color:${pal.newInk};">NEW</span>` : ''}
+            <span class="truncate min-w-0">${s.foot}</span>
+            <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none shrink-0 whitespace-nowrap" style="background:${s.key==='feature'?'rgba(27,77,107,0.14)':'rgba(255,255,255,0.22)'}; color:${s.key==='feature'?'#1B4D6B':'#FFFFFF'};">${lang==='ja'?'準備中':'Coming Soon'}</span>
           </div>
         </div>
       `;
@@ -2032,7 +2036,7 @@
 
       track.innerHTML = items.map((it, domIdx) => `
         <div class="cc-slide" data-dom="${domIdx}" onclick="clickHomeSlide(${domIdx})">
-          ${renderFinalBannerSlide(it.s, isSp ? 'min-h-[172px]' : 'min-h-[224px]', isSp, isTab)}
+          ${renderFinalBannerSlide(it.s, isSp ? 'min-h-[146px]' : 'min-h-[224px]', isSp, isTab)}
         </div>
       `).join('');
 
@@ -2376,7 +2380,7 @@
       if (hub === 'home') {
         const isJa = lang === 'ja';
         st.innerHTML = `
-          <div class="space-y-5">
+          <div class="space-y-2.5 sm:space-y-5">
 
             <!-- 【T-1】PC Teacher Quick Incoming Alert Bar -->
             ${currentMode === 'teacher' ? `
@@ -2389,12 +2393,19 @@
               </div>
             ` : ''}
 
-            <!-- BLOCK 1 (Coming Soon): これ、日本語で何と言う？ -->
-            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-3.5 sm:px-5 py-3 space-y-2.5 opacity-80">
-              <div class="flex flex-col lg:flex-row lg:items-center gap-2">
+            <!-- BLOCK 1 (Coming Soon + Mobile Plan A 1-Row Slim Bar): これ、日本語で何と言う？ -->
+            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-2.5 py-2 md:px-5 md:py-3 space-y-2.5 opacity-80">
+              <!-- Mobile (< md): Plan A 1-row slim bar -->
+              <div class="flex md:hidden items-center gap-1.5">
+                <span class="w-7 h-7 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.rephraseBulb.replace('width="20" height="20"', 'width="16" height="16"')}</span>
+                <input type="text" disabled placeholder="${isJa ? 'これ、日本語で何と言う？（準備中）' : 'How do you say this? (Coming Soon)'}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-[#F5F7FA] text-[11px] outline-none cursor-default" />
+                <button type="button" disabled class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#18181B] text-white text-[11px] font-bold shrink-0 opacity-60 cursor-default">${t('home3Btn')}</button>
+              </div>
+              <!-- Tablet & PC (md+): Full bar with title + badge -->
+              <div class="hidden md:flex flex-col lg:flex-row lg:items-center gap-2">
                 <div class="flex items-center justify-between lg:justify-start gap-2 shrink-0">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.aiChat}</span>
+                    <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.rephraseBulb}</span>
                     <span class="text-sm font-bold truncate">${t('home3Title')}</span>
                   </div>
                   <span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>
@@ -2424,7 +2435,7 @@
             </section>
 
             <!-- BLOCK 2: CENTER-MODE INFINITE PEEK CAROUSEL (Auto-slides every 3.5s, pauses on hover) -->
-            <section class="bg-white rounded-2xl border border-[#D4D4D8] py-6 overflow-hidden" onmouseenter="ccHover=true" onmouseleave="ccHover=false">
+            <section class="bg-white rounded-2xl border border-[#D4D4D8] py-3 sm:py-6 overflow-hidden" onmouseenter="ccHover=true" onmouseleave="ccHover=false">
               <div id="cc-viewport" class="cc-viewport">
                 <div id="cc-track" class="cc-track"></div>
                 <button id="cc-prev" onclick="moveHomeSlide(-1)" aria-label="${isJa ? '前へ' : 'Previous'}" class="cc-arrow">
@@ -2434,12 +2445,12 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
               </div>
-              <div id="cc-dots" class="flex items-center justify-center gap-0.5 mt-2"></div>
+              <div id="cc-dots" class="flex items-center justify-center gap-0.5 mt-1 sm:mt-2"></div>
             </section>
 
-            <!-- BLOCK 3: 今週のお題＆選択式アンケート（週1更新）＋ 前回の続きから (Tablet Portrait: spacious 1-col zero truncation / Tablet Landscape & PC: 2-col 50/50!) -->
-            <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-4 sm:p-5 space-y-3 opacity-80">
+            <!-- BLOCK 3: 今週のお題＆選択式アンケート（週1更新）＋ 前回の続きから (Mobile Plan A: Resume card first so Banner + Resume fit in first view!) -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-4 text-xs">
+              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-3.5 sm:p-5 space-y-2.5 sm:space-y-3 opacity-80">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="theme-accent-pill px-2 py-0.5 rounded text-[10px] font-bold shrink-0">${isJa ? '週1回' : 'Weekly'}</span>
@@ -2458,7 +2469,7 @@
               </div>
 
               <!-- Exact approved "前回の続きから" card right next to Weekly Topic & Poll! -->
-              <div role="button" tabindex="0" onclick="openLesson()" class="cursor-pointer text-left bg-white rounded-2xl border-2 border-[#18181B] p-5 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition">
+              <div role="button" tabindex="0" onclick="openLesson()" class="order-first lg:order-last cursor-pointer text-left bg-white rounded-2xl border-2 border-[#18181B] p-3.5 sm:p-5 flex items-center justify-between gap-3 hover:bg-[#FAFAFA] transition">
                 <div class="space-y-1 min-w-0">
                   <span class="theme-accent-pill inline-block px-2.5 py-0.5 rounded bg-[#18181B] text-white text-[10px] font-bold">${isJa ? '前回の続きから' : 'Continue Learning'}</span>
                   <p class="font-bold text-sm sm:text-base truncate">${isJa ? 'テキスト Stage 4-1（進捗 72%）' : 'Textbook Stage 4-1 (72%)'}</p>
