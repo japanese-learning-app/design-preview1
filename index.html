@@ -1596,7 +1596,7 @@
       pen: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
       target: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>`,
       aiChat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
-      rephraseBulb: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
+      rephraseSpeak: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16.5 7.5a4 4 0 0 1 0 5"/><path d="M19.2 5a7.5 7.5 0 0 1 0 10"/></svg>`,
       scene: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path></svg>`,
       three: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`,
       brief: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`,
@@ -2394,25 +2394,25 @@
             ` : ''}
 
             <!-- BLOCK 1 (Coming Soon + Mobile Plan A 1-Row Slim Bar): これ、日本語で何と言う？ -->
-            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-2.5 py-2 md:px-5 md:py-3 space-y-2.5 opacity-80">
+            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-2.5 py-2 md:px-5 md:py-3 space-y-2.5">
               <!-- Mobile (< md): Plan A 1-row slim bar -->
               <div class="flex md:hidden items-center gap-1.5">
-                <span class="w-7 h-7 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.rephraseBulb.replace('width="20" height="20"', 'width="16" height="16"')}</span>
+                <span class="w-7 h-7 rounded-lg bg-[#18181B] text-white flex items-center justify-center shrink-0">${ICONS.rephraseSpeak.replace('width="20" height="20"', 'width="16" height="16"')}</span>
                 <input type="text" disabled placeholder="${isJa ? 'これ、日本語で何と言う？（準備中）' : 'How do you say this? (Coming Soon)'}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-[#D4D4D8] bg-[#F5F7FA] text-[11px] outline-none cursor-default" />
-                <button type="button" disabled class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#18181B] text-white text-[11px] font-bold shrink-0 opacity-60 cursor-default">${t('home3Btn')}</button>
+                <button type="button" disabled class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#18181B] text-white text-[11px] font-bold shrink-0 cursor-default">${t('home3Btn')}</button>
               </div>
               <!-- Tablet & PC (md+): Full bar with title + badge -->
               <div class="hidden md:flex flex-col lg:flex-row lg:items-center gap-2">
                 <div class="flex items-center justify-between lg:justify-start gap-2 shrink-0">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.rephraseBulb}</span>
+                    <span class="w-8 h-8 rounded-lg bg-[#18181B] text-white flex items-center justify-center shrink-0">${ICONS.rephraseSpeak}</span>
                     <span class="text-sm font-bold truncate">${t('home3Title')}</span>
                   </div>
                   <span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>
                 </div>
                 <div class="flex flex-1 gap-2 min-w-0">
                   <input id="home-3-input" type="text" disabled placeholder="${t('home3Ph')}" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D8] bg-[#F5F7FA] text-xs sm:text-sm outline-none cursor-default" />
-                  <button type="button" disabled class="px-3 sm:px-4 py-2 min-h-[40px] rounded-xl bg-[#18181B] text-white text-xs font-bold shrink-0 opacity-60 cursor-default">${t('home3Btn')}</button>
+                  <button type="button" disabled class="px-3 sm:px-4 py-2 min-h-[40px] rounded-xl bg-[#18181B] text-white text-xs font-bold shrink-0 cursor-default">${t('home3Btn')}</button>
                 </div>
               </div>
               <div id="home-3-result" class="${home3Open ? '' : 'hidden'} pt-2 border-t border-[#E4E4E7] space-y-2">
