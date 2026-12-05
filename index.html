@@ -425,6 +425,35 @@
         linear-gradient(215deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.06) 18%, transparent 18.4%);
       pointer-events: none;
     }
+
+    /* Coming Soon / Disabled State & Mobile Horizontal Overflow Prevention */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .is-coming-soon {
+      opacity: 0.72 !important;
+      cursor: default !important;
+      pointer-events: none !important;
+      user-select: none !important;
+    }
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #E5EFFC !important;
+      color: #4D648D !important;
+      border: 1px solid #C5D6EE !important;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .coming-soon-icon-btn {
+      opacity: 0.35 !important;
+      cursor: default !important;
+      pointer-events: none !important;
+    }
   </style>
 </head>
 <body data-theme="p2" data-shape="hybrid" class="antialiased">
@@ -492,13 +521,13 @@
             </button>
             <input id="search-g" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-xs sm:text-sm bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
-              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+              <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" disabled aria-disabled="true" title="カメラ検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" disabled aria-disabled="true" title="音声検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
@@ -523,13 +552,13 @@
             </button>
             <input id="search-u" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1.5 border-l border-[#E4E4E7] shrink-0">
-              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-9 h-9 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+              <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="coming-soon-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-9 h-9 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" disabled aria-disabled="true" title="カメラ検索（準備中）" class="coming-soon-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-9 h-9 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+              <button type="button" disabled aria-disabled="true" title="音声検索（準備中）" class="coming-soon-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
@@ -542,7 +571,7 @@
             <span data-i18n="langLabel">日本語</span>
           </button>
           <!-- Chat Shortcut (Shown ONLY for Teacher! Linked students access Chat inside Lessons tab) -->
-          <button id="pc-chat-btn" onclick="openChatModal()" title="生徒チャット" class="hidden relative w-10 h-10 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+          <button id="pc-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" title="生徒チャット" class="coming-soon-icon-btn hidden relative w-10 h-10 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             <span id="pc-chat-badge" class="notif-dot">4</span>
           </button>
@@ -565,7 +594,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
               <span data-i18n="langLabel">日本語</span>
             </button>
-            <button id="tab-chat-btn" onclick="openChatModal()" title="生徒チャット" class="hidden relative w-11 h-11 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
+            <button id="tab-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" title="生徒チャット" class="coming-soon-icon-btn hidden relative w-11 h-11 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] text-[#18181B] items-center justify-center transition">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
               <span id="tab-chat-badge" class="notif-dot">4</span>
             </button>
@@ -582,13 +611,13 @@
           </button>
           <input id="search-t" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語で検索）" class="w-full min-w-0 text-sm bg-transparent outline-none placeholder-[#71717A]" />
           <div class="flex items-center gap-1 pl-2 border-l border-[#E4E4E7] shrink-0">
-            <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-10 h-10 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
+            <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="coming-soon-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5] transition">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
             </button>
-            <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-10 h-10 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+            <button type="button" disabled aria-disabled="true" title="カメラ検索（準備中）" class="coming-soon-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
             </button>
-            <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-10 h-10 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
+            <button type="button" disabled aria-disabled="true" title="音声検索（準備中）" class="coming-soon-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5] transition">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
             </button>
           </div>
@@ -611,7 +640,7 @@
           </a>
           <div id="mob-right-slot" class="flex items-center justify-end gap-1 min-w-[36px]">
             <!-- Teacher ONLY: Mobile Chat & Gear (Member & Student have zero clutter on right!) -->
-            <button id="mob-chat-btn" onclick="openChatModal()" aria-label="チャット" class="hidden relative w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] items-center justify-center text-[#18181B]">
+            <button id="mob-chat-btn" disabled aria-disabled="true" title="チャット（準備中）" aria-label="チャット" class="coming-soon-icon-btn hidden relative w-8 h-8 rounded-full border border-[#D4D4D8] hover:bg-[#F4F4F5] items-center justify-center text-[#18181B]">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
               <span id="mob-chat-badge" class="notif-dot">4</span>
             </button>
@@ -629,13 +658,13 @@
             </button>
             <input id="search-m" type="search" enterkeyhint="search" placeholder="単語検索（日本語・読み方・英語）" class="w-full min-w-0 text-xs bg-transparent outline-none placeholder-[#71717A]" />
             <div class="flex items-center gap-0.5 pl-1 border-l border-[#E4E4E7] shrink-0">
-              <button type="button" onclick="openHandwritingModal()" title="手書きで漢字を探す" class="w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5]">
+              <button type="button" disabled aria-disabled="true" title="手書き漢字検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#18181B] hover:bg-[#F4F4F5]">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：カメラで看板・プリントの漢字を検索')" title="カメラ検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
+              <button type="button" disabled aria-disabled="true" title="カメラ検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
               </button>
-              <button type="button" onclick="alert('将来拡張：声で単語を検索')" title="音声検索" class="w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
+              <button type="button" disabled aria-disabled="true" title="音声検索（準備中）" class="coming-soon-icon-btn w-7 h-7 rounded-full flex items-center justify-center text-[#71717A] hover:bg-[#F4F4F5]">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
               </button>
             </div>
@@ -1015,7 +1044,7 @@
               <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                 街の看板やテキストで「読み方がわからない漢字」に出会っても大丈夫。検索バー右端の鉛筆ボタンから、<strong>正方形のマス目に指やマウスでなぞるだけ</strong>で意味と読み方を一発検索できます。書き順が少し違っても候補が出て、<strong>「図」「書」「館」と1文字ずつ続けて熟語検索</strong>や、画数が多い漢字を<strong>部首から探す</strong>ことも可能です。
               </p>
-              <button onclick="openHandwritingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#18181B] hover:bg-[#18181B] hover:text-white text-xs font-bold transition">手書き検索パッドを今すぐ試す →</button>
+              <span class="coming-soon-badge">手書き漢字検索は準備中</span>
             </div>
           </div>
 
@@ -1442,7 +1471,7 @@
         <div id="sp-notif" class="space-y-3">
           <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7]"><span data-i18n="setPush" class="font-bold">プッシュ通知</span><input type="checkbox" checked class="accent-[#18181B]" /></label>
           <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7]"><span data-i18n="setMail" class="font-bold">メール通知</span><input type="checkbox" checked class="accent-[#18181B]" /></label>
-          <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7]"><span data-i18n="setWidget" class="font-bold">待受ウィジェット表示設定</span><input type="checkbox" checked class="accent-[#18181B]" /></label>
+          <label class="flex items-center justify-between p-3 rounded-xl border border-[#E4E4E7] opacity-65 cursor-default"><span class="flex items-center gap-2"><span data-i18n="setWidget" class="font-bold">待受ウィジェット表示設定</span><span class="coming-soon-badge">準備中</span></span><input type="checkbox" disabled class="accent-[#18181B]" /></label>
         </div>
         <div id="sp-plan" class="hidden space-y-4">
           <div class="p-4 rounded-xl bg-[#FAFAFA] border border-[#D4D4D8] flex items-center justify-between">
@@ -1907,6 +1936,7 @@
             <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10 border-t border-black/5" style="background:#EEF3FA; color:#283655;">
               <span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white" style="background:#E02B36;">NEW</span>
               <span>${s.foot}</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none" style="background:rgba(40,54,85,0.12); color:#283655;">${lang==='ja'?'準備中':'Coming Soon'}</span>
             </div>
           </div>
         `;
@@ -1926,6 +1956,7 @@
             <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10" style="background:#FFFFFF; color:#9E1F4E;">
               <span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none text-white" style="background:#CF366C;">NEW</span>
               <span>${s.foot}</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none" style="background:rgba(207,54,108,0.12); color:#9E1F4E;">${lang==='ja'?'準備中':'Coming Soon'}</span>
             </div>
           </div>
         `;
@@ -1955,6 +1986,7 @@
           <div class="px-4 py-2.5 flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide relative z-10 border-t border-white/10" style="background:${pal.footBg}; color:${pal.footInk};">
             ${s.isNew ? `<span class="px-2 py-0.5 text-[9px] font-extrabold tracking-wider leading-none" style="background:${pal.newBg}; color:${pal.newInk};">NEW</span>` : ''}
             <span>${s.foot}</span>
+            <span class="px-1.5 py-0.5 text-[9px] font-extrabold leading-none" style="background:${s.key==='feature'?'rgba(27,77,107,0.14)':'rgba(255,255,255,0.22)'}; color:${s.key==='feature'?'#1B4D6B':'#FFFFFF'};">${lang==='ja'?'準備中':'Coming Soon'}</span>
           </div>
         </div>
       `;
@@ -2083,9 +2115,8 @@
     function clickHomeSlide(domIdx) {
       if (domIdx < ccTrackIdx) { moveHomeSlide(-1); return; }
       if (domIdx > ccTrackIdx) { moveHomeSlide(1); return; }
-      const list = HOME_SLIDES[lang];
-      const realIdx = ((ccTrackIdx - CC_CLONES) % list.length + list.length) % list.length;
-      list[realIdx].action();
+      /* Center banner is Coming Soon -> do nothing on click */
+      return;
     }
 
     let lastWasMobile = window.innerWidth < 768;
@@ -2349,25 +2380,28 @@
 
             <!-- 【T-1】PC Teacher Quick Incoming Alert Bar -->
             ${currentMode === 'teacher' ? `
-              <button onclick="openChatModal()" class="w-full text-left bg-[#18181B] text-white rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
+              <div class="w-full text-left bg-[#18181B] text-white rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm opacity-75 cursor-default">
                 <div class="flex items-center gap-2.5">
                   <span class="px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold">新着 4件</span>
                   <span class="font-bold">${isJa ? 'Minjiさんからメッセージ ／ Lucasさんが宿題（Stage 4-1）を提出しました' : 'New message from Minji / Homework submitted by Lucas (Stage 4-1)'}</span>
                 </div>
-                <span class="font-bold underline shrink-0">${isJa ? '確認・返信する →' : 'View & Reply →'}</span>
-              </button>
+                <span class="coming-soon-badge">${isJa ? 'チャット準備中' : 'Chat Coming Soon'}</span>
+              </div>
             ` : ''}
 
-            <!-- BLOCK 1 (SLIM 1-ROW ON DESKTOP/LANDSCAPE, SPACIOUS 2-ROW ON TABLET PORTRAIT/MOBILE): これ、日本語で何と言う？ 3パターン変換 -->
-            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-4 sm:px-5 py-3.5 space-y-3">
-              <div class="flex flex-col lg:flex-row lg:items-center gap-2.5">
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.aiChat}</span>
-                  <span class="text-sm font-bold whitespace-nowrap">${t('home3Title')}</span>
+            <!-- BLOCK 1 (Coming Soon): これ、日本語で何と言う？ -->
+            <section class="bg-white rounded-2xl border-2 border-[#18181B] px-3.5 sm:px-5 py-3 space-y-2.5 opacity-80">
+              <div class="flex flex-col lg:flex-row lg:items-center gap-2">
+                <div class="flex items-center justify-between lg:justify-start gap-2 shrink-0">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-[#F4F4F5] text-[#18181B] flex items-center justify-center shrink-0">${ICONS.aiChat}</span>
+                    <span class="text-sm font-bold truncate">${t('home3Title')}</span>
+                  </div>
+                  <span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>
                 </div>
-                <div class="flex flex-1 gap-2">
-                  <input id="home-3-input" type="text" placeholder="${t('home3Ph')}" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#D4D4D8] focus:border-[#18181B] text-xs sm:text-sm outline-none" />
-                  <button onclick="runHome3Pattern()" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-bold shrink-0">${t('home3Btn')}</button>
+                <div class="flex flex-1 gap-2 min-w-0">
+                  <input id="home-3-input" type="text" disabled placeholder="${t('home3Ph')}" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D8] bg-[#F5F7FA] text-xs sm:text-sm outline-none cursor-default" />
+                  <button type="button" disabled class="px-3 sm:px-4 py-2 min-h-[40px] rounded-xl bg-[#18181B] text-white text-xs font-bold shrink-0 opacity-60 cursor-default">${t('home3Btn')}</button>
                 </div>
               </div>
               <div id="home-3-result" class="${home3Open ? '' : 'hidden'} pt-2 border-t border-[#E4E4E7] space-y-2">
@@ -2405,19 +2439,19 @@
 
             <!-- BLOCK 3: 今週のお題＆選択式アンケート（週1更新）＋ 前回の続きから (Tablet Portrait: spacious 1-col zero truncation / Tablet Landscape & PC: 2-col 50/50!) -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-5 space-y-3">
+              <div class="bg-white rounded-2xl border border-[#D4D4D8] p-4 sm:p-5 space-y-3 opacity-80">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="theme-accent-pill px-2 py-0.5 rounded text-[10px] font-bold shrink-0">${isJa ? '週1回' : 'Weekly'}</span>
                     <span class="font-bold text-sm truncate">${isJa ? '今週のお題：行ってみたい場所は？' : "Weekly Poll: Where to visit?"}</span>
                   </div>
-                  <button onclick="openHub('media')" class="px-2 py-1.5 rounded-lg font-bold text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F4F5] shrink-0 transition">${isJa ? '結果・一覧 →' : 'Results →'}</button>
+                  <span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>
                 </div>
-                <!-- Interactive 4-Choice Poll (1-tap vote -> instant % bar results!) -->
-                <div id="weekly-poll-area"></div>
-                <div class="flex gap-2 pt-0.5">
-                  <input id="home-board-input" type="text" placeholder="${isJa ? '理由を日本語で1行書いてみよう（任意）…' : 'Add a 1-line reason in Japanese (optional)...'}" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-[#D4D4D8] focus:border-[#18181B] outline-none" />
-                  <button onclick="addBoardPost()" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#18181B] text-white font-bold shrink-0">${t('homeBoardPost')}</button>
+                <!-- 4-Choice Poll (Coming Soon: disabled) -->
+                <div id="weekly-poll-area" class="pointer-events-none select-none"></div>
+                <div class="flex gap-2 pt-0.5 min-w-0">
+                  <input id="home-board-input" type="text" disabled placeholder="${isJa ? '理由を日本語で1行書いてみよう（任意）…' : 'Add a 1-line reason in Japanese (optional)...'}" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[#D4D4D8] bg-[#F5F7FA] outline-none cursor-default" />
+                  <button type="button" disabled class="px-3.5 py-2 min-h-[40px] rounded-xl bg-[#18181B] text-white font-bold shrink-0 opacity-60 cursor-default">${t('homeBoardPost')}</button>
                 </div>
                 <p id="board-ng-warn" class="hidden text-[11px] font-bold text-[#B91C1C]">${isJa ? '不適切な表現または外部連絡先・URLが含まれているため投稿できません。' : 'Cannot post: contains restricted words, contact info, or URLs.'}</p>
                 <p id="board-ok-msg" class="hidden text-[11px] font-semibold text-[#3F3F46]"></p>
@@ -2497,11 +2531,11 @@
               </div>
             </div>
 
-            <!-- 2. TOP-RIGHT: 忘却曲線・今日の復習 -->
-            <div role="button" tabindex="0" onclick="alert('${t('smartRev')}')" class="cursor-pointer text-left bg-white rounded-2xl border border-[#D4D4D8] hover:border-[#18181B] p-6 flex items-start gap-4">
+            <!-- 2. TOP-RIGHT: 忘却曲線・今日の復習 (Coming Soon) -->
+            <div aria-disabled="true" class="is-coming-soon text-left bg-white rounded-2xl border border-[#D4D4D8] p-6 flex items-start gap-4">
               ${iconBox('refresh')}
               <div class="flex-1 space-y-1.5">
-                <div class="flex justify-between items-center"><span class="text-base font-bold">${t('smartRev')}</span><span class="text-xs font-bold text-[#52525B]">10</span></div>
+                <div class="flex justify-between items-center gap-2"><span class="text-base font-bold">${t('smartRev')}</span><span class="coming-soon-badge">${lang==='ja' ? '準備中' : 'Coming Soon'}</span></div>
                 <p class="text-xs text-[#52525B]">${t('smartRevDesc')}</p>
               </div>
             </div>
@@ -2603,11 +2637,11 @@
           <section class="bg-white rounded-2xl border border-[#D4D4D8] overflow-hidden">
             <div class="px-4 sm:px-5 py-3 border-b border-[#E4E4E7] flex items-center justify-between">
               <span class="text-xs sm:text-sm font-bold flex items-center gap-2">${ICONS.aiChat}<span>${isJa ? '生徒とのチャット（新着・未読）' : 'Student Chat (Recent Messages)'}</span></span>
-              <button onclick="openChatModal()" class="text-[11px] font-bold text-[#71717A] hover:text-[#18181B]">${isJa ? 'すべて見る →' : 'View all →'}</button>
+              <span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>
             </div>
             <div class="divide-y divide-[#F4F4F5]">
               ${TEACHER_INBOX.slice(0, 3).map(m => `
-                <button onclick="openChatModal('${m.id}')" class="w-full text-left px-4 sm:px-5 py-3.5 hover:bg-[#FAFAFA] flex items-start gap-3 transition">
+                <div aria-disabled="true" class="is-coming-soon w-full text-left px-4 sm:px-5 py-3.5 flex items-start gap-3">
                   <span class="relative w-9 h-9 rounded-full ${m.unread ? 'bg-[#18181B] text-white' : 'bg-[#F4F4F5] text-[#52525B]'} flex items-center justify-center text-xs font-extrabold shrink-0">
                     ${m.name[0]}
                     ${m.unread ? `<span class="notif-dot">${m.unread}</span>` : ''}
@@ -2622,7 +2656,7 @@
                     </div>
                     <p class="text-xs text-[#3F3F46] truncate">${m.text}</p>
                   </div>
-                </button>
+                </div>
               `).join('')}
             </div>
           </section>
@@ -2630,9 +2664,9 @@
           <section class="bg-white rounded-2xl border ${unreadNotif ? 'border-2 border-[#18181B]' : 'border-[#D4D4D8]'} overflow-hidden">
             <div class="px-4 sm:px-5 py-3 border-b border-[#E4E4E7] flex items-center justify-between">
               <span class="text-xs sm:text-sm font-bold flex items-center gap-2">${ICONS.aiChat}<span>${isJa ? '先生とチャット' : 'Chat with Teacher'}</span></span>
-              <button onclick="openChatModal('student_self')" class="text-[11px] font-bold text-[#18181B] hover:underline">${isJa ? 'チャットを開く →' : 'Open chat →'}</button>
+              <span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>
             </div>
-            <button onclick="openChatModal('student_self')" class="w-full text-left px-4 sm:px-5 py-4 hover:bg-[#FAFAFA] flex items-start gap-3.5 transition">
+            <div aria-disabled="true" class="is-coming-soon w-full text-left px-4 sm:px-5 py-4 flex items-start gap-3.5">
               <span class="relative w-10 h-10 rounded-full bg-[#18181B] text-white flex items-center justify-center text-xs font-extrabold shrink-0">
                 ${isJa ? 'ハ' : 'T'}
                 ${unreadNotif ? `<span class="notif-dot">1</span>` : ''}
@@ -2650,7 +2684,7 @@
                 <p class="text-xs sm:text-sm text-[#18181B] font-medium leading-relaxed truncate">${previewLine}</p>
                 <p class="text-[10px] text-[#71717A]">${isJa ? 'タップして返信・メッセージ履歴を見る' : 'Tap to view history & reply'}</p>
               </div>
-            </button>
+            </div>
           </section>
         `;
 
@@ -2755,12 +2789,14 @@
           <div class="space-y-2.5">
             <p class="text-xs font-bold text-[#71717A] tracking-wide pl-1">${grp.title}</p>
             <div class="grid grid-cols-1 ${gIdx === 2 ? '' : 'sm:grid-cols-2'} gap-3">
-              ${grp.items.map(([idx, ic, label]) => `
-                <div role="button" tabindex="0" onclick="${onClickFn(idx, label)}" class="cursor-pointer text-left bg-white rounded-2xl ${gIdx === 2 ? 'border-2 border-[#27272A]' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-5 flex items-center justify-between gap-3 transition">
+              ${grp.items.map(([idx, ic, label]) => {
+                const isCS = idx === 6;
+                return `
+                <div ${isCS ? 'aria-disabled="true"' : `role="button" tabindex="0" onclick="${onClickFn(idx, label)}"`} class="${isCS ? 'is-coming-soon border border-[#D4D4D8]' : `cursor-pointer ${gIdx === 2 ? 'border-2 border-[#27272A]' : 'border border-[#D4D4D8] hover:border-[#18181B]'}`} text-left bg-white rounded-2xl p-5 flex items-center justify-between gap-3 transition">
                   <div class="flex items-center gap-3.5">${iconBox(ic)}<span class="text-sm sm:text-base font-bold">${label}</span></div>
-                  <span class="font-bold text-[#71717A]">›</span>
+                  ${isCS ? `<span class="coming-soon-badge">${isJa ? '準備中' : 'Coming Soon'}</span>` : '<span class="font-bold text-[#71717A]">›</span>'}
                 </div>
-              `).join('')}
+              `; }).join('')}
             </div>
           </div>
         `).join('')}</div>`;
@@ -2973,7 +3009,7 @@
       return document.getElementById('search-u');
     }
 
-    function openHandwritingModal() {
+    function openHandwritingModal() { return; // 準備中
       const inp = getActiveSearchInput();
       hwBuffer = inp ? inp.value : '';
       hwTab = 'draw';
@@ -3134,32 +3170,43 @@
       }
     };
 
+    const COMING_SOON_ITEMS = {
+      basics: [],
+      practice: [1, 2],       // 瞬間スピーキング, シチュエーション別日本語
+      media: [0, 1, 2, 3]     // ニュース, 今週のお題, YouTube, ブログ・コラム
+    };
+
     function renderCategoryCardsWithHierarchy(hub) {
       const st = document.getElementById('hub-stage');
       const cards = t(hub);
       const metas = CAT_META[lang][hub];
+      const csList = COMING_SOON_ITEMS[hub] || [];
+      const csLbl = lang === 'ja' ? '準備中' : 'Coming Soon';
       st.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${cards.map(([ic, title, desc], i) => {
             const m = metas[i];
-            const isPrimary = i === 0;
+            const isCS = csList.includes(i);
+            const isPrimary = i === 0 && !isCS;
             const iconSvg = (hub === 'practice' && i === 0) ? MOB_ICONS.practice : ICONS[ic];
             return `
-              <div role="button" tabindex="0" onclick="openSubCategoryWithResume('${hub}', ${i})" class="cursor-pointer text-left bg-white rounded-2xl ${isPrimary ? 'border-2 border-[#18181B] shadow-2xs' : 'border border-[#D4D4D8] hover:border-[#18181B]'} p-6 flex flex-col justify-between gap-4 transition group">
+              <div ${isCS ? 'aria-disabled="true"' : `role="button" tabindex="0" onclick="openSubCategoryWithResume('${hub}', ${i})"`} class="${isCS ? 'is-coming-soon border border-[#D4D4D8]' : `cursor-pointer ${isPrimary ? 'border-2 border-[#18181B] shadow-2xs' : 'border border-[#D4D4D8] hover:border-[#18181B]'} group`} text-left bg-white rounded-2xl p-6 flex flex-col justify-between gap-4 transition">
                 <div class="space-y-3 w-full">
                   <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3.5">
+                    <div class="flex items-center gap-3.5 min-w-0">
                       <span class="w-11 h-11 rounded-xl ${isPrimary ? 'bg-[#18181B] text-white' : 'bg-[#F4F4F5] text-[#18181B]'} flex items-center justify-center shrink-0">${iconSvg}</span>
-                      <div>
-                        <p class="text-base font-bold">${title}</p>
+                      <div class="min-w-0">
+                        <p class="text-base font-bold truncate">${title}</p>
                         <span class="inline-block text-[11px] font-semibold text-[#71717A] mt-0.5">${m.badge}</span>
                       </div>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-[#F4F4F5] group-hover:bg-[#18181B] group-hover:text-white flex items-center justify-center text-xs font-bold shrink-0 transition">→</span>
+                    ${isCS
+                      ? `<span class="coming-soon-badge">${csLbl}</span>`
+                      : `<span class="w-8 h-8 rounded-full bg-[#F4F4F5] group-hover:bg-[#18181B] group-hover:text-white flex items-center justify-center text-xs font-bold shrink-0 transition">→</span>`}
                   </div>
                   <p class="text-xs text-[#52525B] leading-relaxed">${desc}</p>
                 </div>
-                ${m.active ? `
+                ${(!isCS && m.active) ? `
                   <div class="pt-3 border-t border-[#F4F4F5] flex items-center justify-between gap-3 w-full">
                     <span class="px-2.5 py-1 rounded-full bg-[#18181B] text-white text-[10px] font-bold">${m.active}</span>
                     ${m.progress ? `<div class="flex-1 max-w-[120px] h-1.5 rounded-full bg-[#E4E4E7]"><div class="h-full rounded-full bg-[#18181B]" style="width:${m.progress}%"></div></div>` : ''}
@@ -4066,7 +4113,7 @@
     }
 
     // === CHAT MODAL (Teacher Inbox + Thread / Student Direct Teacher Thread) ===
-    function openChatModal(threadId) {
+    function openChatModal(threadId) { return; // 準備中
       activeChatId = threadId || (currentMode === 'teacher' ? null : 'student_self');
       openModal('modal-chat');
       renderChatModal();
@@ -4353,7 +4400,7 @@
             <span class="px-2 py-0.5 rounded-full bg-[#F4F4F5] border border-[#E4E4E7] text-[11px] font-bold text-[#52525B]">${myListItems.length}</span>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="toggleMyListImportPanel()" class="px-3 py-1.5 rounded-full border border-[#18181B] ${myListImportOpen ? 'bg-[#18181B] text-white' : 'bg-white text-[#18181B] hover:bg-[#F4F4F5]'} text-[11px] font-bold transition">${isJa ? 'Anki / Quizlet から移行' : 'Import Anki / Quizlet'}</button>
+            <span class="coming-soon-badge">${isJa ? 'Anki / Quizlet 移行（準備中）' : 'Anki / Quizlet Import (Coming Soon)'}</span>
             <button onclick="closeModal('modal-mylist')" class="text-xs font-bold text-[#71717A] hover:text-[#18181B] pl-1">${isJa ? '閉じる ×' : 'Close ×'}</button>
           </div>
         </div>
